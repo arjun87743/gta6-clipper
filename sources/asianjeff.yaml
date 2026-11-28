@@ -1,4 +1,4 @@
-# AsianJeff (twitch.tv/asianjeff). GTA 6 playthrough streams; his other streams are Fortnite.
+# AsianJeff (twitch.tv/asianjeff). GTA 6 and Fortnite; any game is clipped (layout measured on GTA 6).
 # Streamer settings only: where his facecam and overlays sit, and detection tweaks.
 # Campaign pay and caption rules live in campaigns/asianjeff.yaml (inactive since 2026-11-24).
 
@@ -10,10 +10,9 @@ source:
   name: AsianJeff
   platform: twitch
   channel: asianjeff
-  vod_filter: "GTA 6"  # only use streams whose title mentions GTA 6 (his other streams are Fortnite)
 
 caption:
-  hashtags: ["#gta6", "#gta6clips", "#asianjeff"]   # added to the channel hashtags
+  hashtags: ["#asianjeff"]   # game tags come from the stream title (channel.yaml games)   # added to the channel hashtags
 
 rules:
   source_from: "2026-11-19"   # his GTA 6 playthrough started Nov 19

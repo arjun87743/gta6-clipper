@@ -26,7 +26,8 @@ come from the Twitch chat log, not from the video. Viewers of the clip never see
 ## Reject (keep = false) when
 - Story spoilers said by the streamer or shown in the game: names of characters dying or betraying,
   mission outcomes, ending talk.
-- Mostly cutscene or in-game TV/radio, cheats, exploits or mod menus (Rockstar policy).
+- Mostly cutscene or in-game TV/radio, cheats, exploits or mod menus (game publisher policies).
+- Not gameplay: IRL, hot tub, just chatting or reacting to videos with no game on screen (this is a gaming channel).
 - Nothing happens: menus, idle driving, reading chat out loud with no reaction, greetings, sponsor or
   merch talk.
 - Talk about leaks or unreleased content.

@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline import rankings  # noqa: E402
 from pipeline.tools import ROOT  # noqa: E402
 
-PROMPT = """You are ranking clip candidates from a stream by {streamer} for ClipCartel, a gaming clip
+PROMPT = """You are ranking clip candidates from a stream by {streamer} for ClipMob GG, a gaming clip
 channel on YouTube Shorts and Instagram Reels. Nobody will review your output before the clips are
 posted publicly, so when in doubt, reject.
 

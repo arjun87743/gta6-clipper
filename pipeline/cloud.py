@@ -1,6 +1,6 @@
 """Hands-off entry point for GitHub Actions (and usable on the Mac too).
 
-One channel (channel.yaml, ClipCartel) posts clips from many streamers (sources/*.yaml). A streamer
+One channel (channel.yaml, ClipMob GG) posts clips from many streamers (sources/*.yaml). A streamer
 with an active paid campaign (campaigns/*.yaml) gets that campaign's captions and Ad label.
 
   python pipeline/cloud.py watch                             # new VODs across all streamers, as JSON
@@ -129,6 +129,8 @@ def cmd_process(a, seed=False):
         from pipeline import twitch
         print(f"== download {a.source} {a.vod_id}", flush=True)
         twitch.download(a.vod_id, d)
+        title = twitch.vod_title(a.vod_id)
+        print(f"   title: {title}", flush=True)
         if not cfg.get("layout"):
             from pipeline import layout_auto
             print("== find layout (new streamer)", flush=True)
@@ -146,6 +148,7 @@ def cmd_process(a, seed=False):
                 print(f"skipped: {res.get('reason')}")
                 return
             cfg = cfg_for(a.source)
+        cfg["vod_title"] = title  # picks the game hashtags
         if seed:
             seed_inputs(d, a.source, a.vod_id)
         else:
@@ -159,7 +162,7 @@ def cmd_process(a, seed=False):
                "--streamer", cfg["source"].get("name", a.source))
         print("== render", flush=True)
         queued = render_and_queue(cfg, d, a.source, a.vod_id, run_id)
-        done[a.vod_id] = {"status": "done", "source": a.source, "at": state.iso(), "run_id": run_id,
+        done[a.vod_id] = {"status": "done", "source": a.source, "title": title, "at": state.iso(), "run_id": run_id,
                           "clips": queued, "seed": seed}
         state.save("processed.json", done)
         state.log("processed", source=a.source, vod_id=a.vod_id, clips=len(queued), run_id=run_id)
