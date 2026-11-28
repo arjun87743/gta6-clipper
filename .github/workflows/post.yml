@@ -3,9 +3,9 @@ name: Post clips
 # Hourly. The code only posts inside the hours set in channel.yaml (autopost),
 # up to the daily cap, with a minimum gap between posts on each platform.
 on:
-  # Paused 2026-11-25. Restore (commit as arjun87743) once the accounts are rebranded to ClipMob GG:
-  # schedule:
-  #   - cron: "9 * * * *"
+  # Resumed 2026-11-29 for ClipMob GG (paused 2026-11-25 while the AsianJeff campaign was out of budget).
+  schedule:
+    - cron: "9 * * * *"
   workflow_dispatch:
     inputs:
       now:
