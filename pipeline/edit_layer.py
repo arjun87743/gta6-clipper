@@ -115,6 +115,8 @@ def cam_timeline(seg, ss, dur, boxes, sample_fps=4):
     so score the top and right border of every box on every sample and smooth over 2 s.
     A border scores by how much sharper it is than the lines next to it, so a busy room or game
     texture inside a wrong box scores near zero."""
+    if len(boxes) == 1:  # one known box (e.g. an automatic layout): nothing to switch between
+        return [(0.0, next(iter(boxes)))]
     sw, sh = base.probe_size(seg)
     raw = subprocess.run([FFMPEG, "-v", "error", "-ss", f"{ss:.3f}", "-i", str(seg), "-t", f"{dur}",
                           "-vf", f"fps={sample_fps},format=gray", "-f", "rawvideo", "-"],
@@ -306,7 +308,7 @@ def write_text(path, ws, style, idx, pos, centre, dur, total, hook, outro_text, 
         f.writelines(line + "\n" for line in lines)
 
 
-def label_filters(td, hook, hook_from, layout, pos, dur):
+def label_filters(td, hook, hook_from, layout, pos, dur, ad=True):
     """Small hook that stays up after the big one, then the Ad label. The Ad label is always last."""
     filters = []
     bold = base.esc_path(font_file("Arial Black"))
@@ -318,6 +320,8 @@ def label_filters(td, hook, hook_from, layout, pos, dur):
         filters.append(f"drawtext=fontfile='{font}':textfile='{base.esc_path(td / 'hook.txt')}':expansion=none:"
                        f"fontsize=60:line_spacing=10:text_align=C:fontcolor=white:x=(w-tw)/2:y={pos['hook_y']}:"
                        f"{box}:enable='gte(t,{hook_from})*lt(t,{dur})'")
+    if not ad:  # general (non-campaign) clip: no Ad label
+        return filters
     x, y = pos["ad"]
     ad = f"drawtext=fontfile='{bold}':fontcolor=black:x={x}:y={y}:box=1"
     filters.append(f"{ad}:text='AD':fontsize=58:boxcolor=0xFFD400:boxborderw=14:enable='lt(t,3)'")
@@ -351,8 +355,7 @@ def render_edited(d, cfg, r, c, idx, trans_by_rank, out_dir, without=(), overrid
     scale = sw / lay["source_resolution"][0]
     boxes = {k: base.scale_box(v, scale)
              for k, v in {**lay["facecam"], **lay.get("facecam_switch", {})}.items()}
-    overlay = lay["exclude"]["chat_overlay"]
-    chat_bottom = int(round((overlay["y"] + overlay["h"]) * scale))
+    chat_bottom = base.chat_bottom_of(lay, scale)
 
     ss, dur = c["start"] - t0, round(c["end"] - c["start"], 2)
     timeline = cam_timeline(seg, ss, dur, boxes)
@@ -416,7 +419,7 @@ def render_edited(d, cfg, r, c, idx, trans_by_rank, out_dir, without=(), overrid
         big_hook = hook if "hook" in on else ""
         write_text(td / "text.ass", base.words_in(trans_by_rank[rank], c["start"], c["end"]), style, idx, pos,
                    geo["game_centre"], dur, total, big_hook, outro_text, "captions" in on, st["caption_scale"])
-        labels = label_filters(td, hook, HOOK_S if big_hook else 0, layout, pos, dur)
+        labels = label_filters(td, hook, HOOK_S if big_hook else 0, layout, pos, dur, ad=base.ad_label(cfg))
         parts.append(f"[joined]subtitles='{base.esc_path(td / 'text.ass')}',"
                      + ",".join(labels) + ",format=yuv420p[v]")
         out = Path(out_path) if out_path else out_dir / f"{name}.mp4"

@@ -16,8 +16,9 @@ STATE = Path(os.environ.get("CLIPPER_STATE_DIR", ROOT / "state"))
 
 
 def _path(name):
-    STATE.mkdir(parents=True, exist_ok=True)
-    return STATE / name
+    p = STATE / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
 
 
 def load(name, default):

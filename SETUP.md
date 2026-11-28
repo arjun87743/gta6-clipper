@@ -69,5 +69,7 @@ close the issue. (Content Rewards has no API, so this one step stays with you.)
 ## Handy controls
 - Post one clip right now: Actions > Post clips > Run workflow > tick "now".
 - See what's happened: the `state` branch (`posts.json`, `queue.json`, `events.jsonl`).
-- Change posting hours or daily count: `autopost:` in `campaigns/asianjeff.yaml`.
+- Change posting hours or daily count: `autopost:` in `channel.yaml`.
+- Add a streamer: copy `sources/_template.yaml` to `sources/<id>.yaml` and set `enabled: true`.
+- Start a paid campaign: add `campaigns/<id>.yaml` with `source: <streamer id>` and `active: true`.
 - Stop everything: Actions > each workflow > "..." > Disable workflow.

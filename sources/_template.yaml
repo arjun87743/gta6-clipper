@@ -1,0 +1,33 @@
+# Copy to sources/<id>.yaml to add a streamer. Files starting with "_" are ignored.
+# That is all a new streamer needs: on the first VOD the pipeline finds the facecam and chat overlay
+# by itself (pipeline/layout_auto.py) and stores them in state/layouts/<id>.json. If it cannot, you get
+# a GitHub issue and the streamer is skipped.
+#
+# Only add streamers who are fine with clippers (an open clipping campaign, or they say so), to keep
+# the channel clear of copyright claims.
+
+id: example            # must match the file name
+enabled: false         # true to start clipping
+name: Example          # shown in captions ("🎥 Example on Twitch")
+
+source:
+  platform: twitch
+  channel: example     # twitch.tv/<channel>
+  # vod_filter: "GTA 6"  # optional: only streams whose title mentions GTA 6
+
+caption:
+  hashtags: ["#gta6"]  # the streamer's own tags, added to the channel tags
+
+# rules:
+#   source_from: "2026-12-01"   # ignore VODs older than this
+
+# detect:                       # optional tweaks, defaults in pipeline/detect.py
+#   skip_start_s: 240
+#   skip_end_s: 240
+
+# layout:                       # optional: measured by hand; overrides the automatic layout
+#   source_resolution: [1280, 720]
+#   facecam:
+#     normal: {x: 0, y: 216, w: 322, h: 242}
+#   exclude:
+#     chat_overlay: {x: 915, y: 0, w: 365, h: 100}

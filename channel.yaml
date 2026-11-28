@@ -1,0 +1,48 @@
+# ClipCartel: one general gaming clip channel (YouTube Shorts + Instagram Reels).
+# Decided 2026-11-29: the old AsianJeff Vault accounts are rebranded to ClipCartel. The channel posts
+# clips from many streamers (sources/*.yaml). When a paid campaign is active for a streamer
+# (campaigns/*.yaml, active: true) its clips follow the campaign's caption and edit rules on top of these.
+#
+# Merge order for a clip: channel.yaml <- sources/<streamer>.yaml <- campaigns/<campaign>.yaml (if active).
+
+id: clipcartel
+name: ClipCartel
+
+platforms: [youtube_shorts, instagram]
+
+autopost:
+  platforms: [youtube_shorts, instagram]
+  per_day: 4               # clips per day per platform
+  min_gap_hours: 3.5       # between two posts on the same platform
+  # IST hours. 20:00, 00:00, 04:00 and 08:00 IST = 09:30, 13:30, 17:30, 21:30 US Eastern.
+  post_hours_ist: [20, 0, 4, 8]
+  avoid_same_angle_back_to_back: true
+  avoid_same_source_back_to_back: true
+  # Paid campaign clips are at most this share of the last `campaign_window` posts on a platform,
+  # so the channel reads as a clip channel, not an ad feed.
+  max_campaign_share: 0.34
+  campaign_window: 6
+  max_age_days: 10        # older queued clips are not posted (artifacts are kept 30 days)
+
+# General (non-campaign) clips: no ad disclosure, credit the streamer.
+caption:
+  disclosure_overlay: ""
+  disclosure_caption: ""
+  required_text: ""
+  required_hashtags: []
+  mention: ""
+  credit: "🎥 {streamer} on Twitch"
+  extra_hashtags: ["#gaming", "#twitch", "#streamer"]
+
+rules:
+  facecam_required: true
+  min_clip_s: 15
+  max_clip_s: 60
+  no_logos: true                 # keep: many campaigns ban logos and the channel may join them later
+  no_negative_portrayal: true
+
+edit:
+  rules_verified: true
+  allow_sfx: true
+  allow_music: false
+  allow_overlays: true

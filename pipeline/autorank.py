@@ -20,8 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline import rankings  # noqa: E402
 from pipeline.tools import ROOT  # noqa: E402
 
-PROMPT = """You are ranking clip candidates for a paid clipping campaign. Nobody will review your
-output before the clips are posted publicly, so when in doubt, reject.
+PROMPT = """You are ranking clip candidates from a stream by {streamer} for ClipCartel, a gaming clip
+channel on YouTube Shorts and Instagram Reels. Nobody will review your output before the clips are
+posted publicly, so when in doubt, reject.
 
 1. Read {rules} carefully and follow it exactly.
 2. Read {packet} (transcript and chat for each candidate).
@@ -69,6 +70,7 @@ def main():
     ap.add_argument("--campaign", required=True)
     ap.add_argument("--vod-id", required=True)
     ap.add_argument("--max-keep", type=int, default=8)
+    ap.add_argument("--streamer", default="the streamer")
     args = ap.parse_args()
     from datetime import date
     d = ROOT / "data" / args.campaign / args.vod_id
@@ -77,7 +79,7 @@ def main():
     trans = json.load(open(d / "transcripts.json"))
     base = dict(rules=os.path.relpath(ROOT / "pipeline" / "rank_rules.md", ROOT),
                 packet=os.path.relpath(d / "rank_packet.md", ROOT), out=os.path.relpath(out, ROOT),
-                today=date.today().isoformat(), max_keep=args.max_keep)
+                today=date.today().isoformat(), max_keep=args.max_keep, streamer=args.streamer)
 
     extra = ""
     for attempt in (1, 2):

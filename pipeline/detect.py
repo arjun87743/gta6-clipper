@@ -23,7 +23,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline.tools import FFMPEG, ROOT  # noqa: E402
 
-# Defaults; a campaign YAML can override any of these under `detect:`.
+# Defaults; sources/<id>.yaml can override any of these under `detect:`.
 DEFAULTS = {
     "chat_lag_s": 8,          # chat reacts this many seconds after the moment
     "pre_roll_s": 25,         # window starts this long before the moment
@@ -182,7 +182,8 @@ def main():
     ap.add_argument("--vod-id", required=True)
     args = ap.parse_args()
 
-    cfg = yaml.safe_load(open(ROOT / "campaigns" / f"{args.campaign}.yaml"))
+    from pipeline import config
+    cfg = config.load(args.campaign)  # --campaign is the source (streamer) id
     P = {**DEFAULTS, **(cfg.get("detect") or {})}
     d = ROOT / "data" / args.campaign / args.vod_id
     vod, chat = d / "vod.mp4", d / "chat.json"
