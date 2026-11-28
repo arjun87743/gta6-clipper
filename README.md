@@ -1,5 +1,7 @@
 # gta6-clipper (ClipMob GG: YouTube and Instagram @clipmobgg)
 
+Any game: the repo name is historical. Game hashtags come from the stream title (`games:` in channel.yaml).
+
 Finds the best moments in streamers' VODs, edits them into vertical clips, and posts them to the
 ClipMob GG YouTube Shorts and Instagram Reels accounts on a schedule. Most clips just grow the
 channel; clips of a streamer with an active paid campaign carry that campaign's captions and Ad label

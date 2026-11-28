@@ -35,11 +35,22 @@ def missing_fields(cfg):
     return missing
 
 
+def game_tags(cfg):
+    """Hashtags for the game, matched on the stream title against channel.yaml `games`."""
+    import re
+    title = cfg.get("vod_title") or ""
+    for pattern, tags in (cfg.get("games") or {}).items():
+        if re.search(pattern, title, re.I):
+            return list(tags)
+    return []
+
+
 def tag_list(cfg, platform):
     cap = cfg.get("caption", {})
     tags = [cap.get("disclosure_caption") or ""]
     req = cap.get("required_hashtags") or []
     tags += [t for t in req if not _todo(t)]
+    tags += game_tags(cfg)                   # from the stream title (channel.yaml games)
     tags += cap.get("hashtags") or []        # the streamer's own tags (sources/<id>.yaml)
     tags += cap.get("extra_hashtags") or []  # channel tags, or the campaign's when one is active
     if platform == "youtube_shorts":

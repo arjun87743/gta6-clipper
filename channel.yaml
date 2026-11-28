@@ -10,6 +10,30 @@ name: ClipMob GG      # YouTube @clipmobgg, Instagram @clipmobgg
 
 platforms: [youtube_shorts, instagram]
 
+# Any game. Streams whose title matches this are skipped (not gameplay).
+exclude_titles: "\\b(IRL|just chatting|hot ?tub|podcast|sleep ?stream|watch ?party)\\b"
+# Only VODs from the last week are processed, so a new streamer's backlog is not dug up.
+max_vod_age_days: 7
+
+# Game hashtags, picked from the stream title (first match wins). Add games here as streamers play them.
+games:
+  "\\bGTA\\s*(6|VI)\\b|grand theft auto (6|vi)": ["#gta6", "#gta6clips"]
+  "\\bGTA\\s*(5|V)\\b|grand theft auto v\\b|\\bgta rp\\b": ["#gta5", "#gtarp"]
+  "fortnite": ["#fortnite"]
+  "minecraft": ["#minecraft"]
+  "valorant": ["#valorant"]
+  "call of duty|warzone|\\bcod\\b|\\bmw[234]\\b|black ops": ["#callofduty", "#warzone"]
+  "apex": ["#apexlegends"]
+  "counter.?strike|\\bcs2\\b": ["#cs2"]
+  "league of legends|\\blol\\b": ["#leagueoflegends"]
+  "rocket league": ["#rocketleague"]
+  "roblox": ["#roblox"]
+  "elden ring|nightreign": ["#eldenring"]
+  "\\brust\\b": ["#rust"]
+  "marvel rivals": ["#marvelrivals"]
+  "ea fc|fifa": ["#eafc"]
+  "2k2[5-9]|nba 2k": ["#nba2k"]
+
 autopost:
   platforms: [youtube_shorts, instagram]
   per_day: 4               # clips per day per platform

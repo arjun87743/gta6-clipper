@@ -7,13 +7,32 @@ import json
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline.tools import ROOT, TWITCH_DL, YTDLP  # noqa: E402
 
 GTA6 = re.compile(r"\bGTA\s*(6|VI)\b", re.I)
+
+
+def title_ok(title, src, chan):
+    """Any game is fine. A source may still limit itself with `vod_filter` (a regex, or the old
+    value "GTA 6"); the channel skips non-gaming streams by title (`exclude_titles`)."""
+    f = src.get("vod_filter")
+    if f and not (GTA6 if f == "GTA 6" else re.compile(f, re.I)).search(title or ""):
+        return False
+    ex = chan.get("exclude_titles")
+    if not (ex and re.search(ex, title or "", re.I)):
+        return True
+    # "Just Chatting then GTA" still names a game we know: keep it, the ranker drops non-gameplay
+    return any(re.search(g, title or "", re.I) for g in (chan.get("games") or {}))
+
+
+def vod_title(vod_id):
+    p = subprocess.run([YTDLP, "-q", "--skip-download", "--print", "title",
+                        f"https://www.twitch.tv/videos/{vod_id}"], capture_output=True, text=True)
+    return p.stdout.strip() if p.returncode == 0 else ""
 
 
 def is_live(channel):
@@ -44,6 +63,10 @@ def new_vods(cfg, done_ids):
     """VODs that match the campaign (title filter, date) and have not been processed."""
     src = cfg["source"]
     since = cfg.get("rules", {}).get("source_from")
+    max_age = cfg.get("max_vod_age_days")
+    if max_age:  # do not dig through a new streamer's whole backlog
+        recent = (datetime.now(timezone.utc) - timedelta(days=max_age)).isoformat()[:10]
+        since = max(since or "", recent)
     vods = list_vods(src["channel"])
     if vods and is_live(src["channel"]):
         vods = vods[1:]  # newest one is still being recorded
@@ -51,7 +74,7 @@ def new_vods(cfg, done_ids):
     for v in vods:
         if v["id"] in done_ids:
             continue
-        if src.get("vod_filter") and not GTA6.search(v["title"]):
+        if not title_ok(v["title"], src, cfg):
             continue
         if since and v["date"] and v["date"][:10] < since:
             continue

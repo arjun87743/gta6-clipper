@@ -13,10 +13,10 @@ name: Example          # shown in captions ("🎥 Example on Twitch")
 source:
   platform: twitch
   channel: example     # twitch.tv/<channel>
-  # vod_filter: "GTA 6"  # optional: only streams whose title mentions GTA 6
+  # vod_filter: "valorant|apex"  # optional regex: only streams whose title matches (default: any game)
 
 caption:
-  hashtags: ["#gta6"]  # the streamer's own tags, added to the channel tags
+  hashtags: ["#example"]  # the streamer's own tags; game tags come from the stream title
 
 # rules:
 #   source_from: "2026-12-01"   # ignore VODs older than this
