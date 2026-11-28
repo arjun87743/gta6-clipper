@@ -1,6 +1,6 @@
 """Hands-off entry point for GitHub Actions (and usable on the Mac too).
 
-One channel (channel.yaml, ClipCartel) posts clips from many streamers (sources/*.yaml). A streamer
+One channel (channel.yaml, ClipMob GG) posts clips from many streamers (sources/*.yaml). A streamer
 with an active paid campaign (campaigns/*.yaml) gets that campaign's captions and Ad label.
 
   python pipeline/cloud.py watch                             # new VODs across all streamers, as JSON

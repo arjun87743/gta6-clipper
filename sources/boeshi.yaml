@@ -1,0 +1,23 @@
+# Boeshi (twitch.tv/darealboeshi). Streams GTA 6 most days; runs an open clipping campaign
+# ("Boeshi GTA 6 Clipping", ClipLaunch on Content Rewards), so clips are welcome.
+# Added 2026-11-29. Layout is found automatically on the first VOD (state/layouts/boeshi.json).
+
+id: boeshi
+enabled: true
+name: Boeshi
+
+source:
+  name: Boeshi
+  platform: twitch
+  channel: darealboeshi
+  vod_filter: "GTA 6"   # his GTA streams say "GTA 6" in the title
+
+caption:
+  hashtags: ["#gta6", "#gta6clips", "#boeshi"]
+
+rules:
+  source_from: "2026-11-19"   # GTA 6 launch; older "GTA 6 Leaked" streams are not the real game
+
+detect:
+  skip_start_s: 240
+  skip_end_s: 240

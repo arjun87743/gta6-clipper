@@ -1,7 +1,7 @@
-# gta6-clipper (ClipCartel)
+# gta6-clipper (ClipMob GG: YouTube and Instagram @clipmobgg)
 
 Finds the best moments in streamers' VODs, edits them into vertical clips, and posts them to the
-ClipCartel YouTube Shorts and Instagram Reels accounts on a schedule. Most clips just grow the
+ClipMob GG YouTube Shorts and Instagram Reels accounts on a schedule. Most clips just grow the
 channel; clips of a streamer with an active paid campaign carry that campaign's captions and Ad label
 and are submitted for payment. Runs on GitHub Actions with no human in the loop.
 

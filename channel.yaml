@@ -1,12 +1,12 @@
-# ClipCartel: one general gaming clip channel (YouTube Shorts + Instagram Reels).
-# Decided 2026-11-29: the old AsianJeff Vault accounts are rebranded to ClipCartel. The channel posts
+# ClipMob GG: one general gaming clip channel (YouTube Shorts + Instagram Reels).
+# Decided 2026-11-29: the old AsianJeff Vault accounts were rebranded on 2026-11-29 (ClipCartel handles were taken). The channel posts
 # clips from many streamers (sources/*.yaml). When a paid campaign is active for a streamer
 # (campaigns/*.yaml, active: true) its clips follow the campaign's caption and edit rules on top of these.
 #
 # Merge order for a clip: channel.yaml <- sources/<streamer>.yaml <- campaigns/<campaign>.yaml (if active).
 
-id: clipcartel
-name: ClipCartel
+id: clipmobgg
+name: ClipMob GG      # YouTube @clipmobgg, Instagram @clipmobgg
 
 platforms: [youtube_shorts, instagram]
 
