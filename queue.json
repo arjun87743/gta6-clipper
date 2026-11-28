@@ -260,10 +260,7 @@
   "hook": "\"We did not do a flip, bruh.\"",
   "duration_s": 47.5,
   "added_at": "2026-11-28T22:44:48+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "\"We did not do a flip, bruh.\"",
@@ -274,7 +271,10 @@
     "text": "\"We did not do a flip, bruh.\" | Boeshi\n🎥 Boeshi on Twitch\n\n#gta6 #gta6clips #boeshi #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/_-IPRZ9J7Ao",
+   "instagram": "https://www.instagram.com/reel/DgTcJ3BRMnM/"
+  }
  },
  {
   "clip_id": "boeshi_2935956182_c06",
