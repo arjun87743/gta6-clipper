@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Frames
         run: |
-          sudo apt-get install -y -qq ffmpeg > /dev/null
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
           mkdir -p clips out
           gh run download "${{ inputs.run_id }}" -D clips
           bash scripts/state.sh pull
