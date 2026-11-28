@@ -1,14 +1,18 @@
 name: Process new streams
 
-# Every 2 hours: look for a new AsianJeff GTA 6 VOD, cut and edit the best moments, queue them.
+# Every 2 hours: look for a new VOD from any streamer in sources/ (they take turns), cut and edit
+# the best moments, queue them for the ClipCartel channel.
 on:
-  # Paused 2026-11-25: AsianJeff campaign is out of budget. Restore to resume:
+  # Paused 2026-11-25. Restore (commit as arjun87743) once the accounts are rebranded to ClipCartel:
   # schedule:
   #   - cron: "25 */2 * * *"
   workflow_dispatch:
     inputs:
+      source:
+        description: "Streamer id from sources/ (needed with vod_id; blank = check every streamer)"
+        required: false
       vod_id:
-        description: "Process this VOD id now (blank = check the channel for new ones)"
+        description: "Process this VOD id now (blank = check the channels for new ones)"
         required: false
       mode:
         description: "process = rank with Claude; seed = use seed/ rankings (already approved clips)"
@@ -26,7 +30,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CAMPAIGN: asianjeff
   GH_TOKEN: ${{ github.token }}
 
 jobs:
@@ -67,11 +70,12 @@ jobs:
         id: pick
         run: |
           if [ -n "${{ inputs.vod_id }}" ]; then
+            echo "source=${{ inputs.source }}" >> "$GITHUB_OUTPUT"
             echo "vod=${{ inputs.vod_id }}" >> "$GITHUB_OUTPUT"
           else
-            ids=$(python pipeline/cloud.py watch --campaign "$CAMPAIGN" --limit 1)
-            echo "new VODs: $ids"
-            echo "vod=$(python -c "import json,sys; v=json.loads(sys.argv[1]); print(v[0] if v else '')" "$ids")" >> "$GITHUB_OUTPUT"
+            found=$(python pipeline/cloud.py watch --limit 1)
+            echo "next: $found"
+            python -c "import json,sys; v=json.loads(sys.argv[1]); print('source=' + (v[0]['source'] if v else '')); print('vod=' + (v[0]['vod'] if v else ''))" "$found" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Process
@@ -80,7 +84,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           mode="${{ inputs.mode }}"; [ -z "$mode" ] && mode=process
-          python pipeline/cloud.py "$mode" --campaign "$CAMPAIGN" --vod-id "${{ steps.pick.outputs.vod }}"
+          python pipeline/cloud.py "$mode" --source "${{ steps.pick.outputs.source }}" --vod-id "${{ steps.pick.outputs.vod }}"
 
       - name: Keep the clips for the posting runs
         if: steps.pick.outputs.vod != '' && success()
@@ -93,4 +97,4 @@ jobs:
 
       - name: Save state
         if: always() && steps.pick.outputs.vod != ''
-        run: bash scripts/state.sh push "process ${{ steps.pick.outputs.vod }} (run ${{ github.run_id }})"
+        run: bash scripts/state.sh push "process ${{ steps.pick.outputs.source }} ${{ steps.pick.outputs.vod }} (run ${{ github.run_id }})"

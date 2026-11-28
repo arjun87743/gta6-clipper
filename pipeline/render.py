@@ -116,6 +116,11 @@ def hook_for(name, c):
     return (DECISIONS.get(name) or {}).get("hook") or rankings.edit_fields(c)[0]["hook_text"]
 
 
+def ad_label(cfg):
+    """The yellow Ad label is drawn only on paid campaign clips (channel.yaml has no disclosure)."""
+    return bool((cfg.get("caption") or {}).get("disclosure_overlay"))
+
+
 def platforms_for(cfg, c):
     skip = {"youtube_shorts"} if c.get("violence_early_risk") else set()
     return [p for p in cfg.get("platforms", []) if p not in skip]
@@ -208,19 +213,31 @@ def cam_crop(box, aspect):
     return {"x": x, "y": y, "w": w // 2 * 2, "h": h // 2 * 2}
 
 
-def game_crop(aspect, cam_right, chat_bottom, sw, sh):
-    """Largest crop of the given aspect right of the facecam and below the chat overlay."""
+def game_crop(aspect, cam_box, chat_bottom, sw, sh):
+    """Largest crop of the given aspect beside the facecam (on whichever side has the screen
+    centre) and below the chat overlay."""
     margin = 6
-    x_min, y0 = cam_right + margin, chat_bottom + margin
+    cam_left, cam_right = cam_box["x"], cam_box["x"] + cam_box["w"]
+    if (cam_left + cam_right) / 2 <= sw / 2:   # cam on the left (AsianJeff): crop right of it
+        x_min, x_max = cam_right + margin, sw
+    else:                                       # cam on the right: crop left of it
+        x_min, x_max = 0, cam_left - margin
+    y0 = chat_bottom + margin if chat_bottom else 0
     h = sh - y0
     w = aspect * h
-    if w > sw - x_min:
-        w = sw - x_min
+    if w > x_max - x_min:
+        w = x_max - x_min
         h = w / aspect
         y0 = y0 + (sh - y0 - h) / 2
     cx = sw / 2  # third-person camera keeps the character near screen centre
-    x0 = min(max(cx - w / 2, x_min), sw - w)
+    x0 = min(max(cx - w / 2, x_min), x_max - w)
     return {"x": int(x0) // 2 * 2, "y": int(y0) // 2 * 2, "w": int(w) // 2 * 2, "h": int(h) // 2 * 2}
+
+
+def chat_bottom_of(lay, scale):
+    """Bottom edge of an on-stream chat overlay at the top of the screen, or 0 if there is none."""
+    o = (lay.get("exclude") or {}).get("chat_overlay")
+    return int(round((o["y"] + o["h"]) * scale)) if o and o.get("h") else 0
 
 
 def layout_plan(layout, cam_box, chat_bottom, sw, sh):
@@ -229,7 +246,7 @@ def layout_plan(layout, cam_box, chat_bottom, sw, sh):
         bar, cam_h = 260, 810
         game_h = H - bar - cam_h
         cc = cam_crop(cam_box, W / cam_h)
-        gc = game_crop(W / game_h, cam_box["x"] + cam_box["w"], chat_bottom, sw, sh)
+        gc = game_crop(W / game_h, cam_box, chat_bottom, sw, sh)
         f = (f"[0:v]split[a][b];"
              f"[a]crop={cc['w']}:{cc['h']}:{cc['x']}:{cc['y']},scale={W}:{cam_h}:flags=lanczos[cam];"
              f"[b]crop={gc['w']}:{gc['h']}:{gc['x']}:{gc['y']},scale={W}:{game_h}:flags=lanczos[game];"
@@ -241,7 +258,7 @@ def layout_plan(layout, cam_box, chat_bottom, sw, sh):
     game_h = 1110 if layout == "game_top" else 1240
     cam_h = H - game_h
     cc = cam_crop(cam_box, W / cam_h)
-    gc = game_crop(W / game_h, cam_box["x"] + cam_box["w"], chat_bottom, sw, sh)
+    gc = game_crop(W / game_h, cam_box, chat_bottom, sw, sh)
     f = (f"[0:v]split[a][b];"
          f"[a]crop={cc['w']}:{cc['h']}:{cc['x']}:{cc['y']},scale={W}:{cam_h}:flags=lanczos[cam];"
          f"[b]crop={gc['w']}:{gc['h']}:{gc['x']}:{gc['y']},scale={W}:{game_h}:flags=lanczos[game];"
@@ -326,7 +343,7 @@ def render_clip(d, cfg, r, c, idx, trans_by_rank, out_dir):
     scale = sw / lay["source_resolution"][0]
     cam_name, cam_scores = detect_cam(seg, lay["facecam"], scale)
     cam_box = scale_box(lay["facecam"][cam_name], scale)
-    chat_bottom = int(round((lay["exclude"]["chat_overlay"]["y"] + lay["exclude"]["chat_overlay"]["h"]) * scale))
+    chat_bottom = chat_bottom_of(lay, scale)
     print(f"  facecam: {cam_name} (edge scores {', '.join(f'{k} {v:.1f}' for k, v in cam_scores.items())})")
 
     pic, pos, cc, gc = layout_plan(layout, cam_box, chat_bottom, sw, sh)
@@ -360,7 +377,8 @@ def render_clip(d, cfg, r, c, idx, trans_by_rank, out_dir):
         ad_small = (f"drawtext=fontfile='{esc_path(bold)}':text='Ad':fontsize=38:fontcolor=black:"
                     f"box=1:boxcolor=0xFFD400@0.9:boxborderw=10:x={ad_x}:y={ad_y}:enable='gte(t,3)'")
         vf = (f"{pic};[pic]fps={FPS},subtitles='{esc_path(td / 'cap.ass')}',"
-              f"{hook_draw},{ad_big},{ad_small},format=yuv420p[v]")
+              f"{hook_draw},"
+              + (f"{ad_big},{ad_small}," if ad_label(cfg) else "") + "format=yuv420p[v]")
         out = out_dir / f"{name}.mp4"
         run([FFMPEG, "-v", "error", "-y", "-ss", ss, "-i", str(seg), "-t", f"{dur}",
              "-filter_complex", vf, "-map", "[v]", "-map", "0:a",
@@ -396,7 +414,8 @@ def main():
     if args.without and not args.edit:
         ap.error("--without needs --edit")
 
-    cfg = yaml.safe_load(open(ROOT / "campaigns" / f"{args.campaign}.yaml"))
+    from pipeline import config
+    cfg = config.load(args.campaign)  # --campaign is the source (streamer) id
     d = ROOT / "data" / args.campaign / args.vod_id
     r = json.load(open(d / "rankings.json"))
     trans = json.load(open(d / "transcripts.json"))

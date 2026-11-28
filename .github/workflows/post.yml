@@ -1,9 +1,9 @@
 name: Post clips
 
-# Hourly. The code only posts inside the hours set in campaigns/asianjeff.yaml (autopost),
+# Hourly. The code only posts inside the hours set in channel.yaml (autopost),
 # up to the daily cap, with a minimum gap between posts on each platform.
 on:
-  # Paused 2026-11-25: AsianJeff campaign is out of budget. Restore to resume:
+  # Paused 2026-11-25. Restore (commit as arjun87743) once the accounts are rebranded to ClipCartel:
   # schedule:
   #   - cron: "9 * * * *"
   workflow_dispatch:
@@ -23,7 +23,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CAMPAIGN: asianjeff
   GH_TOKEN: ${{ github.token }}
 
 jobs:
@@ -55,8 +54,8 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |
-          python pipeline/cloud.py post --campaign "$CAMPAIGN"
-          python pipeline/cloud.py status --campaign "$CAMPAIGN"
+          python pipeline/cloud.py post
+          python pipeline/cloud.py status
 
       - name: Save state
         if: always()

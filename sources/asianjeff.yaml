@@ -1,0 +1,48 @@
+# AsianJeff (twitch.tv/asianjeff). GTA 6 playthrough streams; his other streams are Fortnite.
+# Streamer settings only: where his facecam and overlays sit, and detection tweaks.
+# Campaign pay and caption rules live in campaigns/asianjeff.yaml (inactive since 2026-11-24).
+
+id: asianjeff
+enabled: true
+name: AsianJeff
+
+source:
+  name: AsianJeff
+  platform: twitch
+  channel: asianjeff
+  vod_filter: "GTA 6"  # only use streams whose title mentions GTA 6 (his other streams are Fortnite)
+
+caption:
+  hashtags: ["#gta6", "#gta6clips", "#asianjeff"]   # added to the channel hashtags
+
+rules:
+  source_from: "2026-11-19"   # his GTA 6 playthrough started Nov 19
+
+# Pixel boxes measured on the 1280x720 VOD 2933231152 (2026-11-19).
+# Scale proportionally if a different resolution is downloaded.
+layout:
+  source_resolution: [1280, 720]
+  facecam:
+    normal: {x: 0, y: 216, w: 322, h: 242}     # most of the stream
+    large: {x: 0, y: 210, w: 395, h: 228}      # used early in the stream (before about 0:40) and some cutscenes; render.py detects which
+  # Boxes he switches to mid-clip. Only the edit layer follows switches (first seen in clip #13 at 20 s).
+  facecam_switch:
+    small: {x: 8, y: 269, w: 301, h: 169}
+  # Areas to keep OUT of the gameplay crop: stream chat overlay (can show spoilers,
+  # e.g. "Lucia dies" was visible at 0:20:00) and his "Rice today" counter.
+  exclude:
+    chat_overlay: {x: 915, y: 0, w: 365, h: 100}
+    rice_counter: {x: 0, y: 470, w: 230, h: 50}
+  # The gameplay crop is computed per layout in pipeline/render.py (right of the facecam,
+  # below the chat overlay, centred on the screen middle).
+
+# Signals that a moment is a cutscene (reject as standalone content, hard rule 8):
+cutscene_signals:
+  - letterbox bars (black top and bottom)   # reliable; used by pipeline/detect.py
+  - in-game subtitles centred near the bottom
+  - facecam switches to the larger box       # only sometimes, do not rely on it alone
+
+# Candidate detection settings (pipeline/detect.py). Anything not set uses the defaults there.
+detect:
+  skip_start_s: 240   # first 4 minutes are "hi chat" greetings, not moments
+  skip_end_s: 240     # last 4 minutes are goodnight / "W" for the stream, not moments

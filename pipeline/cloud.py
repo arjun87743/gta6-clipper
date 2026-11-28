@@ -1,12 +1,18 @@
 """Hands-off entry point for GitHub Actions (and usable on the Mac too).
 
-  python pipeline/cloud.py watch   --campaign asianjeff      # print new VOD ids as JSON (for the workflow)
-  python pipeline/cloud.py process --campaign asianjeff --vod-id ID
-        download -> detect -> transcribe -> rank (Claude, headless) -> render edited clips -> queue
-  python pipeline/cloud.py seed    --campaign asianjeff --vod-id ID
-        same, but uses seed/<campaign>/<id>/rankings.json instead of ranking (already-approved clips)
-  python pipeline/cloud.py post    --campaign asianjeff      # post whatever the schedule says is due
-  python pipeline/cloud.py status  --campaign asianjeff      # one-screen summary
+One channel (channel.yaml, ClipCartel) posts clips from many streamers (sources/*.yaml). A streamer
+with an active paid campaign (campaigns/*.yaml) gets that campaign's captions and Ad label.
+
+  python pipeline/cloud.py watch                             # new VODs across all streamers, as JSON
+  python pipeline/cloud.py process --source asianjeff --vod-id ID
+        download -> (find layout if new streamer) -> detect -> transcribe -> rank (Claude, headless)
+        -> render edited clips -> queue
+  python pipeline/cloud.py seed    --source asianjeff --vod-id ID
+        same, but uses seed/<source>/<id>/rankings.json instead of ranking (already-approved clips)
+  python pipeline/cloud.py post                              # post whatever the schedule says is due
+  python pipeline/cloud.py status                            # one-screen summary
+
+(--campaign still works as another name for --source.)
 
 Clips are posted with no human approval (Arjun's choice, 2026-11-24). Arjun is only told about
 things that need him: submitting a new post on Content Rewards, a YouTube video stuck private,
@@ -22,10 +28,8 @@ import traceback
 from datetime import timedelta, timezone, datetime
 from pathlib import Path
 
-import yaml
-
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from pipeline import captions, state  # noqa: E402
+from pipeline import captions, config, state  # noqa: E402
 from pipeline.tools import ROOT  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -33,8 +37,20 @@ CLIPS_DIR = ROOT / "output" / "clips"   # uploaded as the run's artifact
 PLATFORM_NAMES = captions.PLATFORM_NAMES
 
 
-def cfg_for(campaign):
-    return yaml.safe_load(open(ROOT / "campaigns" / f"{campaign}.yaml"))
+def cfg_for(source):
+    return config.load(source)
+
+
+def item_source(q):
+    """Queue items from before 2026-11-29 have no `source`; their `campaign` was the streamer id."""
+    return q.get("source") or q.get("campaign")
+
+
+def campaign_active(campaign_id):
+    if not campaign_id:
+        return True  # general clip
+    p = config.CAMPAIGNS / f"{campaign_id}.yaml"
+    return p.exists() and bool(config._yaml(p).get("active"))
 
 
 def py(*args):
@@ -59,12 +75,33 @@ def notify(title, body, labels=("clipper",)):
 # ---------- watch ----------
 
 def cmd_watch(a):
+    """New VODs across all enabled streamers: [{"source", "vod"}]. Streamers take turns: the one
+    processed longest ago goes first, and within a streamer the oldest new VOD goes first."""
     from pipeline import twitch
     done = state.load("processed.json", {})
-    finished = {k for k, v in done.items() if v.get("status") in ("done", "failed")}
-    vods = twitch.new_vods(cfg_for(a.campaign), finished)
-    vods = sorted(vods, key=lambda v: v["date"] or "")[: a.limit]  # oldest first, a few per run
-    print(json.dumps([v["id"] for v in vods]))
+    finished = {k for k, v in done.items() if v.get("status") in ("done", "failed", "skipped")}
+    last_run = {}
+    for v in done.values():
+        if v.get("source"):
+            last_run[v["source"]] = max(last_run.get(v["source"], ""), v.get("at", ""))
+    sources = [a.source] if a.source else config.sources()
+    found = []
+    for sid in sources:
+        lay = state.load(f"layouts/{sid}.json", {})
+        if lay and not lay.get("ok") and lay.get("give_up"):
+            print(f"skip {sid}: no usable layout ({lay.get('reason', '')})", file=sys.stderr)
+            continue
+        try:
+            vods = twitch.new_vods(cfg_for(sid), finished)
+        except Exception as e:  # one streamer's channel failing must not stop the others
+            print(f"watch {sid} failed: {e}", file=sys.stderr)
+            state.log("watch_failed", source=sid, error=str(e)[-300:])
+            continue
+        if vods:
+            oldest = sorted(vods, key=lambda v: v["date"] or "")[0]
+            found.append((last_run.get(sid, ""), oldest["date"] or "", sid, oldest["id"]))
+    found.sort()
+    print(json.dumps([{"source": sid, "vod": vid} for _, _, sid, vid in found[: a.limit]]))
 
 
 # ---------- process ----------
@@ -84,35 +121,53 @@ def seed_inputs(d, campaign, vod_id):
 
 
 def cmd_process(a, seed=False):
-    cfg = cfg_for(a.campaign)
-    d = ROOT / "data" / a.campaign / a.vod_id
+    cfg = cfg_for(a.source)
+    d = ROOT / "data" / a.source / a.vod_id
     done = state.load("processed.json", {})
     run_id = os.environ.get("GITHUB_RUN_ID", "local")
     try:
         from pipeline import twitch
-        print(f"== download {a.vod_id}", flush=True)
+        print(f"== download {a.source} {a.vod_id}", flush=True)
         twitch.download(a.vod_id, d)
+        if not cfg.get("layout"):
+            from pipeline import layout_auto
+            print("== find layout (new streamer)", flush=True)
+            res = layout_auto.ensure(a.source, a.vod_id, d)
+            if not res.get("ok"):
+                done[a.vod_id] = {"status": "skipped", "source": a.source, "at": state.iso(),
+                                  "reason": f"no layout: {res.get('reason')}"}
+                state.save("processed.json", done)
+                if res.get("give_up"):
+                    notify(f"Clipper: can't set up {cfg['source'].get('name', a.source)}",
+                           f"Could not find a usable facecam layout for `{a.source}` after "
+                           f"{res.get('tries')} tries, so this streamer is skipped.\n\nLast reason: "
+                           f"{res.get('reason')}\n\nFix: add a `layout:` block to sources/{a.source}.yaml "
+                           f"or set `enabled: false`.")
+                print(f"skipped: {res.get('reason')}")
+                return
+            cfg = cfg_for(a.source)
         if seed:
-            seed_inputs(d, a.campaign, a.vod_id)
+            seed_inputs(d, a.source, a.vod_id)
         else:
             print("== detect", flush=True)
-            py("pipeline/detect.py", "--campaign", a.campaign, "--vod-id", a.vod_id)
+            py("pipeline/detect.py", "--campaign", a.source, "--vod-id", a.vod_id)
         print("== transcribe", flush=True)
-        py("pipeline/transcribe.py", "--campaign", a.campaign, "--vod-id", a.vod_id)
+        py("pipeline/transcribe.py", "--campaign", a.source, "--vod-id", a.vod_id)
         if not seed:
             print("== rank (Claude, headless)", flush=True)
-            py("pipeline/autorank.py", "--campaign", a.campaign, "--vod-id", a.vod_id)
+            py("pipeline/autorank.py", "--campaign", a.source, "--vod-id", a.vod_id,
+               "--streamer", cfg["source"].get("name", a.source))
         print("== render", flush=True)
-        queued = render_and_queue(cfg, d, a.campaign, a.vod_id, run_id)
-        done[a.vod_id] = {"status": "done", "at": state.iso(), "run_id": run_id, "clips": queued,
-                          "seed": seed}
+        queued = render_and_queue(cfg, d, a.source, a.vod_id, run_id)
+        done[a.vod_id] = {"status": "done", "source": a.source, "at": state.iso(), "run_id": run_id,
+                          "clips": queued, "seed": seed}
         state.save("processed.json", done)
-        state.log("processed", vod_id=a.vod_id, clips=len(queued), run_id=run_id)
+        state.log("processed", source=a.source, vod_id=a.vod_id, clips=len(queued), run_id=run_id)
         print(f"\n{len(queued)} clips queued from VOD {a.vod_id}")
     except Exception as e:
         tries = done.get(a.vod_id, {}).get("tries", 0) + 1
-        done[a.vod_id] = {"status": "failed" if tries >= 3 else "retry", "tries": tries, "at": state.iso(),
-                          "error": str(e)[-500:]}
+        done[a.vod_id] = {"status": "failed" if tries >= 3 else "retry", "source": a.source, "tries": tries,
+                          "at": state.iso(), "error": str(e)[-500:]}
         state.save("processed.json", done)
         state.log("process_failed", vod_id=a.vod_id, error=str(e)[-300:])
         if tries >= 3:
@@ -121,7 +176,7 @@ def cmd_process(a, seed=False):
         raise
 
 
-def render_and_queue(cfg, d, campaign, vod_id, run_id):
+def render_and_queue(cfg, d, source, vod_id, run_id):
     from pipeline import edit_layer, rankings
     r = json.load(open(d / "rankings.json"))
     trans = json.load(open(d / "transcripts.json"))
@@ -132,7 +187,7 @@ def render_and_queue(cfg, d, campaign, vod_id, run_id):
     kept = sorted([c for c in r["clips"] if c.get("keep")], key=lambda c: -c["score"])
     out = []
     for idx, c in enumerate(kept):
-        clip_id = f"{campaign}_{vod_id}_c{c['candidate_rank']:02d}"
+        clip_id = f"{source}_{vod_id}_c{c['candidate_rank']:02d}"
         if clip_id in known:
             continue
         try:
@@ -143,10 +198,11 @@ def render_and_queue(cfg, d, campaign, vod_id, run_id):
             continue
         meta = json.load(open(video.with_suffix(".json")))
         hook = meta["hook_used"] or rankings.edit_fields(c)[0]["hook_text"]
-        auto = cfg.get("autopost", {}).get("platforms", [])
+        auto = config.channel().get("autopost", {}).get("platforms", [])
         targets = [p for p in captions.platforms(cfg, meta) if p in auto]
         texts = {p: captions.for_platform(cfg, meta, hook, p) for p in targets}
-        queue.append({"clip_id": clip_id, "vod_id": vod_id, "campaign": campaign, "run_id": run_id,
+        queue.append({"clip_id": clip_id, "vod_id": vod_id, "source": source, "run_id": run_id,
+                      "campaign": cfg.get("campaign_id"), "campaign_url": cfg.get("campaign_url"),
                       "file": video.name, "score": c["score"], "angle": (c.get("angle") or "").lower(),
                       "summary": c.get("summary", ""), "hook": hook, "duration_s": meta["duration_s"],
                       "added_at": state.iso(), "pending": targets, "texts": texts, "posts": {}})
@@ -175,13 +231,41 @@ def due_platforms(cfg, posts_log, now_ist):
     return out
 
 
-def pick(queue, platform, last_angle, avoid_repeat):
-    options = [q for q in queue if platform in q["pending"]]
-    if avoid_repeat and last_angle:
-        fresh = [q for q in options if q["angle"] != last_angle]
-        options = fresh or options
+def postable(q, platform, max_age_days):
+    """Waiting for this platform, not too old, and (for a campaign clip) the campaign is still live.
+    Clips of an ended campaign stay parked: they carry its Ad label and #ad caption."""
+    if platform not in q["pending"] or not campaign_active(q.get("campaign")):
+        return False
+    age = state.now() - state.parse(q["added_at"])
+    return age <= timedelta(days=max_age_days)
+
+
+def pick(queue, platform, recent, ap):
+    """Best clip for this platform.
+    recent: this platform's ok posts, newest last (each has clip_id, angle, source, campaign).
+    Paid campaign clips go first while they are under max_campaign_share of the last campaign_window
+    posts. Then prefer a different streamer and a different angle than the last post; best score wins."""
+    options = [q for q in queue if postable(q, platform, ap.get("max_age_days", 10))]
+    if not options:
+        return None
+    window = recent[-ap.get("campaign_window", 6):]
+    share = sum(bool(x.get("campaign")) for x in window) / max(len(window), 1)
+    paid = [q for q in options if q.get("campaign")]
+    free = [q for q in options if not q.get("campaign")]
+    if paid and (not window or share < ap.get("max_campaign_share", 0.34)) and \
+            not (window and window[-1].get("campaign")):
+        options = paid
+    elif free:
+        options = free
+    else:
+        return None  # only campaign clips left and the cap is reached
+    last = recent[-1] if recent else None
+    if last and ap.get("avoid_same_source_back_to_back", True):
+        options = [q for q in options if item_source(q) != last.get("source")] or options
+    if last and ap.get("avoid_same_angle_back_to_back", True) and last.get("angle"):
+        options = [q for q in options if q["angle"] != last["angle"]] or options
     # Best score first; older clips first on ties so a stream's clips go out in order.
-    return sorted(options, key=lambda q: (-q["score"], q["added_at"]))[0] if options else None
+    return sorted(options, key=lambda q: (-q["score"], q["added_at"]))[0]
 
 
 def fetch_video(item):
@@ -198,7 +282,8 @@ def fetch_video(item):
 
 def cmd_post(a):
     from pipeline import platforms
-    cfg = cfg_for(a.campaign)
+    cfg = config.channel()
+    ap = cfg.get("autopost", {})
     queue = state.load("queue.json", [])
     posts_log = state.load("posts.json", [])
     now_ist = state.now().astimezone(IST)
@@ -207,19 +292,20 @@ def cmd_post(a):
         print(f"nothing due at {now_ist:%H:%M} IST (platforms due: {plats or 'none'}, "
               f"queued: {sum(bool(q['pending']) for q in queue)})")
         return
-    avoid = cfg.get("autopost", {}).get("avoid_same_angle_back_to_back", True)
     new_posts = []
     for p in plats:
-        last = next((x for x in reversed(posts_log) if x["platform"] == p and x.get("ok")), None)
-        item = pick(queue, p, last and last.get("angle"), avoid)
+        recent = [x for x in posts_log if x["platform"] == p and x.get("ok")]
+        item = pick(queue, p, recent, ap)
         if not item:
+            print(f"{p}: nothing postable (queue empty, too old, or campaign ended)")
             continue
         t = item["texts"][p]
         try:
             video = fetch_video(item)
             res = platforms.post(p, video, t["title"], t["text"])
             entry = {"at": state.iso(), "platform": p, "clip_id": item["clip_id"], "angle": item["angle"],
-                     "ok": True, **res}
+                     "source": item_source(item), "campaign": item.get("campaign"),
+                     "campaign_url": item.get("campaign_url"), "ok": True, **res}
             item["posts"][p] = res["url"]
             new_posts.append(entry)
             print(f"posted {item['clip_id']} to {p}: {res['url']}", flush=True)
@@ -239,14 +325,16 @@ def cmd_post(a):
         state.save("posts.json", posts_log)
         state.log("post", platform=p, clip_id=item["clip_id"], ok=entry["ok"])
 
-    ok = [x for x in new_posts if x.get("ok")]
-    if ok:
-        mins = cfg.get("rules", {}).get("submit_within_minutes", 30)
+    # Only paid campaign posts need submitting; general clips just grow the channel.
+    paid = [x for x in new_posts if x.get("ok") and x.get("campaign")]
+    if paid:
+        ccfg = cfg_for(paid[0]["source"])
+        mins = ccfg.get("rules", {}).get("submit_within_minutes", 30)
         lines = [f"- **{PLATFORM_NAMES.get(x['platform'], x['platform'])}**: {x['url']}"
-                 + (f"\n  - ⚠️ {x['note']}" if x.get("note") else "") for x in ok]
-        notify(f"Submit now: {ok[0]['clip_id']} ({len(ok)} post{'s' if len(ok) > 1 else ''})",
-               f"New posts are live. Submit each link on Content Rewards within {mins} minutes:\n"
-               f"{cfg.get('campaign_url')}\n\n" + "\n".join(lines)
+                 + (f"\n  - ⚠️ {x['note']}" if x.get("note") else "") for x in paid]
+        notify(f"Submit now: {paid[0]['clip_id']} ({len(paid)} post{'s' if len(paid) > 1 else ''})",
+               f"New campaign posts are live. Submit each link on Content Rewards within {mins} minutes:\n"
+               f"{paid[0].get('campaign_url')}\n\n" + "\n".join(lines)
                + "\n\nClose this issue once submitted.")
 
 
@@ -259,11 +347,20 @@ def cmd_status(a):
     ok = [p for p in posts if p.get("ok")]
     print(f"VODs processed: {sum(v.get('status') == 'done' for v in done.values())}   "
           f"failed: {sum(v.get('status') == 'failed' for v in done.values())}")
-    print(f"Clips queued (still to post somewhere): {sum(bool(q['pending']) for q in queue)}")
+    waiting = [q for q in queue if q["pending"]]
+    parked = [q for q in waiting if not campaign_active(q.get("campaign"))]
+    print(f"Clips queued (still to post somewhere): {len(waiting) - len(parked)}"
+          f"   parked (campaign ended): {len(parked)}")
+    by_src = {}
+    for q in waiting:
+        if q not in parked:
+            by_src[item_source(q)] = by_src.get(item_source(q), 0) + 1
+    if by_src:
+        print("  by streamer: " + ", ".join(f"{k} {v}" for k, v in sorted(by_src.items())))
     print(f"Posts: {len(ok)} ok, {len(posts) - len(ok)} failed")
     for p in ok[-10:]:
         print(f"  {p['at'][:16]}  {p['platform']:<15} {p['clip_id']}  {p['url']}")
-    nxt = sorted([q for q in queue if q["pending"]], key=lambda q: (-q["score"], q["added_at"]))[:3]
+    nxt = sorted([q for q in waiting if q not in parked], key=lambda q: (-q["score"], q["added_at"]))[:3]
     for q in nxt:
         print(f"  next: {q['clip_id']} ({q['score']}) -> {', '.join(q['pending'])}  {q['hook']}")
 
@@ -271,12 +368,12 @@ def cmd_status(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["watch", "process", "seed", "post", "status"])
-    ap.add_argument("--campaign", default="asianjeff")
+    ap.add_argument("--source", "--campaign", dest="source", help="streamer id (sources/<id>.yaml)")
     ap.add_argument("--vod-id")
     ap.add_argument("--limit", type=int, default=1)
     a = ap.parse_args()
-    if a.cmd in ("process", "seed") and not a.vod_id:
-        ap.error("--vod-id is required")
+    if a.cmd in ("process", "seed") and not (a.vod_id and a.source):
+        ap.error("--source and --vod-id are required")
     {"watch": cmd_watch, "process": cmd_process, "seed": lambda x: cmd_process(x, seed=True),
      "post": cmd_post, "status": cmd_status}[a.cmd](a)
 

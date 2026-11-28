@@ -2,8 +2,9 @@
 
 `build()` makes the human-readable caption file (review page, manual posting).
 `for_platform()` returns the exact text the auto-poster uses for one platform.
-Campaign wording comes from campaigns/<campaign>.yaml; any field still set to TODO makes the
-caption INCOMPLETE, and the auto-poster refuses to post it.
+General clips use channel.yaml wording (credit the streamer, no ad disclosure). Clips of a streamer
+with an active campaign use campaigns/<campaign>.yaml on top; any campaign field still set to TODO
+makes the caption INCOMPLETE, and the auto-poster refuses to post it.
 """
 from datetime import date
 
@@ -11,7 +12,7 @@ PLATFORM_NAMES = {"tiktok": "TikTok", "instagram": "Instagram Reels",
                   "youtube_shorts": "YouTube Shorts", "x": "X"}
 
 # Rotated per clip so captions are not identical (hard rule 10).
-TEMPLATES = ["{hook}", "{hook} 😭", "{hook} | {streamer} plays GTA 6"]
+TEMPLATES = ["{hook}", "{hook} 😭", "{hook} | {streamer}"]
 
 
 def _todo(v):
@@ -25,6 +26,8 @@ def platforms(cfg, meta):
 
 
 def missing_fields(cfg):
+    if not cfg.get("campaign_id"):
+        return []  # general clip: nothing campaign-specific to fill in
     cap = cfg.get("caption", {})
     missing = [k for k in ("required_text", "required_hashtags") if _todo(cap.get(k))]
     if _todo(cfg.get("campaign_url")):
@@ -34,10 +37,11 @@ def missing_fields(cfg):
 
 def tag_list(cfg, platform):
     cap = cfg.get("caption", {})
-    tags = [cap.get("disclosure_caption", "#ad")]
+    tags = [cap.get("disclosure_caption") or ""]
     req = cap.get("required_hashtags") or []
     tags += [t for t in req if not _todo(t)]
-    tags += cap.get("extra_hashtags") or []
+    tags += cap.get("hashtags") or []        # the streamer's own tags (sources/<id>.yaml)
+    tags += cap.get("extra_hashtags") or []  # channel tags, or the campaign's when one is active
     if platform == "youtube_shorts":
         tags.append("#shorts")
     out = []
@@ -53,12 +57,17 @@ def for_platform(cfg, meta, hook, platform):
     if missing:
         raise ValueError(f"campaign caption fields incomplete: {', '.join(missing)}")
     cap = cfg.get("caption", {})
-    streamer = cfg.get("source", {}).get("channel", "")
+    src = cfg.get("source", {})
+    streamer = src.get("name") or src.get("channel", "")
     line = TEMPLATES[meta["candidate_rank"] % len(TEMPLATES)].format(hook=hook, streamer=streamer)
     req_text = "" if _todo(cap.get("required_text")) else cap["required_text"].strip()
+    credit = (cap.get("credit") or "").format(streamer=streamer, channel=src.get("channel", ""))
     body = " ".join(x for x in [line, req_text, cap.get("mention", "")] if x)
+    if credit and not cfg.get("campaign_id"):
+        body = f"{body}\n{credit}"
     if platform == "youtube_shorts":
-        return {"title": f"{hook} #ad"[:100], "text": f"{body}\n{tag_list(cfg, platform)}"}
+        ad = " #ad" if cap.get("disclosure_caption") else ""
+        return {"title": f"{hook}{ad}"[:100], "text": f"{body}\n{tag_list(cfg, platform)}"}
     if platform == "x":
         return {"title": "", "text": f"{body} {tag_list(cfg, platform)}"[:280]}
     return {"title": "", "text": f"{body}\n\n{tag_list(cfg, platform)}"}
