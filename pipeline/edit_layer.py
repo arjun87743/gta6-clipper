@@ -314,12 +314,16 @@ def label_filters(td, hook, hook_from, layout, pos, dur, ad=True):
     bold = base.esc_path(font_file("Arial Black"))
     if hook:
         shown = base.mask(hook) if layout == "game_top_tall" else base.mask(hook).upper()
-        (td / "hook.txt").write_text("\n".join(base.wrap_balanced(shown, 18)))
         font = base.esc_path(font_file("Impact" if layout == "game_top" else "Arial Black"))
         box = "box=1:boxcolor=black@0.72:boxborderw=22" if pos["hook_box"] else "borderw=0"
-        filters.append(f"drawtext=fontfile='{font}':textfile='{base.esc_path(td / 'hook.txt')}':expansion=none:"
-                       f"fontsize=60:line_spacing=10:text_align=C:fontcolor=white:x=(w-tw)/2:y={pos['hook_y']}:"
-                       f"{box}:enable='gte(t,{hook_from})*lt(t,{dur})'")
+        # One drawtext per line: ffmpeg's text shaper draws a newline inside a textfile as a
+        # missing-glyph box ("WE DID NOT DO□"), seen on the first Boeshi clips (2026-11-29).
+        for i, line in enumerate(base.wrap_balanced(shown, 18)):
+            f = td / f"hook{i}.txt"
+            f.write_text(line)
+            filters.append(f"drawtext=fontfile='{font}':textfile='{base.esc_path(f)}':expansion=none:"
+                           f"fontsize=60:fontcolor=white:x=(w-tw)/2:y={pos['hook_y'] + i * 70}:"
+                           f"{box}:enable='gte(t,{hook_from})*lt(t,{dur})'")
     if not ad:  # general (non-campaign) clip: no Ad label
         return filters
     x, y = pos["ad"]

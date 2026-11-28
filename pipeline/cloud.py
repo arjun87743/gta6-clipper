@@ -161,6 +161,11 @@ def cmd_process(a, seed=False):
             py("pipeline/autorank.py", "--campaign", a.source, "--vod-id", a.vod_id,
                "--streamer", cfg["source"].get("name", a.source))
         print("== render", flush=True)
+        if getattr(a, "rerender", False):  # replace this VOD's not-yet-posted clips
+            queue = state.load("queue.json", [])
+            keep = [q for q in queue if not (q["vod_id"] == a.vod_id and not q.get("posts"))]
+            print(f"   rerender: dropped {len(queue) - len(keep)} unposted clips of this VOD", flush=True)
+            state.save("queue.json", keep)
         queued = render_and_queue(cfg, d, a.source, a.vod_id, run_id)
         done[a.vod_id] = {"status": "done", "source": a.source, "title": title, "at": state.iso(), "run_id": run_id,
                           "clips": queued, "seed": seed}
@@ -374,6 +379,7 @@ def main():
     ap.add_argument("--source", "--campaign", dest="source", help="streamer id (sources/<id>.yaml)")
     ap.add_argument("--vod-id")
     ap.add_argument("--limit", type=int, default=1)
+    ap.add_argument("--rerender", action="store_true", help="replace this VOD's unposted clips")
     a = ap.parse_args()
     if a.cmd in ("process", "seed") and not (a.vod_id and a.source):
         ap.error("--source and --vod-id are required")
