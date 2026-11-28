@@ -1,0 +1,53 @@
+{
+ "ok": true,
+ "tries": 1,
+ "reason": "ok (edge ratio 7.39)",
+ "at": "2026-11-28T21:30:33+00:00",
+ "vod_id": "2939185858",
+ "answer": {
+  "facecam": {
+   "x": 0,
+   "y": 97,
+   "w": 281,
+   "h": 186
+  },
+  "chat_overlay": {
+   "x": 0,
+   "y": 0,
+   "w": 340,
+   "h": 97
+  },
+  "facecam_in_frames": [
+   false,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "notes": "Facecam sits top-left under a small chat strip (seen in frame2); frame0 is a full-screen facecam intro with chat on the right."
+ },
+ "layout": {
+  "source_resolution": [
+   1280,
+   720
+  ],
+  "facecam": {
+   "normal": {
+    "x": 0,
+    "y": 97,
+    "w": 281,
+    "h": 186
+   }
+  },
+  "exclude": {
+   "chat_overlay": {
+    "x": 0,
+    "y": 0,
+    "w": 340,
+    "h": 97
+   }
+  },
+  "auto": true
+ }
+}
