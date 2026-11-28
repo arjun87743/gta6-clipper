@@ -1,0 +1,53 @@
+name: Preview clips
+
+# Grabs frames from the clips a "Process new streams" run made and saves them, with each clip's
+# caption, to the `previews` branch, so the output can be checked without downloading videos.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id of a Process new streams run"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Frames
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p clips out
+          gh run download "${{ inputs.run_id }}" -D clips
+          bash scripts/state.sh pull
+          for f in $(find clips -name "*.mp4"); do
+            id=$(basename "$f" .mp4)
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+            # 4 frames side by side: 1 s, 25%, 60%, last second
+            ffmpeg -v error -y -i "$f" -vf "select='eq(n\,30)+eq(n\,$(python3 -c "print(int($dur*30*0.25))"))+eq(n\,$(python3 -c "print(int($dur*30*0.6))"))+eq(n\,$(python3 -c "print(int(($dur-1)*30))"))',scale=270:480,tile=4x1" -frames:v 1 -q:v 4 "out/$id.jpg"
+            python3 - "$id" >> out/captions.md <<'PY'
+          import json, sys
+          q = json.load(open("state/queue.json"))
+          it = next((x for x in q if x["clip_id"] == sys.argv[1]), None)
+          if it:
+              print(f"## {it['clip_id']}  score {it['score']}  {it['duration_s']:.0f}s\n")
+              for p, t in it["texts"].items():
+                  print(f"**{p}**: {t.get('title','')}\n```\n{t['text']}\n```\n")
+          PY
+          done
+          ls -la out
+      - name: Save to previews branch
+        run: |
+          cd out
+          git init -q -b previews
+          git config user.name clipper-bot
+          git config user.email clipper-bot@users.noreply.github.com
+          git add -A && git commit -q -m "previews for run ${{ inputs.run_id }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" previews
