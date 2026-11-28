@@ -1,0 +1,21 @@
+# Lacy (twitch.tv/lacy). Added 2026-11-29.
+# Lacy: GTA, Fortnite and variety; runs a $30K Reach pool campaign (needs 1M total approved views)
+# Reach campaigns welcome clips from existing accounts in a relevant niche. Their rules: mention
+# Lacy in the caption, use #Lacy, no logos, never show them in a negative light.
+# Layout is found automatically on the first VOD (state/layouts/lacy.json).
+
+id: lacy
+enabled: true
+name: Lacy
+
+source:
+  name: Lacy
+  platform: twitch
+  channel: lacy
+
+caption:
+  hashtags: ["#Lacy"]   # campaign tag; game tags come from the stream title
+
+detect:
+  skip_start_s: 300
+  skip_end_s: 300

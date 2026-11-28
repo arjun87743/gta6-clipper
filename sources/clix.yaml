@@ -1,0 +1,21 @@
+# Clix (twitch.tv/clix). Added 2026-11-29.
+# Clix: Fortnite pro; runs a $5K Reach campaign (500K views per clip)
+# Reach campaigns welcome clips from existing accounts in a relevant niche. Their rules: mention
+# Clix in the caption, use #Clix, no logos, never show them in a negative light.
+# Layout is found automatically on the first VOD (state/layouts/clix.json).
+
+id: clix
+enabled: true
+name: Clix
+
+source:
+  name: Clix
+  platform: twitch
+  channel: clix
+
+caption:
+  hashtags: ["#Clix"]   # campaign tag; game tags come from the stream title
+
+detect:
+  skip_start_s: 300
+  skip_end_s: 300

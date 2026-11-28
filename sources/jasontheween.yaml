@@ -1,0 +1,21 @@
+# JasonTheWeen (twitch.tv/jasontheween). Added 2026-11-29.
+# JasonTheWeen: Fortnite and variety; runs a $9K Reach pool campaign (needs 700K total approved views)
+# Reach campaigns welcome clips from existing accounts in a relevant niche. Their rules: mention
+# JasonTheWeen in the caption, use #JasonTheWeen, no logos, never show them in a negative light.
+# Layout is found automatically on the first VOD (state/layouts/jasontheween.json).
+
+id: jasontheween
+enabled: true
+name: JasonTheWeen
+
+source:
+  name: JasonTheWeen
+  platform: twitch
+  channel: jasontheween
+
+caption:
+  hashtags: ["#JasonTheWeen"]   # campaign tag; game tags come from the stream title
+
+detect:
+  skip_start_s: 300
+  skip_end_s: 300
