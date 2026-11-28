@@ -5,7 +5,17 @@ Used by whoever ranks candidates: Claude in a Claude Code session, or the schedu
 Input: `rank_packet.md` (transcript + chat per candidate). Output: `rankings.json` in the same folder,
 in the format below. `python pipeline/rankings.py --campaign <c> --vod-id <id>` validates it.
 
-Clips ranked by the scheduled run are posted with no human check, so when in doubt, reject.
+Clips ranked by the scheduled run are posted with no human check, so when in doubt about a real
+policy problem (spoilers, slurs, sexual content, real-world harm), reject. Do not reject a clip just
+because the transcript is short or messy: speech recognition misses words over loud game audio, so a
+clear spike in chat plus a strong streamer reaction ("NO WAY", screaming, laughing) is enough evidence
+that a moment happened. Aim to keep the best 3 to 8 moments of a normal stream.
+
+## In-game action is fine
+Many games are about crime, combat and chaos (GTA, shooters, survival games). Police chases, robberies,
+shootouts, crashes, explosions, running people over in the game and getting wanted levels are normal
+gameplay and are often the best clips. Never reject or lower a score for in-game crime or violence.
+Only the streamer's own real-world statements count against a clip (see Reject below).
 
 ## What makes a good clip (score 1 to 10)
 - A clear moment a stranger understands in 2 seconds with no context: a fail, a chase, a funny line,
@@ -31,8 +41,8 @@ come from the Twitch chat log, not from the video. Viewers of the clip never see
 - Nothing happens: menus, idle driving, reading chat out loud with no reaction, greetings, sponsor or
   merch talk.
 - Talk about leaks or unreleased content.
-- The streamer himself makes sexual comments about characters or encourages violence against a person;
-  in-game radio music.
+- The streamer himself makes sexual comments about characters, or encourages violence against a real
+  person (in-game violence is fine); the clip is mostly in-game radio music.
 - The streamer in a clearly negative light: real rage at someone, drama, slurs. Self-deprecating jokes
   about his own driving or aim are fine and often the best clips.
 - Score 5 or below.
