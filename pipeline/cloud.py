@@ -191,7 +191,7 @@ def render_and_queue(cfg, d, source, vod_id, run_id):
     trans_by_rank = {v["rank"]: v for v in trans.values()}
     CLIPS_DIR.mkdir(parents=True, exist_ok=True)
     queue = state.load("queue.json", [])
-    known = {q["clip_id"] for q in queue}
+    known = {q["clip_id"] for q in queue} | {p["clip_id"] for p in state.load("posts.json", [])}  # never repost
     kept = sorted([c for c in r["clips"] if c.get("keep")], key=lambda c: -c["score"])
     out = []
     for idx, c in enumerate(kept):

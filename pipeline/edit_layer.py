@@ -424,8 +424,18 @@ def render_edited(d, cfg, r, c, idx, trans_by_rank, out_dir, without=(), overrid
         write_text(td / "text.ass", base.words_in(trans_by_rank[rank], c["start"], c["end"]), style, idx, pos,
                    geo["game_centre"], dur, total, big_hook, outro_text, "captions" in on, st["caption_scale"])
         labels = label_filters(td, hook, HOOK_S if big_hook else 0, layout, pos, dur, ad=base.ad_label(cfg))
+        ov = (cfg.get("edit") or {}).get("overlay")  # a campaign's required on-screen overlay
+        if ov:
+            n_in = inputs.count("-i")
+            inputs += ["-loop", "1", "-t", f"{total}", "-i", str(ROOT / ov["file"])]
+            cx, cy, cw, ch = ov.get("crop") or (0, 0, -1, -1)
+            crop = f"crop={cw}:{ch}:{cx}:{cy}," if cw > 0 else ""
+            parts.append(f"[{n_in}:v]{crop}scale={ov.get('width', 440)}:-1,format=rgba[ovl]")
         parts.append(f"[joined]subtitles='{base.esc_path(td / 'text.ass')}',"
-                     + ",".join(labels) + ",format=yuv420p[v]")
+                     + ",".join(labels) + (",format=yuv420p[vl]" if ov else ",format=yuv420p[v]"))
+        if ov:  # drawn last, so it stays visible on every frame, outro included
+            parts.append(f"[vl][ovl]overlay={ov.get('x', 40)}:{ov.get('y', 1500)}:eof_action=repeat,"
+                         f"format=yuv420p[v]")
         out = Path(out_path) if out_path else out_dir / f"{name}.mp4"
         tmp = out.with_name(f".{out.stem}.part.mp4")  # swap in only when the render succeeded
         base.run([FFMPEG, "-v", "error", "-y", *inputs, "-filter_complex", ";".join(parts),
