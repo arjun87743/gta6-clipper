@@ -490,9 +490,7 @@
   "hook": "You told me yes, and then no",
   "duration_s": 38.8,
   "added_at": "2026-11-29T10:01:37+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "You told me yes, and then no",
@@ -504,7 +502,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/i9G42eQGPhE"
+   "youtube_shorts": "https://www.youtube.com/shorts/i9G42eQGPhE",
+   "instagram": "https://www.instagram.com/reel/DgVhMERKh_M/"
   },
   "failures": {
    "instagram": 1

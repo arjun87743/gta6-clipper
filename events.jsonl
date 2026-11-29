@@ -37,3 +37,4 @@
 {"at": "2026-11-29T18:37:01+00:00", "event": "post", "platform": "youtube_shorts", "clip_id": "clix_2943708948_c02", "ok": true}
 {"at": "2026-11-29T18:37:36+00:00", "event": "post", "platform": "instagram", "clip_id": "clix_2943708948_c02", "ok": false}
 {"at": "2026-11-29T18:52:52+00:00", "event": "processed", "source": "asianjeff", "vod_id": "2941796006", "clips": 0, "run_id": "46296229735"}
+{"at": "2026-11-29T18:54:00+00:00", "event": "post", "platform": "instagram", "clip_id": "clix_2943708948_c02", "ok": true}
