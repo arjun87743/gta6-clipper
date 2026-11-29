@@ -17,32 +17,51 @@ from pathlib import Path
 import requests
 
 
+GATED = {"fails": 0}  # YouTube bot-gates GitHub runners: stop calling yt-dlp after 2 straight failures
+
+
+def gated():
+    return GATED["fails"] >= 2
+
+
 def sh(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
 def ytdlp_json(vid):
-    for client in ("default", "tv,web_safari", "mweb"):
+    if gated():
+        return {"error": "skipped: YouTube blocks yt-dlp from this runner (bot check)"}
+    for client in ("default", "mweb"):
         args = ["yt-dlp", "-j", "--skip-download", f"https://www.youtube.com/shorts/{vid}"]
         if client != "default":
             args[1:1] = ["--extractor-args", f"youtube:player_client={client}"]
-        r = sh(args, timeout=120)
+        try:
+            r = sh(args, timeout=60)
+        except subprocess.TimeoutExpired:
+            continue
         if r.returncode == 0:
+            GATED["fails"] = 0
             return json.loads(r.stdout)
-    return {"error": r.stderr[-300:]}
+    GATED["fails"] += 1
+    return {"error": "yt-dlp failed (bot check or 403)"}
 
 
 def download(vid, d):
     out = d / f"{vid}.mp4"
-    for client in ("default", "tv,web_safari", "mweb"):
+    if gated():
+        return None, "skipped: YouTube blocks yt-dlp from this runner"
+    for client in ("default", "mweb"):
         args = ["yt-dlp", "-q", "-f", "best[height<=640][ext=mp4]/best[height<=640]/best",
                 "-o", str(out), f"https://www.youtube.com/shorts/{vid}"]
         if client != "default":
             args[1:1] = ["--extractor-args", f"youtube:player_client={client}"]
-        r = sh(args, timeout=300)
+        try:
+            r = sh(args, timeout=180)
+        except subprocess.TimeoutExpired:
+            continue
         if r.returncode == 0 and out.exists():
             return out, None
-    return None, r.stderr[-300:]
+    return None, "download failed"
 
 
 def measure(f, frames_dir, vid):
@@ -141,7 +160,7 @@ def main():
             row["download_error"] = err
         res[vid] = row
         print(vid, json.dumps(row)[:300], flush=True)
-    (out / "measure.json").write_text(json.dumps(res, indent=1))
+        (out / "measure.json").write_text(json.dumps(res, indent=1))
     (out / "own.json").write_text(json.dumps(own_stats(), indent=1))
 
 
