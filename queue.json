@@ -475,5 +475,65 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "clix_2943708948_c02",
+  "vod_id": "2943708948",
+  "source": "clix",
+  "run_id": "46249236202",
+  "campaign": null,
+  "campaign_url": null,
+  "file": "clix_2943708948_c02.mp4",
+  "score": 7,
+  "angle": "comms mixup",
+  "summary": "Duo partner says yes then no mid-fight and the streamer calls out the confusing comms and asks chat whose fault it was",
+  "hook": "You told me yes, and then no",
+  "duration_s": 38.8,
+  "added_at": "2026-11-29T10:01:37+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "You told me yes, and then no",
+    "text": "You told me yes, and then no | Clix\n🎥 Clix on Twitch\n#Clix #gaming #twitch #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "You told me yes, and then no | Clix\n🎥 Clix on Twitch\n\n#Clix #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "clix_2943708948_c03",
+  "vod_id": "2943708948",
+  "source": "clix",
+  "run_id": "46249236202",
+  "campaign": null,
+  "campaign_url": null,
+  "file": "clix_2943708948_c03.mp4",
+  "score": 6,
+  "angle": "taking credit",
+  "summary": "Streamer and teammate celebrate reaching the top five, then argue over who gets the credit",
+  "hook": "Did I get a trophy?",
+  "duration_s": 33.0,
+  "added_at": "2026-11-29T10:04:14+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Did I get a trophy?",
+    "text": "Did I get a trophy?\n🎥 Clix on Twitch\n#Clix #gaming #twitch #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Did I get a trophy?\n🎥 Clix on Twitch\n\n#Clix #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
  }
 ]

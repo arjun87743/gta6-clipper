@@ -96,5 +96,17 @@
   "source": "lacy",
   "at": "2026-11-29T07:41:50+00:00",
   "reason": "no layout: no facecam found (layouts need one)"
+ },
+ "2943708948": {
+  "status": "done",
+  "source": "clix",
+  "title": "🎅 INTRODUCING CLIXMAS 2026 🎅 MASSIVE ANNOUNCEMENT COME NOW 🎅 use code clix",
+  "at": "2026-11-29T10:04:14+00:00",
+  "run_id": "46249236202",
+  "clips": [
+   "clix_2943708948_c02",
+   "clix_2943708948_c03"
+  ],
+  "seed": false
  }
 }
