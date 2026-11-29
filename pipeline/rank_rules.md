@@ -51,6 +51,13 @@ come from the Twitch chat log, not from the video. Viewers of the clip never see
   that promises something viewers never see. Keep these only when his reaction alone carries the clip.
 - Score 5 or below.
 
+## Look at the footage
+You get a frame sheet per candidate (8 frames across its window). What is on screen decides as much
+as what is said: the best clips show the thing the streamer reacts to. Prefer moments where the
+game visibly changes (crash, explosion, fall, chase, kill, glitch, win screen, surprise) over talk
+over a calm scene. If the funny line refers to something not visible in the frames, reject it or
+pick boundaries that include the visible moment.
+
 ## Boundaries
 - 15 to 60 s; aim for 20 to 40 s. Start 1 to 3 s before the setup line, end just after the payoff.
 - Use the transcript timestamps (absolute VOD time). Stay inside the transcribed range.

@@ -26,7 +26,14 @@ posted publicly, so when in doubt, reject.
 
 1. Read {rules} carefully and follow it exactly.
 2. Read {packet} (transcript and chat for each candidate).
-3. Write {out} as valid JSON in the format the rules describe, with "ranked_by": "claude-code-headless"
+3. Look at the frame sheets in {frames_dir}: c<rank>.jpg (rank zero-padded to 2 digits) shows 8 frames
+   taken evenly across that candidate's window, in order left to right, top row first (low
+   resolution; gameplay is the large picture, the facecam a small box). Read every sheet before
+   deciding. Use them to check the moment is visibly on screen: reject, or score lower, when the
+   footage is a menu, loading screen, map, or dull walking or driving while the talk is about
+   something that is not shown. A hook must describe what viewers will actually see or hear.
+   If a sheet is missing, decide from the transcript alone.
+4. Write {out} as valid JSON in the format the rules describe, with "ranked_by": "claude-code-headless"
    and "ranked_at": "{today}". Every candidate in the packet must get an entry, kept or rejected.
    Keep at most {max_keep} clips. Vary outro_type and angle across the kept clips.
 {extra}
@@ -43,12 +50,32 @@ def call_claude(prompt, cwd):
     for k in ("CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY"):
         if env.get(k):
             env[k] = "".join(env[k].split())  # a pasted secret can carry line breaks or spaces
-    p = subprocess.run([exe, "-p", prompt, "--allowedTools", "Read,Write", "--max-turns", "12",
+    p = subprocess.run([exe, "-p", prompt, "--allowedTools", "Read,Write", "--max-turns", "45",
                         "--output-format", "text"], cwd=cwd, env=env, capture_output=True, text=True,
                        timeout=1500)
     if p.returncode != 0:
         raise RuntimeError(f"claude failed ({p.returncode}): {(p.stderr or p.stdout)[-1500:]}")
     return p.stdout
+
+
+def make_sheets(d, cands):
+    """One 4x2 contact sheet per candidate from the 160p VOD, so the ranker can see the footage."""
+    from pipeline.tools import FFMPEG
+    vod = d / "vod.mp4"
+    out = d / "frames"
+    out.mkdir(exist_ok=True)
+    made = 0
+    if not vod.exists() or not FFMPEG:
+        return out, 0
+    for c in cands["candidates"]:
+        s, e = float(c["start"]), float(c["end"])
+        dur = max(e - s, 4.0)
+        sheet = out / f"c{int(c['rank']):02d}.jpg"
+        p = subprocess.run([FFMPEG, "-v", "error", "-y", "-ss", f"{s:.2f}", "-t", f"{dur:.2f}", "-i", str(vod),
+                            "-vf", f"fps=8/{dur:.2f},scale=320:-2,tile=4x2", "-frames:v", "1", "-q:v", "4",
+                            str(sheet)], capture_output=True, text=True)
+        made += p.returncode == 0 and sheet.exists()
+    return out, made
 
 
 def prune(r, cands, trans):
@@ -77,7 +104,9 @@ def main():
     out = d / "rankings.json"
     cands = json.load(open(d / "candidates.json"))
     trans = json.load(open(d / "transcripts.json"))
-    base = dict(rules=os.path.relpath(ROOT / "pipeline" / "rank_rules.md", ROOT),
+    frames_dir, made = make_sheets(d, cands)
+    print(f"frame sheets: {made} of {len(cands['candidates'])}", flush=True)
+    base = dict(frames_dir=os.path.relpath(frames_dir, ROOT), rules=os.path.relpath(ROOT / "pipeline" / "rank_rules.md", ROOT),
                 packet=os.path.relpath(d / "rank_packet.md", ROOT), out=os.path.relpath(out, ROOT),
                 today=date.today().isoformat(), max_keep=args.max_keep, streamer=args.streamer)
 
