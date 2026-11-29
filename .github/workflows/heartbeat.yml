@@ -1,0 +1,41 @@
+name: Heartbeat
+
+# Stand-in for the cron schedules, which GitHub has not been firing for this repo since 29 Nov 2026.
+# One run lasts about 5.5 hours: it starts "Post clips" every hour (the code only posts in the
+# channel's posting hours) and "Process new streams" every 2 hours, then starts the next Heartbeat.
+# It stops itself as soon as GitHub's own scheduled runs appear. Start it once from the Actions tab.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: heartbeat
+  cancel-in-progress: false
+
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Beat
+        run: |
+          schedules_ok() {
+            n=$(gh api "repos/$REPO/actions/runs?event=schedule&per_page=5" \
+                --jq "[.workflow_runs[] | select(.created_at > \"$(date -u -d '-3 hours' +%Y-%m-%dT%H:%M:%SZ)\")] | length")
+            [ "$n" -gt 0 ]
+          }
+          dispatch() { gh api -X POST "repos/$REPO/actions/workflows/$1/dispatches" -f ref=main && echo "started $1 at $(date -u +%H:%M)Z"; }
+          for i in $(seq 0 4); do
+            if schedules_ok; then echo "GitHub schedules are running again; heartbeat stops."; exit 0; fi
+            dispatch post.yml
+            [ $((i % 2)) -eq 0 ] && dispatch process.yml
+            sleep 3900
+          done
+          if schedules_ok; then echo "GitHub schedules are running again; heartbeat stops."; exit 0; fi
+          dispatch heartbeat.yml
