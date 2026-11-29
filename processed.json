@@ -114,5 +114,14 @@
   "source": "jasontheween",
   "at": "2026-11-29T10:38:35+00:00",
   "reason": "no layout: no facecam found (layouts need one)"
+ },
+ "2943083400": {
+  "status": "done",
+  "source": "boeshi",
+  "title": "Streaming GTA 6 (gone right)",
+  "at": "2026-11-29T14:43:28+00:00",
+  "run_id": "46273686031",
+  "clips": [],
+  "seed": false
  }
 }
