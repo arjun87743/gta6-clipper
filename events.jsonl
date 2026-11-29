@@ -19,3 +19,5 @@
 {"at": "2026-11-29T01:06:38+00:00", "event": "processed", "source": "asianjeff", "vod_id": "2943696225", "clips": 0, "run_id": "46208759612"}
 {"at": "2026-11-29T02:45:17+00:00", "event": "layout", "source": "clix", "vod_id": "2938831385", "ok": true, "reason": "ok (edge ratio 8.70)"}
 {"at": "2026-11-29T02:57:49+00:00", "event": "processed", "source": "clix", "vod_id": "2938831385", "clips": 2, "run_id": "46216556360"}
+{"at": "2026-11-29T03:02:19+00:00", "event": "post", "platform": "youtube_shorts", "clip_id": "clix_2938831385_c08", "ok": true}
+{"at": "2026-11-29T03:03:03+00:00", "event": "post", "platform": "instagram", "clip_id": "clix_2938831385_c08", "ok": true}

@@ -380,10 +380,7 @@
   "hook": "We pulled that win out of nowhere",
   "duration_s": 21.8,
   "added_at": "2026-11-29T02:55:44+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "We pulled that win out of nowhere",
@@ -394,7 +391,10 @@
     "text": "We pulled that win out of nowhere | Clix\n🎥 Clix on Twitch\n\n#Clix #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/4FR_mHtriBg",
+   "instagram": "https://www.instagram.com/reel/DgT0W04TrhZ/"
+  }
  },
  {
   "clip_id": "clix_2938831385_c23",
