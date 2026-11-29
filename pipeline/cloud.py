@@ -239,10 +239,20 @@ def due_platforms(cfg, posts_log, now_ist):
     return out
 
 
+def blocked_clips():
+    """Clip ids pulled by hand (one per line in blocked_clips.txt, # for notes). Never posted."""
+    f = ROOT / "blocked_clips.txt"
+    if not f.exists():
+        return set()
+    return {l.split("#")[0].strip() for l in f.read_text().splitlines() if l.split("#")[0].strip()}
+
+
 def postable(q, platform, max_age_days):
-    """Waiting for this platform, not too old, and (for a campaign clip) the campaign is still live.
-    Clips of an ended campaign stay parked: they carry its Ad label and #ad caption."""
+    """Waiting for this platform, not too old, not blocked, and (for a campaign clip) the campaign is
+    still live. Clips of an ended campaign stay parked: they carry its Ad label and #ad caption."""
     if platform not in q["pending"] or not campaign_active(q.get("campaign")):
+        return False
+    if q["clip_id"] in blocked_clips():
         return False
     age = state.now() - state.parse(q["added_at"])
     return age <= timedelta(days=max_age_days)
