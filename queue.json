@@ -375,10 +375,7 @@
   "hook": "Let's not kill the freakin turkeys",
   "duration_s": 34.8,
   "added_at": "2026-11-29T05:19:42+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Let's not kill the freakin turkeys #ad",
@@ -389,7 +386,10 @@
     "text": "Let's not kill the freakin turkeys | Boeshi Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/15-s5Cy7P-8",
+   "instagram": "https://www.instagram.com/reel/DgVDv6pTe7o/"
+  }
  },
  {
   "clip_id": "boeshi_2935956182_c10",
