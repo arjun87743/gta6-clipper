@@ -1,0 +1,46 @@
+name: Instagram token check
+
+# Read-only: shows who each Instagram token belongs to and which permissions it has.
+# Never prints the tokens.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check tokens
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_INSIGHTS_TOKEN: ${{ secrets.IG_INSIGHTS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          H = "https://graph.facebook.com/v21.0"
+          def get(path, tok, **p):
+              p["access_token"] = tok
+              try:
+                  with urllib.request.urlopen(f"{H}/{path}?{urllib.parse.urlencode(p)}", timeout=30) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  return json.load(e)
+          ig = os.environ.get("IG_USER_ID", "")
+          for name in ("IG_TOKEN", "IG_INSIGHTS_TOKEN"):
+              tok = "".join((os.environ.get(name) or "").split())
+              print(f"== {name}: {'set' if tok else 'not set'}")
+              if not tok:
+                  continue
+              print("me:", get("me", tok, fields="id,name"))
+              perms = get("me/permissions", tok)
+              print("permissions:", [(x["permission"], x["status"]) for x in perms.get("data", [])] or perms)
+              print("ig account:", get(ig, tok, fields="id,username"))
+              media = get(f"{ig}/media", tok, fields="id", limit=1)
+              print("latest media:", media)
+              mid = (media.get("data") or [{}])[0].get("id")
+              if mid:
+                  print("insights:", get(f"{mid}/insights", tok, metric="views,reach"))
+          PY
