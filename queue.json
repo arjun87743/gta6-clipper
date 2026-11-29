@@ -277,96 +277,6 @@
   }
  },
  {
-  "clip_id": "boeshi_2935956182_c06",
-  "vod_id": "2935956182",
-  "source": "boeshi",
-  "run_id": "46197097614",
-  "campaign": null,
-  "campaign_url": null,
-  "file": "boeshi_2935956182_c06.mp4",
-  "score": 7,
-  "angle": "glitch swim",
-  "summary": "Streamer notices his companion fell in the water: 'She fell in the frickin' water.'",
-  "hook": "Did she just fall in the water?",
-  "duration_s": 25.2,
-  "added_at": "2026-11-28T22:46:23+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
-  "texts": {
-   "youtube_shorts": {
-    "title": "Did she just fall in the water?",
-    "text": "Did she just fall in the water?\n🎥 Boeshi on Twitch\n#gta6 #gta6clips #boeshi #gaming #twitch #streamer #shorts"
-   },
-   "instagram": {
-    "title": "",
-    "text": "Did she just fall in the water?\n🎥 Boeshi on Twitch\n\n#gta6 #gta6clips #boeshi #gaming #twitch #streamer"
-   }
-  },
-  "posts": {}
- },
- {
-  "clip_id": "boeshi_2935956182_c11",
-  "vod_id": "2935956182",
-  "source": "boeshi",
-  "run_id": "46197097614",
-  "campaign": null,
-  "campaign_url": null,
-  "file": "boeshi_2935956182_c11.mp4",
-  "score": 7,
-  "angle": "locked out",
-  "summary": "Wanted by police, streamer begs Donny to let him into the trailer: 'Donny, open the friggin door!'",
-  "hook": "\"Donny, they're coming after me!\"",
-  "duration_s": 39.8,
-  "added_at": "2026-11-28T22:48:49+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
-  "texts": {
-   "youtube_shorts": {
-    "title": "\"Donny, they're coming after me!\"",
-    "text": "\"Donny, they're coming after me!\" | Boeshi\n🎥 Boeshi on Twitch\n#gta6 #gta6clips #boeshi #gaming #twitch #streamer #shorts"
-   },
-   "instagram": {
-    "title": "",
-    "text": "\"Donny, they're coming after me!\" | Boeshi\n🎥 Boeshi on Twitch\n\n#gta6 #gta6clips #boeshi #gaming #twitch #streamer"
-   }
-  },
-  "posts": {}
- },
- {
-  "clip_id": "boeshi_2935956182_c14",
-  "vod_id": "2935956182",
-  "source": "boeshi",
-  "run_id": "46197097614",
-  "campaign": null,
-  "campaign_url": null,
-  "file": "boeshi_2935956182_c14.mp4",
-  "score": 7,
-  "angle": "mystery turkey",
-  "summary": "Streamer tries not to kill the turkeys, then is baffled how one broke its neck without him touching it.",
-  "hook": "\"I didn't even hit him!\"",
-  "duration_s": 34.5,
-  "added_at": "2026-11-28T22:51:09+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
-  "texts": {
-   "youtube_shorts": {
-    "title": "\"I didn't even hit him!\"",
-    "text": "\"I didn't even hit him!\" | Boeshi\n🎥 Boeshi on Twitch\n#gta6 #gta6clips #boeshi #gaming #twitch #streamer #shorts"
-   },
-   "instagram": {
-    "title": "",
-    "text": "\"I didn't even hit him!\" | Boeshi\n🎥 Boeshi on Twitch\n\n#gta6 #gta6clips #boeshi #gaming #twitch #streamer"
-   }
-  },
-  "posts": {}
- },
- {
   "clip_id": "clix_2938831385_c08",
   "vod_id": "2938831385",
   "source": "clix",
@@ -417,6 +327,156 @@
    "instagram": {
     "title": "",
     "text": "I'm gonna kill them | Clix\n🎥 Clix on Twitch\n\n#Clix #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "boeshi_2935956182_c06",
+  "vod_id": "2935956182",
+  "source": "boeshi",
+  "run_id": "46226367919",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "file": "boeshi_2935956182_c06.mp4",
+  "score": 7,
+  "angle": "npc water mishap",
+  "summary": "Lucia falls in the water and Boeshi reacts with 'I'm sorry, Lucia, I duked you too hard'.",
+  "hook": "Did Lucia fall in the water?",
+  "duration_s": 26.2,
+  "added_at": "2026-11-29T04:58:18+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Did Lucia fall in the water? #ad",
+    "text": "Did Lucia fall in the water? Full stream at twitch.tv/darealboeshi\n#ad #Boeshi #gta6 #gta6clips #gaming #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Did Lucia fall in the water? Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "boeshi_2935956182_c11",
+  "vod_id": "2935956182",
+  "source": "boeshi",
+  "run_id": "46226367919",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "file": "boeshi_2935956182_c11.mp4",
+  "score": 7,
+  "angle": "locked out",
+  "summary": "Wanted and chased by police, Boeshi begs Donny to open the trailer door.",
+  "hook": "\"Donny, they're coming after me!\"",
+  "duration_s": 37.8,
+  "added_at": "2026-11-29T05:00:10+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "\"Donny, they're coming after me!\" #ad",
+    "text": "\"Donny, they're coming after me!\" | Boeshi Full stream at twitch.tv/darealboeshi\n#ad #Boeshi #gta6 #gta6clips #gaming #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "\"Donny, they're coming after me!\" | Boeshi Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "boeshi_2935956182_c14",
+  "vod_id": "2935956182",
+  "source": "boeshi",
+  "run_id": "46226367919",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "file": "boeshi_2935956182_c14.mp4",
+  "score": 6,
+  "angle": "turkey incident",
+  "summary": "Boeshi tries not to kill the turkeys, then confusedly insists he broke one's neck without even hitting it.",
+  "hook": "\"How did I break your neck?\"",
+  "duration_s": 33.0,
+  "added_at": "2026-11-29T05:01:59+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "\"How did I break your neck?\" #ad",
+    "text": "\"How did I break your neck?\" | Boeshi Full stream at twitch.tv/darealboeshi\n#ad #Boeshi #gta6 #gta6clips #gaming #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "\"How did I break your neck?\" | Boeshi Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "boeshi_2935956182_c12",
+  "vod_id": "2935956182",
+  "source": "boeshi",
+  "run_id": "46226367919",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "file": "boeshi_2935956182_c12.mp4",
+  "score": 6,
+  "angle": "own laugh",
+  "summary": "Boeshi complains he can't laugh nonchalantly and declares himself the 'mostchalant' person ever.",
+  "hook": "\"I'm the mostchalant person\"",
+  "duration_s": 29.0,
+  "added_at": "2026-11-29T05:03:27+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "\"I'm the mostchalant person\" #ad",
+    "text": "\"I'm the mostchalant person\" Full stream at twitch.tv/darealboeshi\n#ad #Boeshi #gta6 #gta6clips #gaming #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "\"I'm the mostchalant person\" Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "boeshi_2935956182_c10",
+  "vod_id": "2935956182",
+  "source": "boeshi",
+  "run_id": "46226367919",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "file": "boeshi_2935956182_c10.mp4",
+  "score": 6,
+  "angle": "chore complaints",
+  "summary": "Boeshi promises to act natural, asks if he can beat up Cal, can't, and complains about doing chores again.",
+  "hook": "\"What if I beat up Cal?\"",
+  "duration_s": 39.2,
+  "added_at": "2026-11-29T05:05:19+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "\"What if I beat up Cal?\" #ad",
+    "text": "\"What if I beat up Cal?\" 😭 Full stream at twitch.tv/darealboeshi\n#ad #Boeshi #gta6 #gta6clips #gaming #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "\"What if I beat up Cal?\" 😭 Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
    }
   },
   "posts": {}
