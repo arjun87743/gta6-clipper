@@ -1,0 +1,41 @@
+name: Fetch asset
+
+# Downloads a file (e.g. a campaign's required overlay from Google Drive) and saves it, plus a small
+# JPEG preview, on the `assets` branch so it can be checked and copied into the repo.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Direct download URL"
+        required: true
+      name:
+        description: "File name to save, e.g. boeshi_overlay.png"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download
+        run: |
+          mkdir out && cd out
+          curl -sSL -o "${{ inputs.name }}" "${{ inputs.url }}"
+          file "${{ inputs.name }}"
+          python3 -c "from PIL import Image; im=Image.open('${{ inputs.name }}'); print(im.size, im.mode)" || true
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+          ffmpeg -v error -y -i "${{ inputs.name }}" -vf "scale=480:-1,format=rgba,pad=iw:ih:0:0:0x808080" -frames:v 1 preview.png || true
+          ls -la
+      - name: Save to assets branch
+        run: |
+          cd out
+          git init -q -b assets
+          git config user.name clipper-bot
+          git config user.email clipper-bot@users.noreply.github.com
+          git add -A && git commit -q -m "fetched ${{ inputs.name }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" assets
