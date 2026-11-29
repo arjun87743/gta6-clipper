@@ -44,7 +44,7 @@ autopost:
   avoid_same_source_back_to_back: true
   # Paid campaign clips are at most this share of the last `campaign_window` posts on a platform,
   # so the channel reads as a clip channel, not an ad feed.
-  max_campaign_share: 0.34
+  max_campaign_share: 0.5   # raised 2026-11-29 once the first paying campaign (Boeshi) was joined
   campaign_window: 6
   max_age_days: 10        # older queued clips are not posted (artifacts are kept 30 days)
 

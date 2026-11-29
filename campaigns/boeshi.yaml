@@ -1,0 +1,55 @@
+# Boeshi GTA 6 Clipping (ClipLaunch, Content Rewards). Joined 2026-11-29 as Arjun.
+# Rules read 2026-11-29 from the ClipLaunch brief (Notion, linked on the campaign page).
+# Budgets change daily: when the campaign runs out, set active: false (its queued clips are parked).
+
+id: boeshi
+active: true
+name: Boeshi GTA 6 Clipping
+network: ClipLaunch
+campaign_url: https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69
+rules_url: https://app.notion.com/p/Boeshi-GTA-6-Clipping-Full-Rules-Brief-4158e335832381febd29c4548e838f42
+
+source: boeshi   # sources/boeshi.yaml
+
+platforms: [youtube_shorts, instagram]
+
+pay:
+  cpm_usd: 1.00
+  min_per_clip_usd: 3        # about 3,000 views
+  max_per_clip_usd: 300
+  budget_usd: 1750           # about $685 left on 2026-11-29
+  type: cpm
+
+caption:
+  disclosure_overlay: ""     # no on-screen Ad label required; the Twitch overlay below is required instead
+  disclosure_caption: "#ad"  # we are paid per view, so disclose in the caption
+  required_text: "Full stream at twitch.tv/darealboeshi"   # brief: tag his Twitch in every caption
+  required_hashtags: ["#Boeshi"]
+  mention: ""
+  extra_hashtags: ["#gta6", "#gta6clips", "#gaming"]
+
+rules:
+  facecam_required: true
+  min_clip_s: 15
+  max_clip_s: 60
+  submit_within_minutes: 30            # not in the brief; Content Rewards practice, submit promptly
+  min_views_for_payout: 3000
+  source_from: "2026-11-19"            # recent GTA 6 VODs only
+  audience: "at least 40% tier 1 (USA, UK, CAN, AUS)"
+  keep_live_days: 30                   # every clip must stay up 30 days
+  min_engagement_rate: 0.008           # 0.8%
+  no_reposts: true                     # never post the same or nearly identical clip more than 5 times
+
+# Brief: keep the provided Twitch overlay clearly visible for the whole video.
+# Favoured content: jokes about his voice, the mewing he does when focusing or scared, chaotic chases.
+edit:
+  rules_verified: true
+  allow_sfx: true
+  allow_music: false
+  allow_overlays: true
+  overlay:
+    file: assets/overlays/boeshi_overlay.png   # "Boeshi Overlay.png" from the campaign Drive folder
+    crop: [162, 68, 1843, 656]                 # x, y, w, h of the badge inside the 2172x724 PNG
+    width: 480
+    x: 40
+    y: 1400
