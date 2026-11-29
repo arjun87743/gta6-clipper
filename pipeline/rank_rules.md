@@ -45,6 +45,10 @@ come from the Twitch chat log, not from the video. Viewers of the clip never see
   person (in-game violence is fine); the clip is mostly in-game radio music.
 - The streamer in a clearly negative light: real rage at someone, drama, slurs. Self-deprecating jokes
   about his own driving or aim are fine and often the best clips.
+- The payoff is something the streamer only describes or asks about ("did she just fall in the
+  water?", "did you see that?") rather than his own reaction or action. You cannot see the footage,
+  and the event often happened earlier or off-screen, so the clip shows a dull scene under a hook
+  that promises something viewers never see. Keep these only when his reaction alone carries the clip.
 - Score 5 or below.
 
 ## Boundaries
@@ -55,7 +59,8 @@ come from the Twitch chat log, not from the video. Viewers of the clip never see
 
 ## Hooks
 - 2 to 3 per clip, each under 50 characters, all different formats (question, statement, quote from
-  the clip). No clickbait about things that do not happen in the clip. No spoilers. Never show the
+  the clip). No clickbait about things that do not happen in the clip. Never build a hook on an
+  event the streamer is only describing (it may not be on screen); hook on what he does or says. No spoilers. Never show the
   streamer in a negative light (no mocking his skill, no rage bait or drama framing); his own words make the safest hooks. Hooks are on-screen
   text; the "Ad" disclosure is added separately at render time.
 
