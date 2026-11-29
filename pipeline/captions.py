@@ -62,6 +62,17 @@ def tag_list(cfg, platform):
     return " ".join(out)
 
 
+def post_title(meta, hook, streamer):
+    """Post title: the ranker's `title` (streamer first, see rank_rules.md), else "<streamer>: <hook>".
+    The streamer's name is always in it, since people search for it."""
+    t = " ".join(str(meta.get("post_title") or "").split())[:90]
+    if not t:
+        return f"{streamer}: {hook}" if streamer else hook
+    if streamer and streamer.lower() not in t.lower():
+        t = f"{streamer}: {t}"
+    return t
+
+
 def for_platform(cfg, meta, hook, platform):
     """{'title', 'text'} ready to post. Raises if campaign fields are incomplete."""
     missing = missing_fields(cfg)
@@ -70,7 +81,9 @@ def for_platform(cfg, meta, hook, platform):
     cap = cfg.get("caption", {})
     src = cfg.get("source", {})
     streamer = src.get("name") or src.get("channel", "")
-    line = TEMPLATES[meta["candidate_rank"] % len(TEMPLATES)].format(hook=hook, streamer=streamer)
+    title = post_title(meta, hook, streamer)
+    line = title if meta.get("post_title") else \
+        TEMPLATES[meta["candidate_rank"] % len(TEMPLATES)].format(hook=hook, streamer=streamer)
     req_text = "" if _todo(cap.get("required_text")) else cap["required_text"].strip()
     credit = (cap.get("credit") or "").format(streamer=streamer, channel=src.get("channel", ""))
     body = " ".join(x for x in [line, req_text, cap.get("mention", "")] if x)
@@ -78,7 +91,7 @@ def for_platform(cfg, meta, hook, platform):
         body = f"{body}\n{credit}"
     if platform == "youtube_shorts":
         ad = " #ad" if cap.get("disclosure_caption") else ""
-        return {"title": f"{hook}{ad}"[:100], "text": f"{body}\n{tag_list(cfg, platform)}"}
+        return {"title": f"{title[:100 - len(ad)]}{ad}", "text": f"{body}\n{tag_list(cfg, platform)}"}
     if platform == "x":
         return {"title": "", "text": f"{body} {tag_list(cfg, platform)}"[:280]}
     return {"title": "", "text": f"{body}\n\n{tag_list(cfg, platform)}"}

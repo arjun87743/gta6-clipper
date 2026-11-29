@@ -18,6 +18,13 @@ gameplay and are often the best clips. Never reject or lower a score for in-game
 Only the streamer's own real-world statements count against a clip (see Reject below).
 
 ## What makes a good clip (score 1 to 10)
+See docs/playbook.md for what is going viral right now (updated weekly). Current winners (Nov 2026):
+- One clear situation with a twist, told in one line: "was so cool... for 10 seconds", "jinxes his
+  $1,700 rental supercar", "only had to make ONE turn". Overconfidence then instant failure is the
+  most reliable shape.
+- The streamer saying something surprising about himself or his career ("qualified for the World Cup
+  at 13", "still at my peak at 21"). These beat gameplay clips for Clix by 5 to 10 times.
+- Two streamers playing off each other (Lacy and Jason calling each other out, pranks, a kind moment).
 - A clear moment a stranger understands in 2 seconds with no context: a fail, a chase, a funny line,
   a big reaction, a rant, a "chat is backseating him" struggle, a surprise.
 - The streamer's own voice and reaction carry it. Clips that are mostly game dialogue score low.
@@ -59,7 +66,10 @@ over a calm scene. If the funny line refers to something not visible in the fram
 pick boundaries that include the visible moment.
 
 ## Boundaries
-- 15 to 60 s; aim for 20 to 40 s. Start 1 to 3 s before the setup line, end just after the payoff.
+- 15 to 60 s; aim for 15 to 25 s. The best recent single-moment clips of our streamers are 13 to 19 s
+  (Nov 2026); go past 30 s only when the story truly needs it. Start at most 1 s before the setup
+  line (never on greetings or silence), cut the slowest line, end right on the payoff or reaction.
+- The first 2 s must already show or say the situation: something is happening when the clip opens.
 - Use the transcript timestamps (absolute VOD time). Stay inside the transcribed range.
 - YouTube rule: no graphic violence in the first 7 s. If the moment is a shootout or kill, start on
   the streamer's setup or reaction, and set `violence_early_risk: true` (the clip then skips YouTube).
@@ -70,6 +80,14 @@ pick boundaries that include the visible moment.
   event the streamer is only describing (it may not be on screen); hook on what he does or says. No spoilers. Never show the
   streamer in a negative light (no mocking his skill, no rage bait or drama framing); his own words make the safest hooks. Hooks are on-screen
   text; the "Ad" disclosure is added separately at render time.
+
+## Post title
+- `title`: the post title (YouTube title, first line of the Instagram caption). Under 70 characters.
+  Formula: `<Streamer name> <what happens, with the twist> [in <Game>] <one emoji>`, subject first,
+  third person. Examples: "Boeshi was so cool in GTA 6... for 10 seconds 💀", "Clix finally got his
+  chug splash 💀", "AsianJeff jinxes his $1,700 rental supercar 💀". Use 😭 or 💀 for funny and fail,
+  😳 for shock or reveals. Same honesty rules as hooks: only what the clip shows, nothing negative
+  about the streamer, no spoilers. Searchers type the streamer's name, so it always goes in.
 
 ## Edit fields (kept clips only, used by `render.py --edit`)
 - `hook_text`: shown large for the first 1.5 s. Under 50 characters, normally the best of `hooks`.
@@ -103,6 +121,7 @@ Missing or invalid values never block a render: the effect they control is switc
       "summary": "One line on what happens",
       "reason": "Why it scores this, or why rejected",
       "hooks": ["...", "..."],
+      "title": "Boeshi was so cool in GTA 6... for 10 seconds 💀",
       "hook_text": "...",
       "punchline_ts": 7833.9,
       "mood": "hype",

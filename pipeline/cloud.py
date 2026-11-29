@@ -206,6 +206,7 @@ def render_and_queue(cfg, d, source, vod_id, run_id):
             continue
         meta = json.load(open(video.with_suffix(".json")))
         hook = meta["hook_used"] or rankings.edit_fields(c)[0]["hook_text"]
+        meta["post_title"] = c.get("title")
         auto = config.channel().get("autopost", {}).get("platforms", [])
         targets = [p for p in captions.platforms(cfg, meta) if p in auto]
         texts = {p: captions.for_platform(cfg, meta, hook, p) for p in targets}
