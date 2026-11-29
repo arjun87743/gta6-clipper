@@ -1,0 +1,30 @@
+{
+ "ok": false,
+ "tries": 1,
+ "reason": "facecam missing in too many frames",
+ "at": "2026-11-29T03:19:22+00:00",
+ "vod_id": "2943651861",
+ "answer": {
+  "facecam": {
+   "x": 909,
+   "y": 0,
+   "w": 371,
+   "h": 247
+  },
+  "chat_overlay": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 145
+  },
+  "facecam_in_frames": [
+   true,
+   false,
+   false,
+   false,
+   true,
+   false
+  ],
+  "notes": "Facecam is top-right in desktop frames 0 and 4 (frame 5 has it top-left instead, IRL frames have none); chat overlay is at top-left."
+ }
+}
