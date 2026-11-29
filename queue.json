@@ -450,5 +450,30 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "asianjeff_2942749082_c13",
+  "vod_id": "2942749082",
+  "source": "asianjeff",
+  "run_id": "46229313271",
+  "campaign": null,
+  "campaign_url": null,
+  "file": "asianjeff_2942749082_c13.mp4",
+  "score": 6,
+  "angle": "accidental chaos",
+  "summary": "Streamer yells in shock as a chaotic in-game moment happens, then laughs and says he rocket-locked her",
+  "hook": "I think I rocket-locked her",
+  "duration_s": 29.8,
+  "added_at": "2026-11-29T05:42:38+00:00",
+  "pending": [
+   "instagram"
+  ],
+  "texts": {
+   "instagram": {
+    "title": "",
+    "text": "I think I rocket-locked her 😭\n🎥 AsianJeff on Twitch\n\n#asianjeff #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
