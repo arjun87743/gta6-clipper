@@ -35,6 +35,7 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_INSIGHTS_TOKEN: ${{ secrets.IG_INSIGHTS_TOKEN }}
         run: |
           if [ -n "${{ inputs.ids }}" ]; then echo "${{ inputs.ids }}" | tr ' ' '\n' > ids.txt; else cp trends/targets.txt ids.txt; fi
           python scripts/trend_study.py ids.txt out || true
