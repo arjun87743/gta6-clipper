@@ -104,9 +104,10 @@ def measure(f, frames_dir, vid):
 def own_stats():
     posts = json.load(open("state/posts.json")) if Path("state/posts.json").exists() else []
     out = []
-    # Stats use IG_INSIGHTS_TOKEN when set (a separate token with instagram_manage_insights; expires
-    # after about 60 days), so the posting token is never touched.
-    tok, host = os.environ.get("IG_INSIGHTS_TOKEN") or os.environ.get("IG_TOKEN"), os.environ.get("IG_GRAPH_HOST") or "https://graph.facebook.com"
+    # Likes come from the posting token. Views and reach: try IG_INSIGHTS_TOKEN (a separate token
+    # meant to carry instagram_manage_insights) and then the posting token.
+    tok, host = os.environ.get("IG_TOKEN"), os.environ.get("IG_GRAPH_HOST") or "https://graph.facebook.com"
+    stat_toks = [t for t in (os.environ.get("IG_INSIGHTS_TOKEN"), tok) if t]
     for p in posts:
         if not p.get("ok"):
             continue
@@ -121,14 +122,20 @@ def own_stats():
                 b = requests.get(f"{host}/v21.0/{p['id']}", params={"fields": "like_count,comments_count,caption",
                                  "access_token": tok}, timeout=30).json()
                 row.update({"likes": b.get("like_count"), "comments": b.get("comments_count")})
-                for metrics in ("views,reach,saved,shares,total_interactions", "plays,reach,saved,shares",
-                                "reach,saved,shares"):
-                    i = requests.get(f"{host}/v21.0/{p['id']}/insights", params={"metric": metrics,
-                                     "access_token": tok}, timeout=30).json()
-                    if "data" in i:
-                        row.update({m["name"]: m["values"][0]["value"] for m in i["data"]})
+                done = False
+                for st in stat_toks:
+                    for metrics in ("views,reach,saved,shares,total_interactions", "plays,reach,saved,shares",
+                                    "reach,saved,shares"):
+                        i = requests.get(f"{host}/v21.0/{p['id']}/insights", params={"metric": metrics,
+                                         "access_token": st}, timeout=30).json()
+                        if "data" in i:
+                            row.update({m["name"]: m["values"][0]["value"] for m in i["data"]})
+                            row.pop("insights_error", None)
+                            done = True
+                            break
+                        row["insights_error"] = (i.get("error") or {}).get("message")
+                    if done:
                         break
-                    row["insights_error"] = (i.get("error") or {}).get("message")
             except Exception as e:
                 row["error"] = str(e)[:200]
         out.append(row)
