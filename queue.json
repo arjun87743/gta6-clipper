@@ -491,7 +491,6 @@
   "duration_s": 38.8,
   "added_at": "2026-11-29T10:01:37+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -504,7 +503,12 @@
     "text": "You told me yes, and then no | Clix\n🎥 Clix on Twitch\n\n#Clix #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/i9G42eQGPhE"
+  },
+  "failures": {
+   "instagram": 1
+  }
  },
  {
   "clip_id": "clix_2943708948_c03",

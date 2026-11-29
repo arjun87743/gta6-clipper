@@ -126,5 +126,26 @@
   "id": "17897056176616839",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-11-29T18:37:01+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "clix_2943708948_c02",
+  "angle": "comms mixup",
+  "source": "clix",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/i9G42eQGPhE",
+  "id": "i9G42eQGPhE",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-11-29T18:37:36+00:00",
+  "platform": "instagram",
+  "clip_id": "clix_2943708948_c02",
+  "ok": false,
+  "error": "Instagram upload: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
  }
 ]
