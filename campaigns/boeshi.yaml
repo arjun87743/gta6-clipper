@@ -3,7 +3,7 @@
 # Budgets change daily: when the campaign runs out, set active: false (its queued clips are parked).
 
 id: boeshi
-active: false   # HELD 2026-11-29 while Arjun's Mac is away (submissions need it); set true to resume
+active: true
 name: Boeshi GTA 6 Clipping
 network: ClipLaunch
 campaign_url: https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69
