@@ -90,5 +90,11 @@
    "asianjeff_2942749082_c13"
   ],
   "seed": false
+ },
+ "2943681257": {
+  "status": "skipped",
+  "source": "lacy",
+  "at": "2026-11-29T07:41:50+00:00",
+  "reason": "no layout: no facecam found (layouts need one)"
  }
 }

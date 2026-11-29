@@ -1,0 +1,26 @@
+{
+ "ok": false,
+ "tries": 1,
+ "reason": "no facecam found (layouts need one)",
+ "at": "2026-11-29T07:41:50+00:00",
+ "vod_id": "2943681257",
+ "answer": {
+  "facecam": null,
+  "chat_overlay": {
+   "x": 930,
+   "y": 0,
+   "w": 350,
+   "h": 128
+  },
+  "facecam_in_frames": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "notes": "Full-screen IRL camera with no separate facecam; small chat overlay in the top-right corner."
+ },
+ "give_up": true
+}
