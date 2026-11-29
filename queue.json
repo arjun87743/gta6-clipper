@@ -405,10 +405,7 @@
   "hook": "Act natural, gang.",
   "duration_s": 42.2,
   "added_at": "2026-11-29T05:21:43+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Act natural, gang. #ad",
@@ -419,7 +416,10 @@
     "text": "Act natural, gang. 😭 Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/XfkGRlG607E",
+   "instagram": "https://www.instagram.com/reel/DgV6q7vB65o/"
+  }
  },
  {
   "clip_id": "boeshi_2935956182_c11",

@@ -161,5 +161,33 @@
   "id": "17881461324650929",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-11-29T22:35:57+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "boeshi_2935956182_c10",
+  "angle": "tour simulator",
+  "source": "boeshi",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/XfkGRlG607E",
+  "id": "XfkGRlG607E",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-11-29T22:36:36+00:00",
+  "platform": "instagram",
+  "clip_id": "boeshi_2935956182_c10",
+  "angle": "tour simulator",
+  "source": "boeshi",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "ok": true,
+  "url": "https://www.instagram.com/reel/DgV6q7vB65o/",
+  "id": "17991758961108884",
+  "privacy": "public",
+  "note": null
  }
 ]
