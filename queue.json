@@ -365,5 +365,60 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "clix_2938831385_c08",
+  "vod_id": "2938831385",
+  "source": "clix",
+  "run_id": "46216556360",
+  "campaign": null,
+  "campaign_url": null,
+  "file": "clix_2938831385_c08.mp4",
+  "score": 6,
+  "angle": "comeback win",
+  "summary": "The squad wins a game after a rough start and celebrates the comeback",
+  "hook": "We pulled that win out of nowhere",
+  "duration_s": 21.8,
+  "added_at": "2026-11-29T02:55:44+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "We pulled that win out of nowhere",
+    "text": "We pulled that win out of nowhere | Clix\n🎥 Clix on Twitch\n#Clix #gaming #twitch #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "We pulled that win out of nowhere | Clix\n🎥 Clix on Twitch\n\n#Clix #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "clix_2938831385_c23",
+  "vod_id": "2938831385",
+  "source": "clix",
+  "run_id": "46216556360",
+  "campaign": null,
+  "campaign_url": null,
+  "file": "clix_2938831385_c23.mp4",
+  "score": 6,
+  "angle": "missed shot",
+  "summary": "The streamer lines up a kill, misses the shot and reacts",
+  "hook": "I'm gonna kill them",
+  "duration_s": 26.0,
+  "added_at": "2026-11-29T02:57:49+00:00",
+  "pending": [
+   "instagram"
+  ],
+  "texts": {
+   "instagram": {
+    "title": "",
+    "text": "I'm gonna kill them | Clix\n🎥 Clix on Twitch\n\n#Clix #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
