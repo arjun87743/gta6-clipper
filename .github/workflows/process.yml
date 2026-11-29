@@ -5,7 +5,7 @@ name: Process new streams
 on:
   # Resumed 2026-11-29 for ClipMob GG (paused 2026-11-25 while the AsianJeff campaign was out of budget).
   schedule:
-    - cron: "25 */2 * * *"
+    - cron: "23 */2 * * *"
   workflow_dispatch:
     inputs:
       source:
