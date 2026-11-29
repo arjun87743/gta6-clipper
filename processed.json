@@ -108,5 +108,11 @@
    "clix_2943708948_c03"
   ],
   "seed": false
+ },
+ "2940625082": {
+  "status": "skipped",
+  "source": "jasontheween",
+  "at": "2026-11-29T10:38:35+00:00",
+  "reason": "no layout: no facecam found (layouts need one)"
  }
 }

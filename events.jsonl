@@ -28,3 +28,5 @@
 {"at": "2026-11-29T07:41:50+00:00", "event": "layout", "source": "lacy", "vod_id": "2943681257", "ok": false, "reason": "no facecam found (layouts need one)"}
 {"at": "2026-11-29T07:41:50+00:00", "event": "notify", "title": "Clipper: can't set up Lacy"}
 {"at": "2026-11-29T10:04:14+00:00", "event": "processed", "source": "clix", "vod_id": "2943708948", "clips": 2, "run_id": "46249236202"}
+{"at": "2026-11-29T10:38:35+00:00", "event": "layout", "source": "jasontheween", "vod_id": "2940625082", "ok": false, "reason": "no facecam found (layouts need one)"}
+{"at": "2026-11-29T10:38:35+00:00", "event": "notify", "title": "Clipper: can't set up JasonTheWeen"}
