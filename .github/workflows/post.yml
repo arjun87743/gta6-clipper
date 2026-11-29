@@ -5,7 +5,7 @@ name: Post clips
 on:
   # Resumed 2026-11-29 for ClipMob GG (paused 2026-11-25 while the AsianJeff campaign was out of budget).
   schedule:
-    - cron: "9 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       now:
