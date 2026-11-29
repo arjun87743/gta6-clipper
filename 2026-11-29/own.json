@@ -24,9 +24,9 @@
   "campaign": null,
   "url": "https://www.instagram.com/reel/DgHy-j8gJqb/",
   "id": "18105095105534060",
-  "likes": 0,
-  "comments": 0,
-  "insights_error": "(#10) Application does not have permission for this action"
+  "likes": null,
+  "comments": null,
+  "insights_error": "Unsupported get request. Object with ID '18105095105534060' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
  },
  {
   "at": "2026-11-25T01:59:29+00:00",
@@ -53,9 +53,9 @@
   "campaign": null,
   "url": "https://www.instagram.com/reel/DgJZ_cDIThh/",
   "id": "18079241846782564",
-  "likes": 1,
-  "comments": 0,
-  "insights_error": "(#10) Application does not have permission for this action"
+  "likes": null,
+  "comments": null,
+  "insights_error": "Unsupported get request. Object with ID '18079241846782564' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
  },
  {
   "at": "2026-11-28T23:30:49+00:00",
@@ -82,9 +82,9 @@
   "campaign": null,
   "url": "https://www.instagram.com/reel/DgTcJ3BRMnM/",
   "id": "17912582007327094",
-  "likes": 0,
-  "comments": 0,
-  "insights_error": "(#10) Application does not have permission for this action"
+  "likes": null,
+  "comments": null,
+  "insights_error": "Unsupported get request. Object with ID '17912582007327094' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
  },
  {
   "at": "2026-11-29T03:02:19+00:00",
@@ -111,8 +111,37 @@
   "campaign": null,
   "url": "https://www.instagram.com/reel/DgT0W04TrhZ/",
   "id": "18121685741064153",
-  "likes": 0,
-  "comments": 0,
-  "insights_error": "(#10) Application does not have permission for this action"
+  "likes": null,
+  "comments": null,
+  "insights_error": "Unsupported get request. Object with ID '18121685741064153' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+ },
+ {
+  "at": "2026-11-29T14:36:01+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "boeshi_2935956182_c14",
+  "angle": "accidental kill",
+  "source": "boeshi",
+  "campaign": "boeshi",
+  "url": "https://www.youtube.com/shorts/15-s5Cy7P-8",
+  "id": "15-s5Cy7P-8",
+  "views": null,
+  "likes": null,
+  "comments": null,
+  "duration_s": null,
+  "title": null,
+  "error": "skipped: YouTube blocks yt-dlp from this runner (bot check)"
+ },
+ {
+  "at": "2026-11-29T14:36:38+00:00",
+  "platform": "instagram",
+  "clip_id": "boeshi_2935956182_c14",
+  "angle": "accidental kill",
+  "source": "boeshi",
+  "campaign": "boeshi",
+  "url": "https://www.instagram.com/reel/DgVDv6pTe7o/",
+  "id": "17897056176616839",
+  "likes": null,
+  "comments": null,
+  "insights_error": "Unsupported get request. Object with ID '17897056176616839' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
  }
 ]
