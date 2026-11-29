@@ -1,0 +1,54 @@
+name: Trend study
+
+# Weekly trend study (read only). Measures the Shorts listed in trends/targets.txt (duration, cuts per
+# 10 s, loudness, first loud moment, loop ending, a frame sheet per clip) and pulls views and likes of
+# our own posts. Results go to the `trends` branch (trends/<date>/). Never likes, comments or posts.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Optional: space separated YouTube ids to measure instead of trends/targets.txt"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+          pip install -q -U yt-dlp requests
+      - name: Load state (read only)
+        run: bash scripts/state.sh pull
+      - name: Measure
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          if [ -n "${{ inputs.ids }}" ]; then echo "${{ inputs.ids }}" | tr ' ' '\n' > ids.txt; else cp trends/targets.txt ids.txt; fi
+          python scripts/trend_study.py ids.txt out
+      - name: Save to trends branch
+        run: |
+          d=$(date -u +%Y-%m-%d)
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$REMOTE" trends >/dev/null 2>&1; then
+            git clone -q --depth 1 --branch trends "$REMOTE" tb
+          else
+            mkdir tb && git -C tb init -q -b trends && git -C tb remote add origin "$REMOTE"
+          fi
+          rm -rf "tb/$d" && mkdir -p "tb/$d" && cp -r out/* "tb/$d/"
+          cd tb
+          git config user.name clipper-bot
+          git config user.email clipper-bot@users.noreply.github.com
+          git add -A && git commit -q -m "trend study $d (run ${{ github.run_id }})" && git push -q origin trends
