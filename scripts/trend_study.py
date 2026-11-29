@@ -104,7 +104,9 @@ def measure(f, frames_dir, vid):
 def own_stats():
     posts = json.load(open("state/posts.json")) if Path("state/posts.json").exists() else []
     out = []
-    tok, host = os.environ.get("IG_TOKEN"), os.environ.get("IG_GRAPH_HOST") or "https://graph.facebook.com"
+    # Stats use IG_INSIGHTS_TOKEN when set (a separate token with instagram_manage_insights; expires
+    # after about 60 days), so the posting token is never touched.
+    tok, host = os.environ.get("IG_INSIGHTS_TOKEN") or os.environ.get("IG_TOKEN"), os.environ.get("IG_GRAPH_HOST") or "https://graph.facebook.com"
     for p in posts:
         if not p.get("ok"):
             continue
