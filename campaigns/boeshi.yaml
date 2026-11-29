@@ -50,6 +50,6 @@ edit:
   overlay:
     file: assets/overlays/boeshi_overlay.png   # "Boeshi Overlay.png" from the campaign Drive folder
     crop: [162, 68, 1843, 656]                 # x, y, w, h of the badge inside the 2172x724 PNG
-    width: 480
-    x: 40
-    y: 1400
+    width: 420
+    x: 36
+    y: 276      # top-left, just under the hook bar: clear of the big hook, captions and platform buttons
