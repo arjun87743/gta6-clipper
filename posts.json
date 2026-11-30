@@ -280,5 +280,33 @@
   "id": "18132165706855039",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-11-30T22:37:04+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "lacy_2943681257_c07",
+  "angle": "cheap drone fail",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/U0I-UoloxWo",
+  "id": "U0I-UoloxWo",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-11-30T22:40:59+00:00",
+  "platform": "instagram",
+  "clip_id": "clix_2943708948_c03",
+  "angle": "taking credit",
+  "source": "clix",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/DgYf944Tzrb/",
+  "id": "18648288565002561",
+  "privacy": "public",
+  "note": null
  }
 ]

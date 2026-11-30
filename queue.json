@@ -526,9 +526,7 @@
   "hook": "Did I get a trophy?",
   "duration_s": 33.0,
   "added_at": "2026-11-29T10:04:14+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Did I get a trophy?",
@@ -540,7 +538,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/p-uFEU-Wg3U"
+   "youtube_shorts": "https://www.youtube.com/shorts/p-uFEU-Wg3U",
+   "instagram": "https://www.instagram.com/reel/DgYf944Tzrb/"
   }
  },
  {
@@ -750,7 +749,6 @@
   "duration_s": 25.5,
   "added_at": "2026-11-30T06:08:52+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -763,7 +761,9 @@
     "text": "Lacy's $38 drone fights back, then finally works 💀\n🎥 Lacy on Twitch\n\n#irl #justchatting #Lacy #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/U0I-UoloxWo"
+  }
  },
  {
   "clip_id": "boeshi_2945080971_c17",
