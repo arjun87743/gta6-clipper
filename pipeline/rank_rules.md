@@ -25,12 +25,19 @@ See docs/playbook.md for what is going viral right now (updated weekly). Current
 - The streamer saying something surprising about himself or his career ("qualified for the World Cup
   at 13", "still at my peak at 21"). These beat gameplay clips for Clix by 5 to 10 times.
 - Two streamers playing off each other (Lacy and Jason calling each other out, pranks, a kind moment).
+- A friend pranking, exposing or roasting the streamer while he laughs along (Jason in a ghillie suit
+  in Lacy's room 37K, "Lacy trolled Jason while he was crying" 66K, "Jason got cooked for having pho"
+  345K, Nov 2026). Playful roasts by friends are fine; real anger or drama is not.
+- A concrete number or object makes the twist: "$2,000 PC", "$1,700 rental supercar", "10 seconds",
+  "ONE turn". Prefer moments where such a detail is said or shown.
 - A clear moment a stranger understands in 2 seconds with no context: a fail, a chase, a funny line,
   a big reaction, a rant, a "chat is backseating him" struggle, a surprise.
 - The streamer's own voice and reaction carry it. Clips that are mostly game dialogue score low.
 - A payoff inside the clip (the escape works, the joke lands, the reaction happens).
 - Chat reacting (W spam, LMAO, "no way") confirms something happened, but is not enough alone.
 - 8 to 10: post-worthy as is. 6 to 7: usable with a strong hook. 5 or below: reject.
+- Keep a 6 only when fewer than 3 moments of the stream score 7 or more. Most of our queue is 6s
+  (30 Nov) while the channel gets no reach; fewer, stronger clips beat more average ones.
 
 ## Chat is never shown in the clip
 The render crops the stream's chat overlay out of the frame, and the "### Chat" lines in the packet
@@ -66,9 +73,12 @@ over a calm scene. If the funny line refers to something not visible in the fram
 pick boundaries that include the visible moment.
 
 ## Boundaries
-- 15 to 60 s; aim for 15 to 25 s. The best recent single-moment clips of our streamers are 13 to 19 s
-  (Nov 2026); go past 30 s only when the story truly needs it. Start at most 1 s before the setup
+- 15 to 60 s; aim for 15 to 20 s. The best recent single-moment clips of our streamers are 13 to 20 s
+  (Nov 2026: 13, 14, 14, 16, 20 s); our clips since the 29 Nov change still average 27 s. Go past
+  25 s only when the story truly needs it (a setup that takes time, a duo back-and-forth). Start at most 1 s before the setup
   line (never on greetings or silence), cut the slowest line, end right on the payoff or reaction.
+- Loop: end on the payoff with no wind-down, so the clip flows back into its opening and Shorts
+  counts a replay. Prefer an end line that makes the first line land again.
 - The first 2 s must already show or say the situation: something is happening when the clip opens.
 - Use the transcript timestamps (absolute VOD time). Stay inside the transcribed range.
 - YouTube rule: no graphic violence in the first 7 s. If the moment is a shootout or kill, start on
@@ -88,6 +98,9 @@ pick boundaries that include the visible moment.
   chug splash 💀", "AsianJeff jinxes his $1,700 rental supercar 💀". Use 😭 or 💀 for funny and fail,
   😳 for shock or reveals. Same honesty rules as hooks: only what the clip shows, nothing negative
   about the streamer, no spoilers. Searchers type the streamer's name, so it always goes in.
+  Use a strong, specific verb and the concrete detail: "exposes", "trolled", "sneaks into", "got
+  cooked", "keeps making the same mistake", "jinxes". Avoid flat verbs that fit any clip ("escapes
+  the cops", "reacts to", "pulls off a wild stunt"): they read like every other clip in the feed.
 
 ## Edit fields (kept clips only, used by `render.py --edit`)
 - `hook_text`: shown large for the first 1.5 s. Under 50 characters, normally the best of `hooks`.
@@ -95,7 +108,8 @@ pick boundaries that include the visible moment.
   setup). Gets a zoom, or a short freeze for fail and shock, plus a sound. Not in the first 1.5 s,
   and not in the first 7 s when `violence_early_risk` is true. Use null if there is no clear payoff.
 - `mood`: funny, fail, shock, hype or wholesome. Picks the sound and the beat style.
-- `outro_type`: reaction_freeze, reaction_replay, reaction_zoom or none. Vary it across a batch.
+- `outro_type`: reaction_freeze, reaction_replay, reaction_zoom or none. Use none for at least half
+  of a batch (a clean loop back to the start earns replays); vary the rest.
 - `reaction_ts` (optional): the facecam moment used by the outro, default `punchline_ts`. Pick a
   frame with the face visible.
 - `outro_text` (optional): up to 28 characters. It must be true of the clip and spoiler free. Tease the moment, never the streamer.
