@@ -37,15 +37,6 @@ IRL_CATEGORIES = {"just chatting", "irl", "food & drink", "travel & outdoors", "
 SKIP_CATEGORIES = {"pools, hot tubs, and beaches", "asmr", "i'm only sleeping"}
 
 
-def _client_id():
-    """Twitch's public web client id, taken from the installed yt-dlp so it stays current."""
-    try:
-        from yt_dlp.extractor.twitch import TwitchBaseIE
-        return TwitchBaseIE._CLIENT_ID
-    except Exception:
-        return "kimne78kjlwhz6ytrzx7ywzwzf2zrr"
-
-
 def kind(category, title, chan):
     """"skip", "irl" or "game" for one stretch of a stream. Without a category (Twitch lookup
     failed), fall back to the title: IRL when it matches `irl_titles` and names no known game."""
@@ -66,47 +57,24 @@ def is_irl(title, chan):
     return kind(None, title, chan) == "irl"
 
 
-def _gql(query):
-    import urllib.error
-    import urllib.request
-    req = urllib.request.Request("https://gql.twitch.tv/gql", data=json.dumps({"query": query}).encode(),
-                                 headers={"Client-ID": _client_id(), "Content-Type": "text/plain;charset=UTF-8",
-                                          "User-Agent": "Mozilla/5.0"})
-    try:
-        out = json.load(urllib.request.urlopen(req, timeout=20))
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"HTTP {e.code}: {e.read()[:200]!r}")
-    if out.get("errors"):
-        raise RuntimeError(str(out["errors"])[:200])
-    return out["data"]
-
-
 def vod_chapters(vod_id):
-    """[{start, end, category}] in VOD seconds, from Twitch's chapter markers (one entry per
-    category change), else one entry for the whole VOD. [] when Twitch can't be reached."""
-    chapters_q = ('query{video(id:"%s"){lengthSeconds game{displayName} moments(momentRequestType:'
-                  'VIDEO_CHAPTER_MARKERS){edges{node{positionMilliseconds durationMilliseconds details{'
-                  '... on GameChangeMomentDetails{game{displayName}}}}}}}}' % vod_id)
-    simple_q = 'query{video(id:"%s"){lengthSeconds game{displayName}}}' % vod_id
-    v = None
-    for q in (chapters_q, simple_q):
-        try:
-            v = _gql(q)["video"]
-            break
-        except Exception as e:
-            print(f"   chapters: Twitch lookup failed ({str(e)[:200]})", flush=True)
-    if not v:
+    """[{start, end, category}] in VOD seconds. yt-dlp reads Twitch's chapter markers (one per
+    category change; their titles are the category names); without chapters the VOD's own category
+    covers it all. [] when nothing can be read (the caller then falls back to the title)."""
+    p = subprocess.run([YTDLP, "-J", "--skip-download", f"https://www.twitch.tv/videos/{vod_id}"],
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        print(f"   chapters: yt-dlp failed ({p.stderr.strip()[-200:]})", flush=True)
         return []
-    length = float(v.get("lengthSeconds") or 0)
-    out = []
-    for edge in ((v.get("moments") or {}).get("edges") or []):
-        n = edge.get("node") or {}
-        g = ((n.get("details") or {}).get("game") or {}).get("displayName")
-        st = (n.get("positionMilliseconds") or 0) / 1000
-        dur = (n.get("durationMilliseconds") or 0) / 1000
-        out.append({"start": st, "end": st + dur if dur else length, "category": g or ""})
+    info = json.loads(p.stdout)
+    length = float(info.get("duration") or 0)
+    out = [{"start": float(c.get("start_time") or 0), "end": float(c.get("end_time") or length),
+            "category": c.get("title") or ""} for c in (info.get("chapters") or [])]
     if not out:
-        out = [{"start": 0.0, "end": length, "category": ((v.get("game") or {}).get("displayName") or "")}]
+        cat = info.get("game") or (info.get("categories") or [""])[0] or ""
+        print(f"   chapters: none from yt-dlp (keys: {', '.join(k for k in info if k in ('categories', 'game', 'tags'))})",
+              flush=True)
+        out = [{"start": 0.0, "end": length, "category": cat}] if cat else []
     return sorted(out, key=lambda x: x["start"])
 
 
