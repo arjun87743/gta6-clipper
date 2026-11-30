@@ -58,20 +58,35 @@ def is_irl(title, chan):
     return kind(None, title, chan) == "irl"
 
 
+def _gql(query):
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request("https://gql.twitch.tv/gql", data=json.dumps({"query": query}).encode(),
+                                 headers={"Client-Id": GQL_CLIENT_ID, "Content-Type": "text/plain;charset=UTF-8",
+                                          "User-Agent": "Mozilla/5.0"})
+    try:
+        out = json.load(urllib.request.urlopen(req, timeout=20))
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read()[:200]!r}")
+    if out.get("errors"):
+        raise RuntimeError(str(out["errors"])[:200])
+    return out["data"]
+
+
 def vod_chapters(vod_id):
     """[{start, end, category}] in VOD seconds, from Twitch's chapter markers (one entry per
     category change), else one entry for the whole VOD. [] when Twitch can't be reached."""
-    import urllib.request
-    q = ('query{video(id:"%s"){lengthSeconds game{displayName} moments(momentRequestType:'
-         'VIDEO_CHAPTER_MARKERS){edges{node{positionMilliseconds durationMilliseconds details{'
-         '... on GameChangeMomentDetails{game{displayName}}}}}}}}' % vod_id)
-    try:
-        req = urllib.request.Request("https://gql.twitch.tv/gql", data=json.dumps({"query": q}).encode(),
-                                     headers={"Client-Id": GQL_CLIENT_ID, "Content-Type": "application/json"})
-        v = json.load(urllib.request.urlopen(req, timeout=20))["data"]["video"]
-    except Exception as e:
-        print(f"   chapters: Twitch lookup failed ({str(e)[:120]}), using the title", flush=True)
-        return []
+    chapters_q = ('query{video(id:"%s"){lengthSeconds game{displayName} moments(momentRequestType:'
+                  'VIDEO_CHAPTER_MARKERS){edges{node{positionMilliseconds durationMilliseconds details{'
+                  '... on GameChangeMomentDetails{game{displayName}}}}}}}}' % vod_id)
+    simple_q = 'query{video(id:"%s"){lengthSeconds game{displayName}}}' % vod_id
+    v = None
+    for q in (chapters_q, simple_q):
+        try:
+            v = _gql(q)["video"]
+            break
+        except Exception as e:
+            print(f"   chapters: Twitch lookup failed ({str(e)[:200]})", flush=True)
     if not v:
         return []
     length = float(v.get("lengthSeconds") or 0)

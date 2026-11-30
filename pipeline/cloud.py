@@ -154,7 +154,7 @@ def cmd_process(a, seed=False):
                 done[a.vod_id] = {"status": "skipped", "source": a.source, "at": state.iso(),
                                   "reason": f"no layout: {res.get('reason')}"}
                 state.save("processed.json", done)
-                if res.get("give_up") and res.get("vod_id") == a.vod_id:  # notify once, on the try that gave up
+                if res.get("give_up") and not res.get("cached"):  # notify once, on the try that gave up
                     notify(f"Clipper: can't set up {cfg['source'].get('name', a.source)}",
                            f"Could not find a usable facecam layout for `{a.source}` after "
                            f"{res.get('tries')} tries, so this streamer is skipped.\n\nLast reason: "
