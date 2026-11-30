@@ -238,5 +238,19 @@
   "clip_id": "boeshi_2935956182_c11",
   "ok": false,
   "error": "Instagram upload: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+ },
+ {
+  "at": "2026-11-30T14:47:09+00:00",
+  "platform": "instagram",
+  "clip_id": "boeshi_2935956182_c11",
+  "angle": "locked out",
+  "source": "boeshi",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "ok": true,
+  "url": "https://www.instagram.com/reel/DgXpu_AORfF/",
+  "id": "18117335047845120",
+  "privacy": "public",
+  "note": null
  }
 ]

@@ -435,9 +435,7 @@
   "hook": "Donny, they're coming after me!",
   "duration_s": 37.0,
   "added_at": "2026-11-29T05:23:40+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Donny, they're coming after me! #ad",
@@ -449,7 +447,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/oe_v9lRog4s"
+   "youtube_shorts": "https://www.youtube.com/shorts/oe_v9lRog4s",
+   "instagram": "https://www.instagram.com/reel/DgXpu_AORfF/"
   },
   "failures": {
    "instagram": 1
