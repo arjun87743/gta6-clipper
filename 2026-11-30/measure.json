@@ -1,0 +1,12 @@
+{
+ "none": {
+  "label": "",
+  "title": null,
+  "channel": null,
+  "views": null,
+  "likes": null,
+  "upload_date": null,
+  "meta_error": "yt-dlp failed (bot check or 403)",
+  "download_error": "download failed"
+ }
+}
