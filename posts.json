@@ -189,5 +189,33 @@
   "id": "17991758961108884",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-11-30T02:36:48+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "clix_2943708948_c03",
+  "angle": "taking credit",
+  "source": "clix",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/p-uFEU-Wg3U",
+  "id": "p-uFEU-Wg3U",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-11-30T02:37:23+00:00",
+  "platform": "instagram",
+  "clip_id": "clix_2938831385_c23",
+  "angle": "missed shot",
+  "source": "clix",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/DgWWO9YB2rS/",
+  "id": "18206948761335720",
+  "privacy": "public",
+  "note": null
  }
 ]

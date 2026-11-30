@@ -320,16 +320,16 @@
   "hook": "I'm gonna kill them",
   "duration_s": 26.0,
   "added_at": "2026-11-29T02:57:49+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "instagram": {
     "title": "",
     "text": "I'm gonna kill them | Clix\n🎥 Clix on Twitch\n\n#Clix #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/DgWWO9YB2rS/"
+  }
  },
  {
   "clip_id": "boeshi_2935956182_c06",
@@ -524,7 +524,6 @@
   "duration_s": 33.0,
   "added_at": "2026-11-29T10:04:14+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -537,7 +536,9 @@
     "text": "Did I get a trophy?\n🎥 Clix on Twitch\n\n#Clix #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/p-uFEU-Wg3U"
+  }
  },
  {
   "clip_id": "boeshi_2942044564_c07",
