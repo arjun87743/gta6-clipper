@@ -92,10 +92,15 @@
   "seed": false
  },
  "2943681257": {
-  "status": "skipped",
+  "status": "done",
   "source": "lacy",
-  "at": "2026-11-30T05:56:49+00:00",
-  "reason": "no layout: no facecam found (layouts need one)"
+  "title": "🔴 ANOTHER DAY, ANOTHER STREAM 🔴 CARD STORE IRL 🔴 $20K OPENING OMG 🔴 VALORANT TOURNEY TOMORROW 🔴 CHRISTMAS SEASON 🔴 !CLIPPING !GIVEAWAY",
+  "at": "2026-11-30T06:08:52+00:00",
+  "run_id": "46363179547",
+  "clips": [
+   "lacy_2943681257_c07"
+  ],
+  "seed": false
  },
  "2943708948": {
   "status": "done",

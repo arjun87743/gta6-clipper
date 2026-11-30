@@ -729,5 +729,36 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "lacy_2943681257_c07",
+  "vod_id": "2943681257",
+  "source": "lacy",
+  "run_id": "46363179547",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": true,
+  "file": "lacy_2943681257_c07.mp4",
+  "score": 6,
+  "angle": "cheap drone fail",
+  "summary": "Lacy's cheap drone keeps failing while friends tell him to press buttons, then suddenly works and he learns it cost $38.",
+  "hook": "A $38 drone vs Lacy",
+  "duration_s": 25.5,
+  "added_at": "2026-11-30T06:08:52+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Lacy's $38 drone fights back, then finally works 💀",
+    "text": "Lacy's $38 drone fights back, then finally works 💀\n🎥 Lacy on Twitch\n#irl #justchatting #Lacy #gaming #twitch #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Lacy's $38 drone fights back, then finally works 💀\n🎥 Lacy on Twitch\n\n#irl #justchatting #Lacy #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
