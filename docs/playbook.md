@@ -34,7 +34,7 @@ Flat titles lose even on the same streamer ("Boeshi Loses It During GTA 6 Stream
 
 **The biggest numbers are IRL, not gaming.** One Jason fan channel (@JasonTheWeenHub) got 291K to
 345K on four IRL / just chatting clips this week (Thanksgiving pho, "King of Arlington", monitor
-prank). Our channel skips non-gaming streams by rule, so we cannot use these moments.
+prank). Since 30 Nov we clip IRL parts of streams too (Arjun: maximise views and followers).
 
 **Boeshi stays crowded.** About 25 Boeshi Shorts this week from other clippers; the best reach
 1.0K to 1.2K, most under 300. The campaign pays from 3K views per clip, which nobody hits.
@@ -66,6 +66,9 @@ have old quote titles.
 
 ## Changelog
 
+- 2026-11-30 (later): IRL and just chatting streams are clipped too, full-frame (camera picture
+  centre-cropped to 3:4 over a blurred fill), found per chapter by Twitch category; IRL clips are
+  never campaign clips. Lacy and Jason, skipped so far for having no facecam, now get clips.
 - 2026-11-30: second study. Rank rules: aim 15 to 20 s (validator warns over 30 s), keep a 6 only
   when fewer than 3 moments score 7+, new winning moment types (friend pranks and roasts, concrete
   numbers), strong-verb titles, loop endings and outro `none` for half of each batch.
