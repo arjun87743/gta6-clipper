@@ -436,7 +436,6 @@
   "duration_s": 37.0,
   "added_at": "2026-11-29T05:23:40+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -449,7 +448,12 @@
     "text": "Donny, they're coming after me! | Boeshi Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/oe_v9lRog4s"
+  },
+  "failures": {
+   "instagram": 1
+  }
  },
  {
   "clip_id": "asianjeff_2942749082_c13",
