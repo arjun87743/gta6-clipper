@@ -763,5 +763,36 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "boeshi_2945080971_c17",
+  "vod_id": "2945080971",
+  "source": "boeshi",
+  "run_id": "46453016946",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "irl": false,
+  "file": "boeshi_2945080971_c17.mp4",
+  "score": 6,
+  "angle": "wrecked car",
+  "summary": "After a police chase Boeshi sees his bullet-riddled car is now a tiny struggling wreck and says he turned it into a beetle",
+  "hook": "Bro, look at my car right now!",
+  "duration_s": 21.0,
+  "added_at": "2026-11-30T15:53:44+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Boeshi turned his getaway car into a beetle in GTA 6 💀 #ad",
+    "text": "Boeshi turned his getaway car into a beetle in GTA 6 💀 Full stream at twitch.tv/darealboeshi\n#ad #Boeshi #gta6 #gta6clips #gaming #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Boeshi turned his getaway car into a beetle in GTA 6 💀 Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
+   }
+  },
+  "posts": {}
  }
 ]
