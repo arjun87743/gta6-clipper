@@ -92,6 +92,8 @@ def validate(r, cands, trans):
                           f"{fmt(t['t_start'])}-{fmt(t['t_end'])}")
         if not 15 <= e - s <= 60:
             errors.append(f"{tag}: length {e - s:.1f}s, must be 15 to 60")
+        elif e - s > 30:
+            warns.append(f"{tag}: length {e - s:.1f}s, rules aim for 15 to 20 s (over 25 only when the story needs it)")
         if c.get("score", 0) <= 5:
             errors.append(f"{tag}: kept with score {c.get('score')} (rules say reject at 5 or below)")
         hooks = c.get("hooks") or []
