@@ -51,7 +51,8 @@ come from the Twitch chat log, not from the video. Viewers of the clip never see
 - Story spoilers said by the streamer or shown in the game: names of characters dying or betraying,
   mission outcomes, ending talk.
 - Mostly cutscene or in-game TV/radio, cheats, exploits or mod menus (game publisher policies).
-- Not gameplay: IRL, hot tub, just chatting or reacting to videos with no game on screen (this is a gaming channel).
+- Hot tub, ASMR or sleep content, and reacting to someone else's video with nothing of the streamer's own
+  (a watch party is not our clip). IRL and just chatting moments are welcome (see IRL streams below).
 - Nothing happens: menus, idle driving, reading chat out loud with no reaction, greetings, sponsor or
   merch talk.
 - Talk about leaks or unreleased content.
@@ -64,6 +65,19 @@ come from the Twitch chat log, not from the video. Viewers of the clip never see
   and the event often happened earlier or off-screen, so the clip shows a dull scene under a hook
   that promises something viewers never see. Keep these only when his reaction alone carries the clip.
 - Score 5 or below.
+
+## IRL streams
+IRL and just chatting moments are clipped too (decided 30 Nov 2026: the channel aims for the most
+views and followers, and IRL clips of our streamers were the most viewed of the week, up to 345K).
+The render shows the whole camera picture, so judge what is in the frame. On top of the rules above:
+- Best IRL moments: friends pranking, exposing or roasting each other, a surprising reveal (money,
+  career, a gift), a funny line to a friend, an awkward or wholesome moment with a guest.
+- Reject: anyone in the frame who looks under 18; strangers in public shown in an embarrassing or
+  mocking way; real arguments, fights or harassment; driving while filming; drugs, weapons or
+  illegal acts; private information on screen or said (addresses, phone numbers, hotel names, a
+  person's full name who is not a streamer); sexual remarks or flirting with strangers; nudity or
+  suggestive framing; asking people their age.
+- The stream's game hashtags do not apply; IRL clips get #irl and #justchatting.
 
 ## Look at the footage
 You get a frame sheet per candidate (8 frames across its window). What is on screen decides as much

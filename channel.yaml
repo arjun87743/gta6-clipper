@@ -10,8 +10,16 @@ name: ClipMob GG      # YouTube @clipmobgg, Instagram @clipmobgg
 
 platforms: [youtube_shorts, instagram]
 
-# Any game. Streams whose title matches this are skipped (not gameplay).
-exclude_titles: "\\b(IRL|just chatting|hot ?tub|podcast|sleep ?stream|watch ?party)\\b"
+# Any game, and IRL / just chatting streams too (decided 2026-11-30: maximise views and followers;
+# IRL moments of our streamers were the most viewed clips of the week). Streams whose title matches
+# exclude_titles are skipped (sexual-content risk or nothing to clip).
+exclude_titles: "\\b(hot ?tub|sleep ?stream|watch ?party)\\b"
+# IRL parts of a stream are found by their Twitch category (Just Chatting, IRL, Food & Drink, ...,
+# see pipeline/twitch.py). They are rendered full-frame (no facecam box) and are always general
+# clips, never campaign clips. Hot tub, ASMR and sleep categories are never clipped.
+allow_irl: true
+irl_titles: "\\b(IRL|just ?chatting|podcast|vlog|cooking|travel)\\b"   # only used when Twitch has no category
+irl_hashtags: ["#irl", "#justchatting"]
 # Only VODs from the last week are processed, so a new streamer's backlog is not dug up.
 max_vod_age_days: 7
 

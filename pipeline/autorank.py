@@ -20,15 +20,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline import rankings  # noqa: E402
 from pipeline.tools import ROOT  # noqa: E402
 
-PROMPT = """You are ranking clip candidates from a stream by {streamer} for ClipMob GG, a gaming clip
-channel on YouTube Shorts and Instagram Reels. Nobody will review your output before the clips are
+PROMPT = """You are ranking clip candidates from a stream by {streamer} for ClipMob GG, a streamer clip
+channel (gaming and IRL) on YouTube Shorts and Instagram Reels. Nobody will review your output before the clips are
 posted publicly, so when in doubt, reject.
 
 1. Read {rules} carefully and follow it exactly.
 2. Read {packet} (transcript and chat for each candidate).
 3. Look at the frame sheets in {frames_dir}: c<rank>.jpg (rank zero-padded to 2 digits) shows 8 frames
    taken evenly across that candidate's window, in order left to right, top row first (low
-   resolution; gameplay is the large picture, the facecam a small box). Read every sheet before
+   resolution; {picture}). Read every sheet before
    deciding. Use them to check the moment is visibly on screen: reject, or score lower, when the
    footage is a menu, loading screen, map, or dull walking or driving while the talk is about
    something that is not shown. A hook must describe what viewers will actually see or hear.
@@ -98,6 +98,7 @@ def main():
     ap.add_argument("--vod-id", required=True)
     ap.add_argument("--max-keep", type=int, default=8)
     ap.add_argument("--streamer", default="the streamer")
+    ap.add_argument("--irl", action="store_true", help="IRL / just chatting stream (see rank_rules.md)")
     args = ap.parse_args()
     from datetime import date
     d = ROOT / "data" / args.campaign / args.vod_id
@@ -108,7 +109,11 @@ def main():
     print(f"frame sheets: {made} of {len(cands['candidates'])}", flush=True)
     base = dict(frames_dir=os.path.relpath(frames_dir, ROOT), rules=os.path.relpath(ROOT / "pipeline" / "rank_rules.md", ROOT),
                 packet=os.path.relpath(d / "rank_packet.md", ROOT), out=os.path.relpath(out, ROOT),
-                today=date.today().isoformat(), max_keep=args.max_keep, streamer=args.streamer)
+                today=date.today().isoformat(), max_keep=args.max_keep, streamer=args.streamer,
+                picture=("this is an IRL / just chatting stream: the camera is the whole picture, and the "
+                         "\"IRL streams\" section of the rules applies") if args.irl else
+                ("usually gameplay is the large picture and the facecam a small box; in IRL / just chatting "
+                 "parts the camera is the whole picture"))
 
     extra = ""
     for attempt in (1, 2):

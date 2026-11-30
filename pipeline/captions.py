@@ -39,6 +39,8 @@ def game_tags(cfg):
     """Hashtags for the game, matched on the stream title against channel.yaml `games`."""
     import re
     title = cfg.get("vod_title") or ""
+    if cfg.get("irl"):  # an IRL part of a stream: the game in the title is not what the clip shows
+        return list(cfg.get("irl_hashtags") or [])
     for pattern, tags in (cfg.get("games") or {}).items():
         if re.search(pattern, title, re.I):
             return list(tags)

@@ -25,8 +25,75 @@ def title_ok(title, src, chan):
     ex = chan.get("exclude_titles")
     if not (ex and re.search(ex, title or "", re.I)):
         return True
-    # "Just Chatting then GTA" still names a game we know: keep it, the ranker drops non-gameplay
+    # "Hot tub then GTA" still names a game we know: keep it, the ranker drops what doesn't fit
     return any(re.search(g, title or "", re.I) for g in (chan.get("games") or {}))
+
+
+# Twitch categories. IRL ones are clipped full-frame (the camera is the picture, no facecam box);
+# SKIP ones are never clipped (sexual-content risk or nothing happens). Anything else is a game.
+IRL_CATEGORIES = {"just chatting", "irl", "food & drink", "travel & outdoors", "talk shows & podcasts",
+                  "sports", "music", "art", "special events", "science & technology", "makers & crafting",
+                  "fitness & health", "beauty & body art", "co-working & studying", "animals, aquariums, and zoos"}
+SKIP_CATEGORIES = {"pools, hot tubs, and beaches", "asmr", "i'm only sleeping"}
+GQL_CLIENT_ID = "kimne78kjlwhz6ytrzx7ywzwzf2zrr"  # Twitch's public web client id (yt-dlp uses it too)
+
+
+def kind(category, title, chan):
+    """"skip", "irl" or "game" for one stretch of a stream. Without a category (Twitch lookup
+    failed), fall back to the title: IRL when it matches `irl_titles` and names no known game."""
+    if not chan.get("allow_irl"):
+        return "game"
+    c = (category or "").strip().lower()
+    if c in SKIP_CATEGORIES:
+        return "skip"
+    if c:
+        return "irl" if c in IRL_CATEGORIES else "game"
+    if any(re.search(g, title or "", re.I) for g in (chan.get("games") or {})):
+        return "game"
+    pat = chan.get("irl_titles")
+    return "irl" if pat and re.search(pat, title or "", re.I) else "game"
+
+
+def is_irl(title, chan):
+    return kind(None, title, chan) == "irl"
+
+
+def vod_chapters(vod_id):
+    """[{start, end, category}] in VOD seconds, from Twitch's chapter markers (one entry per
+    category change), else one entry for the whole VOD. [] when Twitch can't be reached."""
+    import urllib.request
+    q = ('query{video(id:"%s"){lengthSeconds game{displayName} moments(momentRequestType:'
+         'VIDEO_CHAPTER_MARKERS){edges{node{positionMilliseconds durationMilliseconds details{'
+         '... on GameChangeMomentDetails{game{displayName}}}}}}}}' % vod_id)
+    try:
+        req = urllib.request.Request("https://gql.twitch.tv/gql", data=json.dumps({"query": q}).encode(),
+                                     headers={"Client-Id": GQL_CLIENT_ID, "Content-Type": "application/json"})
+        v = json.load(urllib.request.urlopen(req, timeout=20))["data"]["video"]
+    except Exception as e:
+        print(f"   chapters: Twitch lookup failed ({str(e)[:120]}), using the title", flush=True)
+        return []
+    if not v:
+        return []
+    length = float(v.get("lengthSeconds") or 0)
+    out = []
+    for edge in ((v.get("moments") or {}).get("edges") or []):
+        n = edge.get("node") or {}
+        g = ((n.get("details") or {}).get("game") or {}).get("displayName")
+        st = (n.get("positionMilliseconds") or 0) / 1000
+        dur = (n.get("durationMilliseconds") or 0) / 1000
+        out.append({"start": st, "end": st + dur if dur else length, "category": g or ""})
+    if not out:
+        out = [{"start": 0.0, "end": length, "category": ((v.get("game") or {}).get("displayName") or "")}]
+    return sorted(out, key=lambda x: x["start"])
+
+
+def category_at(chapters, t):
+    """Category of the chapter covering VOD second t ("" if unknown)."""
+    cur = ""
+    for c in chapters:
+        if c["start"] <= t:
+            cur = c["category"]
+    return cur
 
 
 def vod_title(vod_id):
