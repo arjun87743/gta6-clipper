@@ -171,7 +171,7 @@ def ensure(source_id, vod_id, d):
     key = f"layouts/{source_id}.json"
     rec = state.load(key, {"ok": False, "tries": 0})
     if rec.get("ok") or rec.get("give_up"):
-        return rec
+        return {**rec, "cached": True}
     from pipeline.autorank import call_claude  # same headless Claude call and token handling
     rec["tries"] = rec.get("tries", 0) + 1
     try:

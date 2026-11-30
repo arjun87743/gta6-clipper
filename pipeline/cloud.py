@@ -88,7 +88,7 @@ def cmd_watch(a):
     found = []
     for sid in sources:
         lay = state.load(f"layouts/{sid}.json", {})
-        if lay and not lay.get("ok") and lay.get("give_up"):
+        if lay and not lay.get("ok") and lay.get("give_up") and not config.channel().get("allow_irl"):
             print(f"skip {sid}: no usable layout ({lay.get('reason', '')})", file=sys.stderr)
             continue
         try:
@@ -131,15 +131,30 @@ def cmd_process(a, seed=False):
         twitch.download(a.vod_id, d)
         title = twitch.vod_title(a.vod_id)
         print(f"   title: {title}", flush=True)
-        if not cfg.get("layout"):
+        chan = config.channel()
+        chapters = twitch.vod_chapters(a.vod_id)
+        (d / "chapters.json").write_text(json.dumps(chapters, indent=1))
+        kinds = {twitch.kind(c["category"], title, chan) for c in chapters} or {twitch.kind(None, title, chan)}
+        print(f"   chapters: {', '.join(c['category'] or '?' for c in chapters) or 'none'} -> {sorted(kinds)}",
+              flush=True)
+        if kinds == {"skip"}:
+            done[a.vod_id] = {"status": "skipped", "source": a.source, "at": state.iso(),
+                              "reason": f"category not clipped: {chapters[0]['category'] if chapters else title}"}
+            state.save("processed.json", done)
+            print("skipped: category not clipped")
+            return
+        irl = "game" not in kinds  # IRL only: full-frame clips, no facecam layout needed
+        if not irl and not cfg.get("layout"):
             from pipeline import layout_auto
             print("== find layout (new streamer)", flush=True)
             res = layout_auto.ensure(a.source, a.vod_id, d)
-            if not res.get("ok"):
+            if not res.get("ok") and "irl" in kinds:
+                print(f"   no facecam layout ({res.get('reason')}): clipping only the IRL parts", flush=True)
+            elif not res.get("ok"):
                 done[a.vod_id] = {"status": "skipped", "source": a.source, "at": state.iso(),
                                   "reason": f"no layout: {res.get('reason')}"}
                 state.save("processed.json", done)
-                if res.get("give_up"):
+                if res.get("give_up") and not res.get("cached"):  # notify once, on the try that gave up
                     notify(f"Clipper: can't set up {cfg['source'].get('name', a.source)}",
                            f"Could not find a usable facecam layout for `{a.source}` after "
                            f"{res.get('tries')} tries, so this streamer is skipped.\n\nLast reason: "
@@ -147,7 +162,8 @@ def cmd_process(a, seed=False):
                            f"or set `enabled: false`.")
                 print(f"skipped: {res.get('reason')}")
                 return
-            cfg = cfg_for(a.source)
+            else:
+                cfg = cfg_for(a.source)
         cfg["vod_title"] = title  # picks the game hashtags
         if seed:
             seed_inputs(d, a.source, a.vod_id)
@@ -159,14 +175,14 @@ def cmd_process(a, seed=False):
         if not seed:
             print("== rank (Claude, headless)", flush=True)
             py("pipeline/autorank.py", "--campaign", a.source, "--vod-id", a.vod_id,
-               "--streamer", cfg["source"].get("name", a.source))
+               "--streamer", cfg["source"].get("name", a.source), *(["--irl"] if irl else []))
         print("== render", flush=True)
         if getattr(a, "rerender", False):  # replace this VOD's not-yet-posted clips
             queue = state.load("queue.json", [])
             keep = [q for q in queue if not (q["vod_id"] == a.vod_id and not q.get("posts"))]
             print(f"   rerender: dropped {len(queue) - len(keep)} unposted clips of this VOD", flush=True)
             state.save("queue.json", keep)
-        queued = render_and_queue(cfg, d, a.source, a.vod_id, run_id)
+        queued = render_and_queue(cfg, d, a.source, a.vod_id, run_id, chapters=chapters, title=title)
         done[a.vod_id] = {"status": "done", "source": a.source, "title": title, "at": state.iso(), "run_id": run_id,
                           "clips": queued, "seed": seed}
         state.save("processed.json", done)
@@ -184,7 +200,22 @@ def cmd_process(a, seed=False):
         raise
 
 
-def render_and_queue(cfg, d, source, vod_id, run_id):
+def clip_cfg(cfg, source, chapters, title, t):
+    """Settings for one clip: IRL parts of a stream are rendered full-frame and are always general
+    clips (a campaign is for its game). None for a part that is never clipped."""
+    from pipeline import twitch
+    chan = config.channel()
+    k = twitch.kind(twitch.category_at(chapters, t) if chapters else None, title, chan)
+    if k == "skip":
+        return None
+    if k == "game":
+        return cfg if cfg.get("layout") else None  # no facecam layout: gameplay parts can't be framed
+    out = config.load(source, with_campaign=False)
+    out["vod_title"], out["irl"] = cfg.get("vod_title"), True
+    return out
+
+
+def render_and_queue(cfg, d, source, vod_id, run_id, chapters=None, title=""):
     from pipeline import edit_layer, rankings
     r = json.load(open(d / "rankings.json"))
     trans = json.load(open(d / "transcripts.json"))
@@ -198,8 +229,13 @@ def render_and_queue(cfg, d, source, vod_id, run_id):
         clip_id = f"{source}_{vod_id}_c{c['candidate_rank']:02d}"
         if clip_id in known:
             continue
+        ccfg = clip_cfg(cfg, source, chapters or [], title or cfg.get("vod_title", ""), c["start"])
+        if ccfg is None:
+            print(f"  {clip_id}: part of the stream that is not clipped (category or no layout), skipped",
+                  flush=True)
+            continue
         try:
-            video = edit_layer.render_edited(d, cfg, r, c, idx, trans_by_rank, CLIPS_DIR)
+            video = edit_layer.render_edited(d, ccfg, r, c, idx, trans_by_rank, CLIPS_DIR)
         except Exception as e:  # one bad clip must not sink the batch
             print(f"  render failed for {clip_id}: {e}", flush=True)
             state.log("render_failed", clip_id=clip_id, error=str(e)[-300:])
@@ -208,10 +244,11 @@ def render_and_queue(cfg, d, source, vod_id, run_id):
         hook = meta["hook_used"] or rankings.edit_fields(c)[0]["hook_text"]
         meta["post_title"] = c.get("title")
         auto = config.channel().get("autopost", {}).get("platforms", [])
-        targets = [p for p in captions.platforms(cfg, meta) if p in auto]
-        texts = {p: captions.for_platform(cfg, meta, hook, p) for p in targets}
+        targets = [p for p in captions.platforms(ccfg, meta) if p in auto]
+        texts = {p: captions.for_platform(ccfg, meta, hook, p) for p in targets}
         queue.append({"clip_id": clip_id, "vod_id": vod_id, "source": source, "run_id": run_id,
-                      "campaign": cfg.get("campaign_id"), "campaign_url": cfg.get("campaign_url"),
+                      "campaign": ccfg.get("campaign_id"), "campaign_url": ccfg.get("campaign_url"),
+                      "irl": bool(ccfg.get("irl")),
                       "file": video.name, "score": c["score"], "angle": (c.get("angle") or "").lower(),
                       "summary": c.get("summary", ""), "hook": hook, "duration_s": meta["duration_s"],
                       "added_at": state.iso(), "pending": targets, "texts": texts, "posts": {}})

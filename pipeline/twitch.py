@@ -25,8 +25,66 @@ def title_ok(title, src, chan):
     ex = chan.get("exclude_titles")
     if not (ex and re.search(ex, title or "", re.I)):
         return True
-    # "Just Chatting then GTA" still names a game we know: keep it, the ranker drops non-gameplay
+    # "Hot tub then GTA" still names a game we know: keep it, the ranker drops what doesn't fit
     return any(re.search(g, title or "", re.I) for g in (chan.get("games") or {}))
+
+
+# Twitch categories. IRL ones are clipped full-frame (the camera is the picture, no facecam box);
+# SKIP ones are never clipped (sexual-content risk or nothing happens). Anything else is a game.
+IRL_CATEGORIES = {"just chatting", "irl", "food & drink", "travel & outdoors", "talk shows & podcasts",
+                  "sports", "music", "art", "special events", "science & technology", "makers & crafting",
+                  "fitness & health", "beauty & body art", "co-working & studying", "animals, aquariums, and zoos"}
+SKIP_CATEGORIES = {"pools, hot tubs, and beaches", "asmr", "i'm only sleeping"}
+
+
+def kind(category, title, chan):
+    """"skip", "irl" or "game" for one stretch of a stream. Without a category (Twitch lookup
+    failed), fall back to the title: IRL when it matches `irl_titles` and names no known game."""
+    if not chan.get("allow_irl"):
+        return "game"
+    c = (category or "").strip().lower()
+    if c in SKIP_CATEGORIES:
+        return "skip"
+    if c:
+        return "irl" if c in IRL_CATEGORIES else "game"
+    if any(re.search(g, title or "", re.I) for g in (chan.get("games") or {})):
+        return "game"
+    pat = chan.get("irl_titles")
+    return "irl" if pat and re.search(pat, title or "", re.I) else "game"
+
+
+def is_irl(title, chan):
+    return kind(None, title, chan) == "irl"
+
+
+def vod_chapters(vod_id):
+    """[{start, end, category}] in VOD seconds. yt-dlp reads Twitch's chapter markers (one per
+    category change; their titles are the category names); without chapters the VOD's own category
+    covers it all. [] when nothing can be read (the caller then falls back to the title)."""
+    p = subprocess.run([YTDLP, "-J", "--skip-download", f"https://www.twitch.tv/videos/{vod_id}"],
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        print(f"   chapters: yt-dlp failed ({p.stderr.strip()[-200:]})", flush=True)
+        return []
+    info = json.loads(p.stdout)
+    length = float(info.get("duration") or 0)
+    out = [{"start": float(c.get("start_time") or 0), "end": float(c.get("end_time") or length),
+            "category": c.get("title") or ""} for c in (info.get("chapters") or [])]
+    if not out:
+        cat = info.get("game") or (info.get("categories") or [""])[0] or ""
+        print(f"   chapters: none from yt-dlp (keys: {', '.join(k for k in info if k in ('categories', 'game', 'tags'))})",
+              flush=True)
+        out = [{"start": 0.0, "end": length, "category": cat}] if cat else []
+    return sorted(out, key=lambda x: x["start"])
+
+
+def category_at(chapters, t):
+    """Category of the chapter covering VOD second t ("" if unknown)."""
+    cur = ""
+    for c in chapters:
+        if c["start"] <= t:
+            cur = c["category"]
+    return cur
 
 
 def vod_title(vod_id):

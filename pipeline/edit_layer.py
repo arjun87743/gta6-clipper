@@ -217,6 +217,42 @@ def body_graph(layout, boxes, timeline, chat_bottom, sw, sh, dur, punch, mood, o
     return parts, pos, geo
 
 
+FULL_TOP, FULL_H = 240, 1440  # IRL layout: 3:4 picture under a 240 px title bar, blurred fill
+
+
+def full_box(sw, sh):
+    """Centre 3:4 crop of the whole frame (IRL / just chatting: the camera is the picture)."""
+    w = min(sw, int(sh * W / FULL_H)) // 2 * 2
+    return {"x": (sw - w) // 2 // 2 * 2, "y": 0, "w": w, "h": sh // 2 * 2}
+
+
+def full_graph(sw, sh, dur, punch, mood, on, risky, punch_style="auto"):
+    """IRL streams have no separate facecam: the whole camera picture, centre-cropped to 3:4,
+    sits under the title bar on a blurred copy of itself. Hook and punchline zoom the picture."""
+    box = full_box(sw, sh)
+    z = []
+    if "hook" in on:
+        z.append(f"0.10*{pulse(0, 0.15, HOOK_S, 0.5)}")
+    freeze = None
+    if punch is not None and "punchline" in on and not risky:
+        z.append(f"0.22*{pulse(punch, 0.08, min(punch + 0.9, dur), 0.25)}")
+        if punch_style == "freeze" or (punch_style == "auto" and mood in FREEZE_MOODS):
+            freeze = (punch, min(punch + 0.6, dur - 0.1))
+    start = f"[0:v]fps={FPS},setpts=PTS-STARTPTS"
+    if freeze:
+        start += f",select='not(between(t,{freeze[0]:.2f},{freeze[1]:.2f}))',fps={FPS}"
+    fx = zoom("1+max(0," + "+".join(z) + ")", W, FULL_H, 0.35) if z else "null"
+    parts = [start + ",split=2[bg][fg]",
+             f"[bg]scale=-2:{H},crop={W}:{H},boxblur=24:2,eq=brightness=-0.18,setsar=1[bgb]",
+             f"[fg]crop={box['w']}:{box['h']}:{box['x']}:{box['y']},scale={W}:{FULL_H}:flags=lanczos,"
+             f"{fx},setsar=1[pic]",
+             f"[bgb][pic]overlay=0:{FULL_TOP}:shortest=1[stack]",
+             f"[stack]trim=duration={dur},setpts=PTS-STARTPTS,format=yuv420p[body]"]
+    pos = {"hook_y": 60, "hook_box": False, "cap_y": FULL_TOP + FULL_H - 300, "ad": (24, 20)}
+    geo = {"game_centre": FULL_TOP + FULL_H - 420, "game_crop": box, "freeze": freeze}
+    return parts, pos, geo, box
+
+
 def outro_graph(kind, box, mood, length):
     """Reaction card from input 1: the facecam alone, full width, on a dark background.
     Always in colour: a grey "defeated" freeze framed him negatively (campaign rule, 2026-11-23)."""
@@ -355,14 +391,19 @@ def render_edited(d, cfg, r, c, idx, trans_by_rank, out_dir, without=(), overrid
 
     seg, t0 = base.fetch_segment(d, r["vod_id"], c)
     sw, sh = base.probe_size(seg)
-    lay = cfg["layout"]
-    scale = sw / lay["source_resolution"][0]
-    boxes = {k: base.scale_box(v, scale)
-             for k, v in {**lay["facecam"], **lay.get("facecam_switch", {})}.items()}
-    chat_bottom = base.chat_bottom_of(lay, scale)
+    irl = bool(cfg.get("irl"))  # IRL / just chatting VOD: no facecam box, the camera is the picture
+    if irl:
+        layout = "full"
+        boxes, chat_bottom = {"full": full_box(sw, sh)}, 0
+    else:
+        lay = cfg["layout"]
+        scale = sw / lay["source_resolution"][0]
+        boxes = {k: base.scale_box(v, scale)
+                 for k, v in {**lay["facecam"], **lay.get("facecam_switch", {})}.items()}
+        chat_bottom = base.chat_bottom_of(lay, scale)
 
     ss, dur = c["start"] - t0, round(c["end"] - c["start"], 2)
-    timeline = cam_timeline(seg, ss, dur, boxes)
+    timeline = [(0.0, "full")] if irl else cam_timeline(seg, ss, dur, boxes)
     punch = None if fields["punchline_ts"] is None else round(fields["punchline_ts"] - c["start"], 2)
 
     outro, outro_len = "none", 0.0
@@ -372,8 +413,12 @@ def render_edited(d, cfg, r, c, idx, trans_by_rank, out_dir, without=(), overrid
         outro_len = round(min(OUTRO_S[outro], room), 2)
     total = round(dur + outro_len, 2)
 
-    parts, pos, geo = body_graph(layout, boxes, timeline, chat_bottom, sw, sh, dur, punch, mood, on,
-                                 bool(c.get("violence_early_risk")), st["punch_style"])
+    if irl:
+        parts, pos, geo, _ = full_graph(sw, sh, dur, punch, mood, on, bool(c.get("violence_early_risk")),
+                                        st["punch_style"])
+    else:
+        parts, pos, geo = body_graph(layout, boxes, timeline, chat_bottom, sw, sh, dur, punch, mood, on,
+                                     bool(c.get("violence_early_risk")), st["punch_style"])
     inputs = ["-ss", f"{ss:.3f}", "-t", f"{dur}", "-i", str(seg)]
     outro_text = ""
     if outro != "none":
