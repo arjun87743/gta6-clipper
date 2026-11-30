@@ -35,7 +35,15 @@ IRL_CATEGORIES = {"just chatting", "irl", "food & drink", "travel & outdoors", "
                   "sports", "music", "art", "special events", "science & technology", "makers & crafting",
                   "fitness & health", "beauty & body art", "co-working & studying", "animals, aquariums, and zoos"}
 SKIP_CATEGORIES = {"pools, hot tubs, and beaches", "asmr", "i'm only sleeping"}
-GQL_CLIENT_ID = "kimne78kjlwhz6ytrzx7ywzwzf2zrr"  # Twitch's public web client id (yt-dlp uses it too)
+
+
+def _client_id():
+    """Twitch's public web client id, taken from the installed yt-dlp so it stays current."""
+    try:
+        from yt_dlp.extractor.twitch import TwitchBaseIE
+        return TwitchBaseIE._CLIENT_ID
+    except Exception:
+        return "kimne78kjlwhz6ytrzx7ywzwzf2zrr"
 
 
 def kind(category, title, chan):
@@ -62,7 +70,7 @@ def _gql(query):
     import urllib.error
     import urllib.request
     req = urllib.request.Request("https://gql.twitch.tv/gql", data=json.dumps({"query": query}).encode(),
-                                 headers={"Client-Id": GQL_CLIENT_ID, "Content-Type": "text/plain;charset=UTF-8",
+                                 headers={"Client-ID": _client_id(), "Content-Type": "text/plain;charset=UTF-8",
                                           "User-Agent": "Mozilla/5.0"})
     try:
         out = json.load(urllib.request.urlopen(req, timeout=20))
