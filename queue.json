@@ -468,16 +468,16 @@
   "hook": "I think I rocket-locked her",
   "duration_s": 29.8,
   "added_at": "2026-11-29T05:42:38+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "instagram": {
     "title": "",
     "text": "I think I rocket-locked her 😭\n🎥 AsianJeff on Twitch\n\n#asianjeff #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/DgYEQp0oDjC/"
+  }
  },
  {
   "clip_id": "clix_2943708948_c02",
@@ -693,7 +693,6 @@
   "duration_s": 23.8,
   "added_at": "2026-11-30T02:52:47+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -706,7 +705,9 @@
     "text": "Clix reacts to Pollo's Victory Royale in FNCS 😳\n🎥 Clix on Twitch\n\n#gta6 #gta6clips #Clix #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/tLT3TGyTpPg"
+  }
  },
  {
   "clip_id": "clix_2936385310_c12",
