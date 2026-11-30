@@ -91,7 +91,20 @@ def _ig(method, path, tok, **kw):
     return r.json()
 
 
-def instagram_post(video, caption):
+def instagram_post(video, caption, attempts=3):
+    """Instagram's upload endpoint often answers ProcessingFailedError on the first try and then
+    accepts the same file a minute later (seen 29 and 30 Nov), so retry with a fresh container."""
+    for n in range(attempts):
+        try:
+            return _instagram_post_once(video, caption)
+        except PostError as e:
+            if "ProcessingFailedError" not in str(e) or n == attempts - 1:
+                raise
+            print(f"  instagram upload failed ({e}); retrying in 60 s", flush=True)
+            time.sleep(60)
+
+
+def _instagram_post_once(video, caption):
     uid = os.environ.get("IG_USER_ID")
     if not uid:
         raise PostError("IG_USER_ID secret is not set")
