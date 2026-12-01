@@ -796,5 +796,36 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "lacy_2944697080_c03",
+  "vod_id": "2944697080",
+  "source": "lacy",
+  "run_id": "46562356941",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": true,
+  "file": "lacy_2944697080_c03.mp4",
+  "score": 6,
+  "angle": "surprise gift",
+  "summary": "Drew sneaks in to show Lacy a surprise pink Christmas tree and Lacy says it's fire",
+  "hook": "Drew got him a pink Christmas tree",
+  "duration_s": 15.5,
+  "added_at": "2026-12-01T02:55:34+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Lacy's friend surprises him with a pink Christmas tree 😳",
+    "text": "Lacy's friend surprises him with a pink Christmas tree 😳\n🎥 Lacy on Twitch\n#irl #justchatting #Lacy #gaming #twitch #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Lacy's friend surprises him with a pink Christmas tree 😳\n🎥 Lacy on Twitch\n\n#irl #justchatting #Lacy #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
