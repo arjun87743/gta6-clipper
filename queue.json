@@ -693,9 +693,7 @@
   "hook": "Where do you find RPG from bro?",
   "duration_s": 23.8,
   "added_at": "2026-11-30T02:52:47+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Clix reacts to Pollo's Victory Royale in FNCS 😳",
@@ -707,7 +705,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/tLT3TGyTpPg"
+   "youtube_shorts": "https://www.youtube.com/shorts/tLT3TGyTpPg",
+   "instagram": "https://www.instagram.com/reel/DgbEpV2BgFy/"
   }
  },
  {
