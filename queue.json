@@ -581,16 +581,16 @@
   "hook": "\"Not after all this!\"",
   "duration_s": 28.0,
   "added_at": "2026-11-29T20:55:58+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "instagram": {
     "title": "",
     "text": "Boeshi runs out of heals at the worst time in GTA 6 😭 Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
    }
   },
-  "posts": {}
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/Dgao5BboxqC/"
+  }
  },
  {
   "clip_id": "boeshi_2942044564_c15",
@@ -638,7 +638,6 @@
   "duration_s": 28.0,
   "added_at": "2026-11-29T21:00:28+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -651,7 +650,9 @@
     "text": "Boeshi escapes the cops in GTA 6 😳 Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/FFcaAjeMxkU"
+  }
  },
  {
   "clip_id": "clix_2936385310_c02",
