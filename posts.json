@@ -336,5 +336,33 @@
   "id": "17915656383664875",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-01T14:36:12+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "lacy_2944697080_c03",
+  "angle": "surprise gift",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/EL_sbscqlXc",
+  "id": "EL_sbscqlXc",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-01T14:36:57+00:00",
+  "platform": "instagram",
+  "clip_id": "clix_2936385310_c02",
+  "angle": "cops chase",
+  "source": "clix",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/DgaNW5FuXQc/",
+  "id": "18418008685090697",
+  "privacy": "public",
+  "note": null
  }
 ]
