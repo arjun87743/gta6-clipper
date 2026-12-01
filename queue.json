@@ -556,16 +556,16 @@
   "hook": "\"I should not have came outside\"",
   "duration_s": 23.8,
   "added_at": "2026-11-29T20:54:11+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "instagram": {
     "title": "",
     "text": "Boeshi should not have come outside in GTA 6 💀 Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
    }
   },
-  "posts": {}
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/DgY7DDXSbTs/"
+  }
  },
  {
   "clip_id": "boeshi_2942044564_c08",
@@ -607,7 +607,6 @@
   "duration_s": 30.2,
   "added_at": "2026-11-29T20:58:16+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -620,7 +619,9 @@
     "text": "Boeshi pulls off a wild bike stunt in GTA 6 😳 Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/bYS1DP-BxhY"
+  }
  },
  {
   "clip_id": "boeshi_2942044564_c24",
