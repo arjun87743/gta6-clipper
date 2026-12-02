@@ -844,10 +844,7 @@
   "hook": "\"Why are they chasing me?\"",
   "duration_s": 22.0,
   "added_at": "2026-12-02T16:35:06+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "SkiiMaskTimmy gets chased by twelve drivers in GTA 6 💀",
@@ -858,7 +855,10 @@
     "text": "SkiiMaskTimmy gets chased by twelve drivers in GTA 6 💀\n🎥 SkiiMaskTimmy on Twitch\n\n#SkiiMaskTimmy #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/i6OaicYcNQk",
+   "instagram": "https://www.instagram.com/reel/DgdNtOLT0YC/"
+  }
  },
  {
   "clip_id": "skiimasktimmy_2946332644_c22",
