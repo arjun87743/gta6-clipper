@@ -636,9 +636,7 @@
   "hook": "\"Losing the cops, losing the cops\"",
   "duration_s": 28.0,
   "added_at": "2026-11-29T21:00:28+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Boeshi escapes the cops in GTA 6 😳 #ad",
@@ -650,7 +648,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/FFcaAjeMxkU"
+   "youtube_shorts": "https://www.youtube.com/shorts/FFcaAjeMxkU",
+   "instagram": "https://www.instagram.com/reel/DgdpGjBAmDp/"
   }
  },
  {
@@ -876,7 +875,6 @@
   "duration_s": 23.8,
   "added_at": "2026-12-02T16:36:33+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -889,7 +887,9 @@
     "text": "SkiiMaskTimmy says \"I'm so good\" in GTA 6 💀\n🎥 SkiiMaskTimmy on Twitch\n\n#SkiiMaskTimmy #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/nC6lMhtbxSo"
+  }
  },
  {
   "clip_id": "boeshi_2946899875_c18",
