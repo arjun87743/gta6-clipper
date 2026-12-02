@@ -890,5 +890,62 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "boeshi_2946899875_c18",
+  "vod_id": "2946899875",
+  "source": "boeshi",
+  "run_id": "46924835057",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "irl": false,
+  "file": "boeshi_2946899875_c18.mp4",
+  "score": 6,
+  "angle": "mission fail",
+  "summary": "Boeshi's mission car gets shot up, he cries 'it's over', the mission fails with 'vehicle was destroyed' and he says 'my bad'",
+  "hook": "\"I messed that up so bad\"",
+  "duration_s": 23.8,
+  "added_at": "2026-12-02T16:46:11+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Boeshi's mission car gets destroyed in GTA 6 😭 #ad",
+    "text": "Boeshi's mission car gets destroyed in GTA 6 😭 Full stream at twitch.tv/darealboeshi\n#ad #Boeshi #gta6 #gta6clips #gaming #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Boeshi's mission car gets destroyed in GTA 6 😭 Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "boeshi_2946899875_c22",
+  "vod_id": "2946899875",
+  "source": "boeshi",
+  "run_id": "46924835057",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "irl": false,
+  "file": "boeshi_2946899875_c22.mp4",
+  "score": 6,
+  "angle": "police chase",
+  "summary": "Boeshi shoots out a pursuing police car's engine from a moving vehicle and celebrates 'blew up the engine!'",
+  "hook": "\"We blew out that engine!\"",
+  "duration_s": 19.0,
+  "added_at": "2026-12-02T16:47:24+00:00",
+  "pending": [
+   "instagram"
+  ],
+  "texts": {
+   "instagram": {
+    "title": "",
+    "text": "Boeshi blows out a cop car's engine in GTA 6 💀 Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
+   }
+  },
+  "posts": {}
  }
 ]
