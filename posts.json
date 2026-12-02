@@ -420,5 +420,33 @@
   "id": "17933017020181116",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-02T14:37:26+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "boeshi_2945080971_c17",
+  "angle": "wrecked car",
+  "source": "boeshi",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/GJo4eOyBnoU",
+  "id": "GJo4eOyBnoU",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-02T14:39:37+00:00",
+  "platform": "instagram",
+  "clip_id": "clix_2936385310_c12",
+  "angle": "controller struggle",
+  "source": "clix",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/Dgcyeaqx-wg/",
+  "id": "18104973911426653",
+  "privacy": "public",
+  "note": null
  }
 ]
