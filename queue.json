@@ -606,9 +606,7 @@
   "hook": "\"I just became an athletic freak\"",
   "duration_s": 30.2,
   "added_at": "2026-11-29T20:58:16+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Boeshi pulls off a wild bike stunt in GTA 6 😳 #ad",
@@ -620,7 +618,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/bYS1DP-BxhY"
+   "youtube_shorts": "https://www.youtube.com/shorts/bYS1DP-BxhY",
+   "instagram": "https://www.instagram.com/reel/DgbfzIYOKVV/"
   }
  },
  {
