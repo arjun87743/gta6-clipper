@@ -313,8 +313,10 @@ def pick(queue, platform, recent, ap):
         options = paid
     elif free:
         options = free
+    elif paid and ap.get("campaign_fills_empty_slots", True):
+        options = paid  # no general clip left: a paid clip beats an empty slot
     else:
-        return None  # only campaign clips left and the cap is reached
+        return None
     last = recent[-1] if recent else None
     if last and ap.get("avoid_same_source_back_to_back", True):
         options = [q for q in options if item_source(q) != last.get("source")] or options
