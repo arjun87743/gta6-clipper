@@ -82,3 +82,4 @@
 {"at": "2026-12-02T14:37:26+00:00", "event": "post", "platform": "youtube_shorts", "clip_id": "boeshi_2945080971_c17", "ok": true}
 {"at": "2026-12-02T14:39:37+00:00", "event": "post", "platform": "instagram", "clip_id": "clix_2936385310_c12", "ok": true}
 {"at": "2026-12-02T14:39:37+00:00", "event": "notify", "title": "Submit now: boeshi_2945080971_c17 (1 post)"}
+{"at": "2026-12-02T14:54:11+00:00", "event": "layout", "source": "diegoloveless", "vod_id": "2946735920", "ok": false, "reason": "error: claude failed (1): You've hit your 5-hour limit · resets 3:30pm (UTC)\n"}

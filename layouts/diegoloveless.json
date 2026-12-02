@@ -1,0 +1,8 @@
+{
+ "ok": false,
+ "tries": 1,
+ "reason": "error: claude failed (1): You've hit your 5-hour limit · resets 3:30pm (UTC)\n",
+ "at": "2026-12-02T14:54:11+00:00",
+ "vod_id": "2946735920",
+ "answer": {}
+}
