@@ -194,6 +194,8 @@ def ensure(source_id, vod_id, d):
         chat = {k: int(round(chat[k])) for k in ("x", "y", "w", "h")} if chat else {"x": 0, "y": 0, "w": 0, "h": 0}
         rec.update({"ok": True, "layout": {"source_resolution": [sw, sh], "facecam": {"normal": cam},
                                            "exclude": {"chat_overlay": chat}, "auto": True}})
+    elif "hit your" in reason and "limit" in reason:
+        rec["tries"] -= 1  # Claude usage limit, not a layout problem: try again next time
     elif rec["tries"] >= MAX_TRIES or reason.startswith("no facecam"):
         rec["give_up"] = True
     state.save(key, rec)
