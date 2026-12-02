@@ -1,0 +1,48 @@
+{
+ "ok": true,
+ "tries": 1,
+ "reason": "ok (edge ratio 9.19)",
+ "at": "2026-12-02T16:23:54+00:00",
+ "vod_id": "2946332644",
+ "answer": {
+  "facecam": {
+   "x": 959,
+   "y": 482,
+   "w": 290,
+   "h": 159
+  },
+  "chat_overlay": null,
+  "facecam_in_frames": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "notes": "Framed webcam sits bottom-right above a sub goal bar in all frames; small chat lines are above it, not along the top."
+ },
+ "layout": {
+  "source_resolution": [
+   1280,
+   720
+  ],
+  "facecam": {
+   "normal": {
+    "x": 959,
+    "y": 482,
+    "w": 290,
+    "h": 159
+   }
+  },
+  "exclude": {
+   "chat_overlay": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "auto": true
+ }
+}

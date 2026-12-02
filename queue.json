@@ -828,5 +828,67 @@
   "posts": {
    "youtube_shorts": "https://www.youtube.com/shorts/EL_sbscqlXc"
   }
+ },
+ {
+  "clip_id": "skiimasktimmy_2946332644_c03",
+  "vod_id": "2946332644",
+  "source": "skiimasktimmy",
+  "run_id": "46924818952",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "skiimasktimmy_2946332644_c03.mp4",
+  "score": 7,
+  "angle": "chase crash",
+  "summary": "Timmy blasts through traffic in a police chase, wonders why twelve drivers are chasing him, then crashes hard and the mission ends.",
+  "hook": "\"Why are they chasing me?\"",
+  "duration_s": 22.0,
+  "added_at": "2026-12-02T16:35:06+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "SkiiMaskTimmy gets chased by twelve drivers in GTA 6 💀",
+    "text": "SkiiMaskTimmy gets chased by twelve drivers in GTA 6 💀\n🎥 SkiiMaskTimmy on Twitch\n#SkiiMaskTimmy #gaming #twitch #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "SkiiMaskTimmy gets chased by twelve drivers in GTA 6 💀\n🎥 SkiiMaskTimmy on Twitch\n\n#SkiiMaskTimmy #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "skiimasktimmy_2946332644_c22",
+  "vod_id": "2946332644",
+  "source": "skiimasktimmy",
+  "run_id": "46924818952",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "skiimasktimmy_2946332644_c22.mp4",
+  "score": 7,
+  "angle": "overconfident driving",
+  "summary": "Timmy brags \"look at these skills, I'm so good\" while driving, then the car goes wrong and he yells \"What the fuck?\".",
+  "hook": "\"Look at these skills, chat\"",
+  "duration_s": 23.8,
+  "added_at": "2026-12-02T16:36:33+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "SkiiMaskTimmy says \"I'm so good\" in GTA 6 💀",
+    "text": "SkiiMaskTimmy says \"I'm so good\" in GTA 6 💀\n🎥 SkiiMaskTimmy on Twitch\n#SkiiMaskTimmy #gaming #twitch #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "SkiiMaskTimmy says \"I'm so good\" in GTA 6 💀\n🎥 SkiiMaskTimmy on Twitch\n\n#SkiiMaskTimmy #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
