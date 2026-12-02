@@ -1,0 +1,19 @@
+# KreekCraft (twitch.tv/kreekcraft). Added 2026-12-02 because the queue ran dry.
+# Welcomes clippers: ran a $6,824 GTA 6 clipping campaign on Content Rewards (ClipLaunch).
+# Layout is found automatically on the first VOD (state/layouts/kreekcraft.json).
+
+id: kreekcraft
+enabled: true
+name: KreekCraft
+
+source:
+  name: KreekCraft
+  platform: twitch
+  channel: kreekcraft
+
+caption:
+  hashtags: ["#KreekCraft"]
+
+detect:
+  skip_start_s: 300
+  skip_end_s: 300
