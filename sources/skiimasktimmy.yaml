@@ -1,0 +1,19 @@
+# SkiiMaskTimmy (twitch.tv/skiimasktimmy). Added 2026-12-02 because the queue ran dry.
+# Welcomes clippers: ran a $2,500 clipping campaign on Content Rewards (ClippedIn); asks for his facecam visible and his stream audio audible.
+# Layout is found automatically on the first VOD (state/layouts/skiimasktimmy.json).
+
+id: skiimasktimmy
+enabled: true
+name: SkiiMaskTimmy
+
+source:
+  name: SkiiMaskTimmy
+  platform: twitch
+  channel: skiimasktimmy
+
+caption:
+  hashtags: ["#SkiiMaskTimmy"]
+
+detect:
+  skip_start_s: 300
+  skip_end_s: 300

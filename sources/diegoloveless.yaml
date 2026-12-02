@@ -1,0 +1,19 @@
+# DiegoLoveless (twitch.tv/diegoloveless). Added 2026-12-02 because the queue ran dry.
+# Welcomes clippers: runs a Marvel Rivals clipping campaign on Content Rewards (ClipLaunch), budget nearly spent.
+# Layout is found automatically on the first VOD (state/layouts/diegoloveless.json).
+
+id: diegoloveless
+enabled: true
+name: DiegoLoveless
+
+source:
+  name: DiegoLoveless
+  platform: twitch
+  channel: diegoloveless
+
+caption:
+  hashtags: ["#DiegoLoveless"]
+
+detect:
+  skip_start_s: 300
+  skip_end_s: 300
