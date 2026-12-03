@@ -345,5 +345,12 @@
   "run_id": "47128683370",
   "clips": [],
   "seed": false
+ },
+ "2947662625": {
+  "status": "retry",
+  "source": "lacy",
+  "tries": 1,
+  "at": "2026-12-03T18:39:02+00:00",
+  "error": "Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', 'pipeline/autorank.py', '--campaign', 'lacy', '--vod-id', '2947662625', '--streamer', 'Lacy', '--irl']' returned non-zero exit status 1."
  }
 }
