@@ -1009,5 +1009,67 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "asianjeff_2947653960_c09",
+  "vod_id": "2947653960",
+  "source": "asianjeff",
+  "run_id": "47060361756",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "asianjeff_2947653960_c09.mp4",
+  "score": 7,
+  "angle": "fame claim",
+  "summary": "AsianJeff asks chat if it's true that 25 million people know who he is, then declares 'I'm literally him'.",
+  "hook": "25 million people know who I am?",
+  "duration_s": 38.0,
+  "added_at": "2026-12-03T07:55:20+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "AsianJeff asks chat if 25 million people know who he is 😳",
+    "text": "AsianJeff asks chat if 25 million people know who he is 😳\n🎥 AsianJeff on Twitch\n#asianjeff #gaming #twitch #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "AsianJeff asks chat if 25 million people know who he is 😳\n🎥 AsianJeff on Twitch\n\n#asianjeff #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "asianjeff_2947653960_c11",
+  "vod_id": "2947653960",
+  "source": "asianjeff",
+  "run_id": "47060361756",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "asianjeff_2947653960_c11.mp4",
+  "score": 6,
+  "angle": "ai reveal",
+  "summary": "AsianJeff reveals he built an AI chat reader that analyzes every message during the stream.",
+  "hook": "There's an AI reading every message",
+  "duration_s": 33.8,
+  "added_at": "2026-12-03T07:56:07+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "AsianJeff built an AI that reads every chat message 😳",
+    "text": "AsianJeff built an AI that reads every chat message 😳\n🎥 AsianJeff on Twitch\n#asianjeff #gaming #twitch #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "AsianJeff built an AI that reads every chat message 😳\n🎥 AsianJeff on Twitch\n\n#asianjeff #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
