@@ -779,9 +779,7 @@
   "hook": "Bro, look at my car right now!",
   "duration_s": 21.0,
   "added_at": "2026-11-30T15:53:44+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Boeshi turned his getaway car into a beetle in GTA 6 💀 #ad",
@@ -793,7 +791,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/GJo4eOyBnoU"
+   "youtube_shorts": "https://www.youtube.com/shorts/GJo4eOyBnoU",
+   "instagram": "https://www.instagram.com/reel/DgfXEgNRfPF/"
   }
  },
  {
@@ -964,7 +963,6 @@
   "duration_s": 19.0,
   "added_at": "2026-12-03T02:51:19+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -977,7 +975,9 @@
     "text": "Clix trademarked Clixmas and is suing Jayz-mas 💀\n🎥 Clix on Twitch\n\n#fortnite #Clix #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/AUwFe3zVKNw"
+  }
  },
  {
   "clip_id": "clix_2946556805_c22",

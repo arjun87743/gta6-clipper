@@ -97,3 +97,6 @@
 {"at": "2026-12-03T02:37:04+00:00", "event": "notify", "title": "Submit now: boeshi_2946899875_c18 (1 post)"}
 {"at": "2026-12-03T02:52:17+00:00", "event": "processed", "source": "clix", "vod_id": "2946556805", "clips": 2, "run_id": "47020998104"}
 {"at": "2026-12-03T07:56:07+00:00", "event": "processed", "source": "asianjeff", "vod_id": "2947653960", "clips": 2, "run_id": "47060361756"}
+{"at": "2026-12-03T14:37:17+00:00", "event": "post", "platform": "youtube_shorts", "clip_id": "clix_2946556805_c14", "ok": true}
+{"at": "2026-12-03T14:37:50+00:00", "event": "post", "platform": "instagram", "clip_id": "boeshi_2945080971_c17", "ok": true}
+{"at": "2026-12-03T14:37:50+00:00", "event": "notify", "title": "Submit now: boeshi_2945080971_c17 (1 post)"}
