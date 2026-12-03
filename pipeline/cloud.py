@@ -170,6 +170,13 @@ def cmd_process(a, seed=False):
         else:
             print("== detect", flush=True)
             py("pipeline/detect.py", "--campaign", a.source, "--vod-id", a.vod_id)
+            cands = json.loads((d / "candidates.json").read_text()) if (d / "candidates.json").exists() else {}
+            if not cands.get("candidates"):  # nothing to clip (e.g. a short or quiet stream): done, not an error
+                done[a.vod_id] = {"status": "done", "source": a.source, "title": title, "at": state.iso(),
+                                  "run_id": run_id, "clips": [], "note": "no candidates"}
+                state.save("processed.json", done)
+                print("\n0 candidates: nothing to clip in this VOD")
+                return
         print("== transcribe", flush=True)
         py("pipeline/transcribe.py", "--campaign", a.source, "--vod-id", a.vod_id)
         if not seed:
