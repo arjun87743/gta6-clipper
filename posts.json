@@ -588,5 +588,33 @@
   "id": "17946809577390461",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-03T22:36:04+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "clix_2946556805_c22",
+  "angle": "trio reveal",
+  "source": "clix",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/S7djqBaEZ94",
+  "id": "S7djqBaEZ94",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-03T22:36:44+00:00",
+  "platform": "instagram",
+  "clip_id": "boeshi_2946899875_c18",
+  "angle": "mission fail",
+  "source": "boeshi",
+  "campaign": "boeshi",
+  "campaign_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "ok": true,
+  "url": "https://www.instagram.com/reel/DggN3aQzZhH/",
+  "id": "18389081221236340",
+  "privacy": "public",
+  "note": null
  }
 ]

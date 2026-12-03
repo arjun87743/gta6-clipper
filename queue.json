@@ -904,9 +904,7 @@
   "hook": "\"I messed that up so bad\"",
   "duration_s": 23.8,
   "added_at": "2026-12-02T16:46:11+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Boeshi's mission car gets destroyed in GTA 6 😭 #ad",
@@ -918,7 +916,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/LinPuaSeRnk"
+   "youtube_shorts": "https://www.youtube.com/shorts/LinPuaSeRnk",
+   "instagram": "https://www.instagram.com/reel/DggN3aQzZhH/"
   }
  },
  {
@@ -994,7 +993,6 @@
   "duration_s": 20.8,
   "added_at": "2026-12-03T02:52:17+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -1007,7 +1005,9 @@
     "text": "Clix gets the good news and bad news before Clixmas 😳\n🎥 Clix on Twitch\n\n#fortnite #Clix #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/S7djqBaEZ94"
+  }
  },
  {
   "clip_id": "asianjeff_2947653960_c09",
