@@ -962,9 +962,7 @@
   "hook": "Clix trademarked Clixmas",
   "duration_s": 19.0,
   "added_at": "2026-12-03T02:51:19+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Clix trademarked Clixmas and is suing Jayz-mas 💀",
@@ -976,7 +974,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/AUwFe3zVKNw"
+   "youtube_shorts": "https://www.youtube.com/shorts/AUwFe3zVKNw",
+   "instagram": "https://www.instagram.com/reel/DgfygS2K8YU/"
   }
  },
  {
@@ -1026,7 +1025,6 @@
   "duration_s": 38.0,
   "added_at": "2026-12-03T07:55:20+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -1039,7 +1037,9 @@
     "text": "AsianJeff asks chat if 25 million people know who he is 😳\n🎥 AsianJeff on Twitch\n\n#asianjeff #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/NZKNCrRB7kI"
+  }
  },
  {
   "clip_id": "asianjeff_2947653960_c11",
