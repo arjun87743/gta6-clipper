@@ -874,9 +874,7 @@
   "hook": "\"Look at these skills, chat\"",
   "duration_s": 23.8,
   "added_at": "2026-12-02T16:36:33+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "SkiiMaskTimmy says \"I'm so good\" in GTA 6 💀",
@@ -888,7 +886,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/nC6lMhtbxSo"
+   "youtube_shorts": "https://www.youtube.com/shorts/nC6lMhtbxSo",
+   "instagram": "https://www.instagram.com/reel/DgeEln9hNHQ/"
   }
  },
  {
@@ -907,7 +906,6 @@
   "duration_s": 23.8,
   "added_at": "2026-12-02T16:46:11+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -920,7 +918,9 @@
     "text": "Boeshi's mission car gets destroyed in GTA 6 😭 Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/LinPuaSeRnk"
+  }
  },
  {
   "clip_id": "boeshi_2946899875_c22",
