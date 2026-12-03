@@ -1071,5 +1071,36 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "diegoloveless_2947645296_c04",
+  "vod_id": "2947645296",
+  "source": "diegoloveless",
+  "run_id": "47219019876",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "diegoloveless_2947645296_c04.mp4",
+  "score": 6,
+  "angle": "ult fail",
+  "summary": "His ultimate does not go off after he presses it a hundred times, then he still claims the fight",
+  "hook": "I pressed it like a hundred times",
+  "duration_s": 18.0,
+  "added_at": "2026-12-03T22:50:49+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "DiegoLoveless presses his ult a hundred times and nothing happens 💀",
+    "text": "DiegoLoveless presses his ult a hundred times and nothing happens 💀\n🎥 DiegoLoveless on Twitch\n#DiegoLoveless #gaming #twitch #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "DiegoLoveless presses his ult a hundred times and nothing happens 💀\n🎥 DiegoLoveless on Twitch\n\n#DiegoLoveless #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
  }
 ]

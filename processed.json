@@ -352,5 +352,16 @@
   "tries": 1,
   "at": "2026-12-03T18:39:02+00:00",
   "error": "Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', 'pipeline/autorank.py', '--campaign', 'lacy', '--vod-id', '2947662625', '--streamer', 'Lacy', '--irl']' returned non-zero exit status 1."
+ },
+ "2947645296": {
+  "status": "done",
+  "source": "diegoloveless",
+  "title": "Eternity Magik Main (defending against throwers)",
+  "at": "2026-12-03T22:50:49+00:00",
+  "run_id": "47219019876",
+  "clips": [
+   "diegoloveless_2947645296_c04"
+  ],
+  "seed": false
  }
 }
