@@ -809,9 +809,7 @@
   "hook": "Drew got him a pink Christmas tree",
   "duration_s": 15.5,
   "added_at": "2026-12-01T02:55:34+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy's friend surprises him with a pink Christmas tree 😳",
@@ -823,7 +821,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/EL_sbscqlXc"
+   "youtube_shorts": "https://www.youtube.com/shorts/EL_sbscqlXc",
+   "instagram": "https://www.instagram.com/reel/Dgiyq1ngELb/"
   }
  },
  {
@@ -1119,7 +1118,6 @@
   "duration_s": 22.0,
   "added_at": "2026-12-04T18:55:01+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -1132,6 +1130,8 @@
     "text": "AsianJeff does a full YouTube intro for the $25,000 tournament 💀\n🎥 AsianJeff on Twitch\n\n#asianjeff #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/lrjLI3dlw-A"
+  }
  }
 ]

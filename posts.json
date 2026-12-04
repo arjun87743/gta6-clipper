@@ -686,5 +686,33 @@
   "id": "18184626577432166",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-04T22:36:08+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "asianjeff_2948195942_c12",
+  "angle": "fake youtuber intro",
+  "source": "asianjeff",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/lrjLI3dlw-A",
+  "id": "lrjLI3dlw-A",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-04T22:36:47+00:00",
+  "platform": "instagram",
+  "clip_id": "lacy_2944697080_c03",
+  "angle": "surprise gift",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/Dgiyq1ngELb/",
+  "id": "18030108431941331",
+  "privacy": "public",
+  "note": null
  }
 ]
