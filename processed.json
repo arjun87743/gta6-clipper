@@ -363,5 +363,11 @@
    "diegoloveless_2947645296_c04"
   ],
   "seed": false
+ },
+ "2947961828": {
+  "status": "skipped",
+  "source": "kreekcraft",
+  "at": "2026-12-04T03:13:49+00:00",
+  "reason": "no layout: facecam border not sharp enough (edge ratio 1.12 < 2.5)"
  }
 }
