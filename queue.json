@@ -1102,5 +1102,36 @@
   "posts": {
    "youtube_shorts": "https://www.youtube.com/shorts/vVgCYhG4fSE"
   }
+ },
+ {
+  "clip_id": "asianjeff_2948195942_c12",
+  "vod_id": "2948195942",
+  "source": "asianjeff",
+  "run_id": "47399470009",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "asianjeff_2948195942_c12.mp4",
+  "score": 6,
+  "angle": "fake youtuber intro",
+  "summary": "Jeff does a fake YouTuber intro for a $25,000 tournament, then asks 'did you get that?'",
+  "hook": "Jeff's YouTube intro in 15 seconds",
+  "duration_s": 22.0,
+  "added_at": "2026-12-04T18:55:01+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "AsianJeff does a full YouTube intro for the $25,000 tournament 💀",
+    "text": "AsianJeff does a full YouTube intro for the $25,000 tournament 💀\n🎥 AsianJeff on Twitch\n#asianjeff #gaming #twitch #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "AsianJeff does a full YouTube intro for the $25,000 tournament 💀\n🎥 AsianJeff on Twitch\n\n#asianjeff #gaming #twitch #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
