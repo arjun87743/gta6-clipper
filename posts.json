@@ -616,5 +616,33 @@
   "id": "18389081221236340",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-04T02:36:01+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "asianjeff_2947653960_c11",
+  "angle": "ai reveal",
+  "source": "asianjeff",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/fzDbuuYgy4o",
+  "id": "fzDbuuYgy4o",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-04T02:36:36+00:00",
+  "platform": "instagram",
+  "clip_id": "asianjeff_2947653960_c09",
+  "angle": "fame claim",
+  "source": "asianjeff",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/DggpUfUNdHR/",
+  "id": "18059619425803567",
+  "privacy": "public",
+  "note": null
  }
 ]

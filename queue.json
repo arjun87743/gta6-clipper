@@ -1024,9 +1024,7 @@
   "hook": "25 million people know who I am?",
   "duration_s": 38.0,
   "added_at": "2026-12-03T07:55:20+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "AsianJeff asks chat if 25 million people know who he is 😳",
@@ -1038,7 +1036,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/NZKNCrRB7kI"
+   "youtube_shorts": "https://www.youtube.com/shorts/NZKNCrRB7kI",
+   "instagram": "https://www.instagram.com/reel/DggpUfUNdHR/"
   }
  },
  {
@@ -1057,7 +1056,6 @@
   "duration_s": 33.8,
   "added_at": "2026-12-03T07:56:07+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -1070,7 +1068,9 @@
     "text": "AsianJeff built an AI that reads every chat message 😳\n🎥 AsianJeff on Twitch\n\n#asianjeff #gaming #twitch #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/fzDbuuYgy4o"
+  }
  },
  {
   "clip_id": "diegoloveless_2947645296_c04",
