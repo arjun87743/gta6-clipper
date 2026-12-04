@@ -114,3 +114,5 @@
 {"at": "2026-12-04T03:13:49+00:00", "event": "layout", "source": "kreekcraft", "vod_id": "2947961828", "ok": false, "reason": "facecam border not sharp enough (edge ratio 1.12 < 2.5)"}
 {"at": "2026-12-04T07:11:45+00:00", "event": "processed", "source": "skiimasktimmy", "vod_id": "2948150494", "clips": 0, "run_id": "47284674075"}
 {"at": "2026-12-04T14:49:07+00:00", "event": "processed", "source": "boeshi", "vod_id": "2948712868", "clips": 0, "run_id": "47355724398"}
+{"at": "2026-12-04T14:49:34+00:00", "event": "post", "platform": "youtube_shorts", "clip_id": "diegoloveless_2947645296_c04", "ok": true}
+{"at": "2026-12-04T14:50:14+00:00", "event": "post", "platform": "instagram", "clip_id": "lacy_2943681257_c07", "ok": true}
