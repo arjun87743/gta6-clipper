@@ -934,16 +934,16 @@
   "hook": "\"We blew out that engine!\"",
   "duration_s": 19.0,
   "added_at": "2026-12-02T16:47:24+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "instagram": {
     "title": "",
     "text": "Boeshi blows out a cop car's engine in GTA 6 💀 Full stream at twitch.tv/darealboeshi\n\n#ad #Boeshi #gta6 #gta6clips #gaming"
    }
   },
-  "posts": {}
+  "posts": {
+   "instagram": "https://www.instagram.com/reel/DgiXO8QI8w5/"
+  }
  },
  {
   "clip_id": "clix_2946556805_c14",
