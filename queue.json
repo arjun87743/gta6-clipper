@@ -990,9 +990,7 @@
   "hook": "\"Good news, bad news\"",
   "duration_s": 20.8,
   "added_at": "2026-12-03T02:52:17+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Clix gets the good news and bad news before Clixmas 😳",
@@ -1004,7 +1002,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/S7djqBaEZ94"
+   "youtube_shorts": "https://www.youtube.com/shorts/S7djqBaEZ94",
+   "instagram": "https://www.instagram.com/reel/DgjOI2nyx3F/"
   }
  },
  {
