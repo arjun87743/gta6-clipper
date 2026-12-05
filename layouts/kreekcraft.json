@@ -1,21 +1,21 @@
 {
  "ok": false,
- "tries": 1,
- "reason": "facecam border not sharp enough (edge ratio 1.12 < 2.5)",
- "at": "2026-12-04T03:13:49+00:00",
- "vod_id": "2947961828",
+ "tries": 2,
+ "reason": "facecam border not sharp enough (edge ratio 1.41 < 2.5)",
+ "at": "2026-12-05T03:09:28+00:00",
+ "vod_id": "2949449774",
  "answer": {
   "facecam": {
    "x": 0,
-   "y": 298,
-   "w": 461,
-   "h": 422
+   "y": 341,
+   "w": 357,
+   "h": 379
   },
   "chat_overlay": {
-   "x": 975,
+   "x": 960,
    "y": 0,
-   "w": 305,
-   "h": 105
+   "w": 320,
+   "h": 110
   },
   "facecam_in_frames": [
    true,
@@ -25,6 +25,7 @@
    true,
    true
   ],
-  "notes": "Borderless background-removed facecam cutout at bottom-left; small chat overlay in the top-right corner."
- }
+  "notes": "Borderless cutout webcam at bottom-left in every frame; emote-heavy chat overlay at top-right."
+ },
+ "give_up": true
 }

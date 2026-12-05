@@ -126,3 +126,5 @@
 {"at": "2026-12-05T01:28:47+00:00", "event": "processed", "source": "lacy", "vod_id": "2948245361", "clips": 0, "run_id": "47458780081"}
 {"at": "2026-12-05T02:36:45+00:00", "event": "post", "platform": "instagram", "clip_id": "clix_2946556805_c22", "ok": true}
 {"at": "2026-12-05T02:47:06+00:00", "event": "processed", "source": "diegoloveless", "vod_id": "2948569596", "clips": 0, "run_id": "47468480224"}
+{"at": "2026-12-05T03:09:28+00:00", "event": "layout", "source": "kreekcraft", "vod_id": "2949449774", "ok": false, "reason": "facecam border not sharp enough (edge ratio 1.41 < 2.5)"}
+{"at": "2026-12-05T03:09:28+00:00", "event": "notify", "title": "Clipper: can't set up KreekCraft"}
