@@ -489,6 +489,27 @@ def render_edited(d, cfg, r, c, idx, trans_by_rank, out_dir, without=(), overrid
                   "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", str(tmp)])
         tmp.replace(out)
 
+    # Cold open: viewers swipe away in the first second (64% swiped on 5 Dec), so when the payoff
+    # comes late, flash 1.6 s of it first, then play the clip from the start.
+    cold = (cfg.get("edit") or {}).get("cold_open", True)
+    teaser = 0.0
+    if cold and punch is not None and punch >= 3.0 and total + 1.6 <= cfg.get("rules", {}).get("max_clip_s", 60):
+        a, teaser = max(punch - 1.0, 0.0), 1.6
+        b = a + teaser
+        tmp = out.with_name(f".{out.stem}.cold.mp4")
+        base.run([FFMPEG, "-v", "error", "-y", "-i", str(out), "-filter_complex",
+                  f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS,"
+                  f"fade=t=out:st={teaser - 0.12:.2f}:d=0.12[tv];"
+                  f"[0:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS,"
+                  f"afade=t=out:st={teaser - 0.12:.2f}:d=0.12[ta];"
+                  f"[0:v]setpts=PTS-STARTPTS[mv];[0:a]asetpts=PTS-STARTPTS[ma];"
+                  f"[tv][ta][mv][ma]concat=n=2:v=1:a=1[v][a]",
+                  "-map", "[v]", "-map", "[a]", "-r", str(FPS),
+                  "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-profile:v", "high",
+                  "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", str(tmp)])
+        tmp.replace(out)
+        total = round(total + teaser, 2)
+
     meta = {
         "clip_id": clip_id, "render_id": name, "variant": "edited",
         "campaign": r["campaign"], "vod_id": r["vod_id"], "candidate_rank": rank,
@@ -498,7 +519,7 @@ def render_edited(d, cfg, r, c, idx, trans_by_rank, out_dir, without=(), overrid
         "game_crop": geo["game_crop"], "layers": sorted(on), "campaign_flags": flags,
         "campaign_rules_verified": cfg.get("edit", {}).get("rules_verified") is True,
         "mood": mood, "punchline_s": punch, "freeze_s": geo["freeze"],
-        "outro_type": outro, "outro_text": outro_text,
+        "outro_type": outro, "outro_text": outro_text, "cold_open_s": teaser,
         "sounds": [{k: s[k] for k in ("role", "at", "id")} for s in sounds],
         "violence_early_risk": c.get("violence_early_risk", False),
         "platforms_ok": base.platforms_for(cfg, c), "status": "rendered, not reviewed",
