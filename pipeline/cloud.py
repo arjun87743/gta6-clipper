@@ -371,7 +371,12 @@ def cmd_post(a):
         if not item:
             print(f"{p}: nothing postable (queue empty, too old, or campaign ended)")
             continue
-        t = item["texts"][p]
+        t = dict(item["texts"][p])
+        if not item.get("campaign"):  # clips queued before 5 Dec still carry Twitch branding
+            import re
+            for k in ("title", "text"):
+                t[k] = re.sub(r"\s*#twitch\b", "", re.sub(r" on Twitch\b", "", t.get(k) or "", flags=re.I),
+                              flags=re.I)
         try:
             video = fetch_video(item)
             res = platforms.post(p, video, t["title"], t["text"])
