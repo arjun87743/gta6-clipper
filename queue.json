@@ -1130,5 +1130,36 @@
   "posts": {
    "youtube_shorts": "https://www.youtube.com/shorts/lrjLI3dlw-A"
   }
+ },
+ {
+  "clip_id": "sypherpk_2949310354_c02",
+  "vod_id": "2949310354",
+  "source": "sypherpk",
+  "run_id": "47566676710",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "sypherpk_2949310354_c02.mp4",
+  "score": 6,
+  "angle": "treasure hour fail",
+  "summary": "Sypher's run ends to the storm at #4 and the squad finds no gold skin after hours of chest grinding",
+  "hook": "Hours of chests for nothing",
+  "duration_s": 25.6,
+  "added_at": "2026-12-05T20:59:18+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "SypherPK dies to the storm chasing gold skins in Fortnite 😭",
+    "text": "SypherPK dies to the storm chasing gold skins in Fortnite 😭\n🎥 SypherPK\n#SypherPK #gaming #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "SypherPK dies to the storm chasing gold skins in Fortnite 😭\n🎥 SypherPK\n\n#SypherPK #gaming #streamer"
+   }
+  },
+  "posts": {}
  }
 ]

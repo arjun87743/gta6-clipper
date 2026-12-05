@@ -135,3 +135,5 @@
 {"at": "2026-12-05T18:37:00+00:00", "event": "post", "platform": "instagram", "clip_id": "diegoloveless_2947645296_c04", "ok": true}
 {"at": "2026-12-05T18:47:11+00:00", "event": "processed", "source": "boeshi", "vod_id": "2949717602", "clips": 0, "run_id": "47554659072"}
 {"at": "2026-12-05T18:57:30+00:00", "event": "processed", "source": "silky", "vod_id": "2949715700", "clips": 0, "run_id": "47555091587"}
+{"at": "2026-12-05T20:47:08+00:00", "event": "layout", "source": "sypherpk", "vod_id": "2949310354", "ok": true, "reason": "ok (edge ratio 21.68)"}
+{"at": "2026-12-05T20:59:18+00:00", "event": "processed", "source": "sypherpk", "vod_id": "2949310354", "clips": 1, "run_id": "47566676710"}

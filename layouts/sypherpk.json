@@ -1,0 +1,48 @@
+{
+ "ok": true,
+ "tries": 1,
+ "reason": "ok (edge ratio 21.68)",
+ "at": "2026-12-05T20:47:08+00:00",
+ "vod_id": "2949310354",
+ "answer": {
+  "facecam": {
+   "x": 0,
+   "y": 241,
+   "w": 349,
+   "h": 218
+  },
+  "chat_overlay": null,
+  "facecam_in_frames": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "notes": "Facecam is fixed at left-middle under a timer; small chat text sits in the top-left corner above it, not a top strip."
+ },
+ "layout": {
+  "source_resolution": [
+   1280,
+   720
+  ],
+  "facecam": {
+   "normal": {
+    "x": 0,
+    "y": 241,
+    "w": 349,
+    "h": 218
+   }
+  },
+  "exclude": {
+   "chat_overlay": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "auto": true
+ }
+}
