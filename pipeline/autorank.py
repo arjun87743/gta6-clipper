@@ -36,6 +36,11 @@ posted publicly, so when in doubt, reject.
 4. Write {out} as valid JSON in the format the rules describe, with "ranked_by": "claude-code-headless"
    and "ranked_at": "{today}". Every candidate in the packet must get an entry, kept or rejected.
    Keep at most {max_keep} clips. Vary outro_type and angle across the kept clips.
+5. Before writing, check: if no clip has keep=true and the stream is gameplay, you MUST keep the 1
+   or 2 best moments that score 5 or more where the action is visible in the frames (a fight, a
+   death screen, a crash, a chase): set keep=true with all the fields a kept clip needs. Do not
+   reject a visible score-5 moment just for being "weak"; that rule exists because the queue keeps
+   running dry. Moments that only show menus, maps, loading or talk stay rejected.
 {extra}
 Write only that one file. Do not run commands."""
 
