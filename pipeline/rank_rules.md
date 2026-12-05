@@ -35,9 +35,14 @@ See docs/playbook.md for what is going viral right now (updated weekly). Current
 - The streamer's own voice and reaction carry it. Clips that are mostly game dialogue score low.
 - A payoff inside the clip (the escape works, the joke lands, the reaction happens).
 - Chat reacting (W spam, LMAO, "no way") confirms something happened, but is not enough alone.
-- 8 to 10: post-worthy as is. 6 to 7: usable with a strong hook. 5 or below: reject.
-- Keep a 6 only when fewer than 3 moments of the stream score 7 or more. Most of our queue is 6s
-  (30 Nov) while the channel gets no reach; fewer, stronger clips beat more average ones.
+- 8 to 10: post-worthy as is. 6 to 7: usable with a strong hook. 5: weak. 4 or below: reject.
+- Keep a 6 only when fewer than 3 moments of the stream score 7 or more.
+- Never leave a gameplay stream empty-handed (decided 5 Dec: the queue kept running dry): if no
+  moment scores 6 or more, still keep the best 1 to 2 moments that score 5, but only when the payoff
+  is clearly visible in the frames and the hook can promise it honestly.
+- The first second decides the clip: on 5 Dec 64% of viewers swiped away. Start at most 2 seconds
+  before the action, never on a calm scene or a menu; the editor adds a short cold open (a flash of
+  the payoff) when the payoff comes later than 3 seconds.
 
 ## Chat is never shown in the clip
 The render crops the stream's chat overlay out of the frame, and the "### Chat" lines in the packet
@@ -64,7 +69,7 @@ come from the Twitch chat log, not from the video. Viewers of the clip never see
   water?", "did you see that?") rather than his own reaction or action. You cannot see the footage,
   and the event often happened earlier or off-screen, so the clip shows a dull scene under a hook
   that promises something viewers never see. Keep these only when his reaction alone carries the clip.
-- Score 5 or below.
+- Score 4 or below (a 5 may still be kept under the empty-handed rule above).
 
 ## IRL streams
 IRL and just chatting moments are clipped too (decided 30 Nov 2026: the channel aims for the most

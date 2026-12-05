@@ -171,6 +171,13 @@ def cmd_process(a, seed=False):
             print("== detect", flush=True)
             py("pipeline/detect.py", "--campaign", a.source, "--vod-id", a.vod_id)
             cands = json.loads((d / "candidates.json").read_text()) if (d / "candidates.json").exists() else {}
+            if cands.get("candidates") and chapters:  # drop moments in parts we never clip, before ranking
+                keep = [c for c in cands["candidates"]
+                        if clip_cfg(cfg, a.source, chapters, title or cfg.get("vod_title", ""), c["start"])]
+                if len(keep) < len(cands["candidates"]):
+                    print(f"   {len(cands['candidates']) - len(keep)} candidates in unclipped parts dropped")
+                    cands["candidates"] = keep
+                    (d / "candidates.json").write_text(json.dumps(cands, indent=1, ensure_ascii=False))
             if not cands.get("candidates"):  # nothing to clip (e.g. a short or quiet stream): done, not an error
                 done[a.vod_id] = {"status": "done", "source": a.source, "title": title, "at": state.iso(),
                                   "run_id": run_id, "clips": [], "note": "no candidates"}
