@@ -1,0 +1,21 @@
+# IShowSpeed (twitch.tv/ishowspeed). Added 2026-12-05 at Arjun's request.
+# The most-clipped streamer (about 1,090 clip accounts, ~1.08B YouTube views in 30 days, Nov 2026).
+# Clipping is tolerated; paid clipping comes from sponsor campaigns on Content Rewards (e.g. Expedia,
+# Oct 2026). Only his Twitch streams can be used (YouTube blocks downloads from GitHub runners).
+# Layout is found automatically on the first VOD (state/layouts/ishowspeed.json).
+
+id: ishowspeed
+enabled: true
+name: IShowSpeed
+
+source:
+  name: IShowSpeed
+  platform: twitch
+  channel: ishowspeed
+
+caption:
+  hashtags: ["#IShowSpeed", "#speed"]
+
+detect:
+  skip_start_s: 300
+  skip_end_s: 300
