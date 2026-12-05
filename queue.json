@@ -1083,9 +1083,7 @@
   "hook": "I pressed it like a hundred times",
   "duration_s": 18.0,
   "added_at": "2026-12-03T22:50:49+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "DiegoLoveless presses his ult a hundred times and nothing happens 💀",
@@ -1097,7 +1095,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/vVgCYhG4fSE"
+   "youtube_shorts": "https://www.youtube.com/shorts/vVgCYhG4fSE",
+   "instagram": "https://www.instagram.com/reel/Dgk8BbWunkL/"
   }
  },
  {
