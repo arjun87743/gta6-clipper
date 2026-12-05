@@ -63,8 +63,8 @@ caption:
   required_text: ""
   required_hashtags: []
   mention: ""
-  credit: "🎥 {streamer} on Twitch"
-  extra_hashtags: ["#gaming", "#twitch", "#streamer"]
+  credit: "🎥 {streamer}"
+  extra_hashtags: ["#gaming", "#streamer"]
 
 rules:
   facecam_required: true
