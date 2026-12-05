@@ -129,3 +129,4 @@
 {"at": "2026-12-05T03:09:28+00:00", "event": "layout", "source": "kreekcraft", "vod_id": "2949449774", "ok": false, "reason": "facecam border not sharp enough (edge ratio 1.41 < 2.5)"}
 {"at": "2026-12-05T03:09:28+00:00", "event": "notify", "title": "Clipper: can't set up KreekCraft"}
 {"at": "2026-12-05T03:21:48+00:00", "event": "processed", "source": "ishowspeed", "vod_id": "2947160541", "clips": 0, "run_id": "47472530266"}
+{"at": "2026-12-05T11:06:34+00:00", "event": "processed", "source": "clix", "vod_id": "2949268813", "clips": 0, "run_id": "47511542238"}
