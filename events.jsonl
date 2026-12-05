@@ -137,3 +137,5 @@
 {"at": "2026-12-05T18:57:30+00:00", "event": "processed", "source": "silky", "vod_id": "2949715700", "clips": 0, "run_id": "47555091587"}
 {"at": "2026-12-05T20:47:08+00:00", "event": "layout", "source": "sypherpk", "vod_id": "2949310354", "ok": true, "reason": "ok (edge ratio 21.68)"}
 {"at": "2026-12-05T20:59:18+00:00", "event": "processed", "source": "sypherpk", "vod_id": "2949310354", "clips": 1, "run_id": "47566676710"}
+{"at": "2026-12-05T22:36:03+00:00", "event": "post", "platform": "youtube_shorts", "clip_id": "sypherpk_2949310354_c02", "ok": true}
+{"at": "2026-12-05T22:36:46+00:00", "event": "post", "platform": "instagram", "clip_id": "asianjeff_2948195942_c12", "ok": true}

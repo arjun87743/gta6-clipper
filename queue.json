@@ -1114,9 +1114,7 @@
   "hook": "Jeff's YouTube intro in 15 seconds",
   "duration_s": 22.0,
   "added_at": "2026-12-04T18:55:01+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "AsianJeff does a full YouTube intro for the $25,000 tournament 💀",
@@ -1128,7 +1126,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/lrjLI3dlw-A"
+   "youtube_shorts": "https://www.youtube.com/shorts/lrjLI3dlw-A",
+   "instagram": "https://www.instagram.com/reel/DglXdaNqYrk/"
   }
  },
  {
@@ -1147,7 +1146,6 @@
   "duration_s": 25.6,
   "added_at": "2026-12-05T20:59:18+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -1160,6 +1158,8 @@
     "text": "SypherPK dies to the storm chasing gold skins in Fortnite 😭\n🎥 SypherPK\n\n#SypherPK #gaming #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/myx4eolfzvA"
+  }
  }
 ]
