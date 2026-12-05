@@ -440,5 +440,14 @@
   "source": "kreekcraft",
   "at": "2026-12-05T03:09:28+00:00",
   "reason": "no layout: facecam border not sharp enough (edge ratio 1.41 < 2.5)"
+ },
+ "2947160541": {
+  "status": "done",
+  "source": "ishowspeed",
+  "title": "HUGE ANNOUNCEMENT.",
+  "at": "2026-12-05T03:21:48+00:00",
+  "run_id": "47472530266",
+  "clips": [],
+  "seed": false
  }
 }
