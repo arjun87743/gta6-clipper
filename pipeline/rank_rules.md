@@ -84,6 +84,12 @@ The render shows the whole camera picture, so judge what is in the frame. On top
   suggestive framing; asking people their age.
 - The stream's game hashtags do not apply; IRL clips get #irl and #justchatting.
 
+## Titles people search for
+Most of our views so far came from YouTube search (5 Dec: 86% on the best Short, from searches like
+"pollo fortnite"), not the Shorts feed. So every title names what people type: the streamer, any other
+well-known person in the moment, the game, and the event (FNCS, a tournament, a new update), then
+what happened. Example: "Clix reacts to Pollo winning FNCS 😳". No inside jokes or quotes without names.
+
 ## Look at the footage
 You get a frame sheet per candidate (8 frames across its window). What is on screen decides as much
 as what is said: the best clips show the thing the streamer reacts to. Prefer moments where the

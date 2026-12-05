@@ -1,0 +1,19 @@
+# SypherPK (twitch.tv/sypherpk). Added 2026-12-06 because the queue kept running dry.
+# Welcomes clippers: runs a paid SypherPK clipping campaign on Content Rewards (Dec 2026).
+# Layout is found automatically on the first VOD (state/layouts/sypherpk.json).
+
+id: sypherpk
+enabled: true
+name: SypherPK
+
+source:
+  name: SypherPK
+  platform: twitch
+  channel: sypherpk
+
+caption:
+  hashtags: ["#SypherPK"]
+
+detect:
+  skip_start_s: 300
+  skip_end_s: 300

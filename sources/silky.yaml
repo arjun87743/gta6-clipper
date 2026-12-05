@@ -1,0 +1,19 @@
+# Silky (twitch.tv/silky). Added 2026-12-06 because the queue kept running dry.
+# Welcomes clippers: runs a $7,500 Silky clipping pool on Content Rewards (Dec 2026).
+# Layout is found automatically on the first VOD (state/layouts/silky.json).
+
+id: silky
+enabled: true
+name: Silky
+
+source:
+  name: Silky
+  platform: twitch
+  channel: silky
+
+caption:
+  hashtags: ["#Silky"]
+
+detect:
+  skip_start_s: 300
+  skip_end_s: 300
