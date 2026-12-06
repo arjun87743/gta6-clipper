@@ -1253,5 +1253,67 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "clix_2949876699_c11",
+  "vod_id": "2949876699",
+  "source": "clix",
+  "run_id": "47686645748",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "clix_2949876699_c11.mp4",
+  "score": 6,
+  "angle": "first win",
+  "summary": "Clix wins his first ever Infinite Royale game, with the #1 banner and a victory emote on screen",
+  "hook": "First win ever 👀",
+  "duration_s": 23.6,
+  "added_at": "2026-12-06T19:07:42+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Clix gets his first ever win in Fortnite Infinite Royale 😳",
+    "text": "Clix gets his first ever win in Fortnite Infinite Royale 😳\n🎥 Clix\n#fortnite #Clix #gaming #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Clix gets his first ever win in Fortnite Infinite Royale 😳\n🎥 Clix\n\n#fortnite #Clix #gaming #streamer"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "clix_2949876699_c23",
+  "vod_id": "2949876699",
+  "source": "clix",
+  "run_id": "47686645748",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "clix_2949876699_c23.mp4",
+  "score": 5,
+  "angle": "closing the win",
+  "summary": "Clix and his squad close out the game and the Victory Royale banner shows up",
+  "hook": "Last fight of the game 👀",
+  "duration_s": 23.4,
+  "added_at": "2026-12-06T19:09:15+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Clix and his squad close out a Victory Royale in Fortnite 😭",
+    "text": "Clix and his squad close out a Victory Royale in Fortnite 😭\n🎥 Clix\n#fortnite #Clix #gaming #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Clix and his squad close out a Victory Royale in Fortnite 😭\n🎥 Clix\n\n#fortnite #Clix #gaming #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
