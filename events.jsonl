@@ -145,3 +145,5 @@
 {"at": "2026-12-06T03:04:47+00:00", "event": "processed", "source": "asianjeff", "vod_id": "2950007890", "clips": 0, "run_id": "47599048089"}
 {"at": "2026-12-06T03:28:17+00:00", "event": "processed", "source": "diegoloveless", "vod_id": "2945804620", "clips": 0, "run_id": "47602589861"}
 {"at": "2026-12-06T14:38:00+00:00", "event": "post", "platform": "instagram", "clip_id": "lacy_2949545691_c24", "ok": true}
+{"at": "2026-12-06T14:50:01+00:00", "event": "layout", "source": "ishowspeed", "vod_id": "2934967396", "ok": true, "reason": "ok (edge ratio 10.61)"}
+{"at": "2026-12-06T15:02:01+00:00", "event": "processed", "source": "ishowspeed", "vod_id": "2934967396", "clips": 2, "run_id": "47662186033"}

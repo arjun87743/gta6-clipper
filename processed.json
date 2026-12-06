@@ -531,5 +531,17 @@
   "source": "kreekcraft",
   "at": "2026-12-06T13:41:40+00:00",
   "reason": "no layout: facecam border not sharp enough (edge ratio 1.41 < 2.5)"
+ },
+ "2934967396": {
+  "status": "done",
+  "source": "ishowspeed",
+  "title": "🔴 GTA 6 FINALE LAST MISSION 90% RIGHT NOW GET IN HERE 🔴 EARLY ACCESS GAMEPLAY 🔴 63M ON YOUTUBE 🔴",
+  "at": "2026-12-06T15:02:01+00:00",
+  "run_id": "47662186033",
+  "clips": [
+   "ishowspeed_2934967396_c07",
+   "ishowspeed_2934967396_c11"
+  ],
+  "seed": false
  }
 }

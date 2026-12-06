@@ -1191,5 +1191,67 @@
    "youtube_shorts": "https://www.youtube.com/shorts/L970TUa6jd8",
    "instagram": "https://www.instagram.com/reel/DgnFd8HBBGy/"
   }
+ },
+ {
+  "clip_id": "ishowspeed_2934967396_c07",
+  "vod_id": "2934967396",
+  "source": "ishowspeed",
+  "run_id": "47662186033",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "ishowspeed_2934967396_c07.mp4",
+  "score": 5,
+  "angle": "wasted run",
+  "summary": "Speed runs across a rooftop with the dog, gets shot and the WASTED screen hits",
+  "hook": "He ran in the open with the dog 💀",
+  "duration_s": 21.6,
+  "added_at": "2026-12-06T15:00:33+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "IShowSpeed gets wasted running across the roof in GTA 6 💀",
+    "text": "IShowSpeed gets wasted running across the roof in GTA 6 💀\n🎥 IShowSpeed\n#gta6 #gta6clips #IShowSpeed #speed #gaming #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "IShowSpeed gets wasted running across the roof in GTA 6 💀\n🎥 IShowSpeed\n\n#gta6 #gta6clips #IShowSpeed #speed #gaming #streamer"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "ishowspeed_2934967396_c11",
+  "vod_id": "2934967396",
+  "source": "ishowspeed",
+  "run_id": "47662186033",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "ishowspeed_2934967396_c11.mp4",
+  "score": 5,
+  "angle": "arguing with game",
+  "summary": "A mission FAILED screen says 'You lost Rocco' and Speed argues the game got it wrong",
+  "hook": "The game said I lost the dog 💀",
+  "duration_s": 25.6,
+  "added_at": "2026-12-06T15:02:01+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "IShowSpeed argues GTA 6 wrongly said he lost Rocco 💀",
+    "text": "IShowSpeed argues GTA 6 wrongly said he lost Rocco 💀\n🎥 IShowSpeed\n#gta6 #gta6clips #IShowSpeed #speed #gaming #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "IShowSpeed argues GTA 6 wrongly said he lost Rocco 💀\n🎥 IShowSpeed\n\n#gta6 #gta6clips #IShowSpeed #speed #gaming #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
