@@ -525,5 +525,11 @@
   "run_id": "47602589861",
   "clips": [],
   "seed": false
+ },
+ "2950417592": {
+  "status": "skipped",
+  "source": "kreekcraft",
+  "at": "2026-12-06T13:41:40+00:00",
+  "reason": "no layout: facecam border not sharp enough (edge ratio 1.41 < 2.5)"
  }
 }
