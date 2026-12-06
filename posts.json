@@ -854,5 +854,33 @@
   "id": "18123342232758299",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-06T22:36:46+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "clix_2949876699_c11",
+  "angle": "first win",
+  "source": "clix",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/C4mTONc8998",
+  "id": "C4mTONc8998",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-06T22:37:20+00:00",
+  "platform": "instagram",
+  "clip_id": "clix_2949876699_c11",
+  "angle": "first win",
+  "source": "clix",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/Dgn8U3tTLj0/",
+  "id": "17914698393595953",
+  "privacy": "public",
+  "note": null
  }
 ]

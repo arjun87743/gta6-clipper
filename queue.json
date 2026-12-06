@@ -1269,10 +1269,7 @@
   "hook": "First win ever 👀",
   "duration_s": 23.6,
   "added_at": "2026-12-06T19:07:42+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Clix gets his first ever win in Fortnite Infinite Royale 😳",
@@ -1283,7 +1280,10 @@
     "text": "Clix gets his first ever win in Fortnite Infinite Royale 😳\n🎥 Clix\n\n#fortnite #Clix #gaming #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/C4mTONc8998",
+   "instagram": "https://www.instagram.com/reel/Dgn8U3tTLj0/"
+  }
  },
  {
   "clip_id": "clix_2949876699_c23",
