@@ -56,7 +56,12 @@ jobs:
         run: |
           echo ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true | sudo debconf-set-selections
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core ttf-mscorefonts-installer fonts-montserrat > /dev/null
+          # ttf-mscorefonts-installer downloads from SourceForge and fails now and then: retry, then go on without it
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat > /dev/null
+          for i in 1 2 3; do
+            sudo apt-get install -y -qq ttf-mscorefonts-installer > /dev/null && break
+            sudo dpkg --configure -a || true; sleep 20
+          done || true
           pip install -q -r requirements-cloud.txt
           mkdir -p bin
           gh release download --repo lay295/TwitchDownloader --pattern "*CLI*Linux-x64.zip" -D /tmp/tdl
