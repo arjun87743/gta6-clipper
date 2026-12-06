@@ -1176,9 +1176,7 @@
   "hook": "Lacy and Marlon are going to South Africa",
   "duration_s": 33.1,
   "added_at": "2026-12-05T22:48:32+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy announces South Africa trip with Marlon in January 😳",
@@ -1190,7 +1188,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/L970TUa6jd8"
+   "youtube_shorts": "https://www.youtube.com/shorts/L970TUa6jd8",
+   "instagram": "https://www.instagram.com/reel/DgnFd8HBBGy/"
   }
  }
 ]
