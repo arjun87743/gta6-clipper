@@ -111,6 +111,14 @@ def rotation(idx):
     return LAYOUTS[idx % 3], list(CAPTION_STYLES)[(idx + idx // 3) % 3]  # 8 clips -> 8 different pairs
 
 
+_NO_GLYPH = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]+")
+
+
+def screen_text(text):
+    """The on-screen fonts have no emoji glyphs (they render as empty boxes), so drop them."""
+    return re.sub(r"\s{2,}", " ", _NO_GLYPH.sub("", text or "")).strip()
+
+
 def hook_for(name, c):
     """A hook chosen or typed on the review page wins over the ranker's hook_text."""
     return (DECISIONS.get(name) or {}).get("hook") or rankings.edit_fields(c)[0]["hook_text"]
@@ -334,7 +342,7 @@ def render_clip(d, cfg, r, c, idx, trans_by_rank, out_dir):
     rank = c["candidate_rank"]
     name = f"{r['campaign']}_{r['vod_id']}_c{rank:02d}"
     layout, style = rotation(idx)
-    hook = hook_for(name, c)
+    hook = screen_text(hook_for(name, c))
     print(f"#{rank}: layout {layout}, captions {style}, hook {hook!r}")
 
     seg, t0 = fetch_segment(d, r["vod_id"], c)

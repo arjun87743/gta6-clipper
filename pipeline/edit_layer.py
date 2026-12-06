@@ -387,7 +387,7 @@ def render_edited(d, cfg, r, c, idx, trans_by_rank, out_dir, without=(), overrid
     layout, style = base.rotation(idx)
     layout, style = st["layout"] or layout, st["caption_style"] or style
     mood = fields["mood"]
-    hook = (base.hook_for(clip_id, c) if st["hook"] is None else st["hook"]) if flags["allow_overlays"] else ""
+    hook = base.screen_text(base.hook_for(clip_id, c) if st["hook"] is None else st["hook"]) if flags["allow_overlays"] else ""
 
     seg, t0 = base.fetch_segment(d, r["vod_id"], c)
     sw, sh = base.probe_size(seg)
