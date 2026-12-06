@@ -1145,9 +1145,7 @@
   "hook": "Hours of chests for nothing",
   "duration_s": 25.6,
   "added_at": "2026-12-05T20:59:18+00:00",
-  "pending": [
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "SypherPK dies to the storm chasing gold skins in Fortnite 😭",
@@ -1159,7 +1157,8 @@
    }
   },
   "posts": {
-   "youtube_shorts": "https://www.youtube.com/shorts/myx4eolfzvA"
+   "youtube_shorts": "https://www.youtube.com/shorts/myx4eolfzvA",
+   "instagram": "https://www.instagram.com/reel/Dgly80ihWi9/"
   }
  },
  {
@@ -1178,7 +1177,6 @@
   "duration_s": 33.1,
   "added_at": "2026-12-05T22:48:32+00:00",
   "pending": [
-   "youtube_shorts",
    "instagram"
   ],
   "texts": {
@@ -1191,6 +1189,8 @@
     "text": "Lacy announces South Africa trip with Marlon in January 😳\n🎥 Lacy\n\n#irl #justchatting #Lacy #gaming #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/L970TUa6jd8"
+  }
  }
 ]

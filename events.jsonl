@@ -140,3 +140,5 @@
 {"at": "2026-12-05T22:36:03+00:00", "event": "post", "platform": "youtube_shorts", "clip_id": "sypherpk_2949310354_c02", "ok": true}
 {"at": "2026-12-05T22:36:46+00:00", "event": "post", "platform": "instagram", "clip_id": "asianjeff_2948195942_c12", "ok": true}
 {"at": "2026-12-05T22:48:32+00:00", "event": "processed", "source": "lacy", "vod_id": "2949545691", "clips": 1, "run_id": "47577778827"}
+{"at": "2026-12-06T02:36:21+00:00", "event": "post", "platform": "youtube_shorts", "clip_id": "lacy_2949545691_c24", "ok": true}
+{"at": "2026-12-06T02:36:52+00:00", "event": "post", "platform": "instagram", "clip_id": "sypherpk_2949310354_c02", "ok": true}
