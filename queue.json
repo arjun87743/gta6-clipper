@@ -1207,10 +1207,7 @@
   "hook": "He ran in the open with the dog 💀",
   "duration_s": 21.6,
   "added_at": "2026-12-06T15:00:33+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "IShowSpeed gets wasted running across the roof in GTA 6 💀",
@@ -1221,7 +1218,10 @@
     "text": "IShowSpeed gets wasted running across the roof in GTA 6 💀\n🎥 IShowSpeed\n\n#gta6 #gta6clips #IShowSpeed #speed #gaming #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/AtxoCfeZitM",
+   "instagram": "https://www.instagram.com/reel/DgngxPeg_Ew/"
+  }
  },
  {
   "clip_id": "ishowspeed_2934967396_c11",
