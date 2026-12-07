@@ -3,7 +3,7 @@
 # Campaign pay and caption rules live in campaigns/asianjeff.yaml (inactive since 2026-11-24).
 
 id: asianjeff
-enabled: true
+enabled: false   # paused 7 Dec 2026: ClipMob GG is a Lacy-only channel for now (Arjun)
 name: AsianJeff
 
 source:

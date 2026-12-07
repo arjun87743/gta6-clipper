@@ -52,13 +52,28 @@ def duration(path):
     return float(run([FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)]))
 
 
-def grab_frames(vod_id, d, vod_dur):
-    """6 PNG frames at 720p from 3 s sections spread between 10% and 90% of the stream."""
+def frame_times(vod_dur, ranges=None):
+    """N_FRAMES times spread between 10% and 90% of the stream, or of its gameplay parts when
+    `ranges` ([[start, end], ...]) is given, so IRL stretches never hide the facecam box."""
+    ranges = [r for r in (ranges or []) if r[1] - r[0] > 10] or [[0, vod_dur]]
+    total = sum(e - s for s, e in ranges)
+    times = []
+    for i in range(N_FRAMES):
+        off = total * (0.1 + 0.8 * i / (N_FRAMES - 1))
+        for s, e in ranges:
+            if off <= e - s:
+                times.append(min(s + off, e - 4))
+                break
+            off -= e - s
+    return times
+
+
+def grab_frames(vod_id, d, vod_dur, ranges=None):
+    """6 PNG frames at 720p from 3 s sections spread over the stream (or its gameplay parts)."""
     fd = d / "layout_frames"
     fd.mkdir(parents=True, exist_ok=True)
     frames = []
-    for i in range(N_FRAMES):
-        t = vod_dur * (0.1 + 0.8 * i / (N_FRAMES - 1))
+    for i, t in enumerate(frame_times(vod_dur, ranges)):
         png = fd / f"frame{i}.png"
         if not png.exists():
             seg = fd / f"seg{i}.mp4"
@@ -165,17 +180,22 @@ def check(ans, frames, sw, sh):
     return True, f"ok (edge ratio {ratio:.2f})"
 
 
-def ensure(source_id, vod_id, d):
+def ensure(source_id, vod_id, d, game_ranges=None):
     """Find and store a layout if there is none yet. Returns the state record
-    {ok, layout?, tries, reason, give_up?}."""
+    {ok, layout?, tries, reason, give_up?}. game_ranges: [[start, end], ...] of the VOD's gameplay
+    parts; frames are taken only from those."""
     key = f"layouts/{source_id}.json"
     rec = state.load(key, {"ok": False, "tries": 0})
+    if rec.get("give_up") and game_ranges and not rec.get("game_frames"):
+        # Gave up on frames that may have been IRL (Lacy, 29 Nov: "no facecam" on an IRL-only VOD).
+        # Try once more on gameplay frames only.
+        rec = {"ok": False, "tries": 0}
     if rec.get("ok") or rec.get("give_up"):
         return {**rec, "cached": True}
     from pipeline.autorank import call_claude  # same headless Claude call and token handling
     rec["tries"] = rec.get("tries", 0) + 1
     try:
-        frames = grab_frames(vod_id, d, duration(d / "vod.mp4"))
+        frames = grab_frames(vod_id, d, duration(d / "vod.mp4"), game_ranges)
         g = [gray(p) for p in frames]
         sh, sw = g[0].shape
         out = d / "layout_answer.json"
@@ -187,7 +207,8 @@ def ensure(source_id, vod_id, d):
         ok, reason = check(ans, g, sw, sh)
     except Exception as e:  # download, Claude or JSON trouble: counts as a failed try
         ans, ok, reason = {}, False, f"error: {str(e)[-300:]}"
-    rec.update({"reason": reason, "at": state.iso(), "vod_id": vod_id, "answer": ans})
+    rec.update({"reason": reason, "at": state.iso(), "vod_id": vod_id, "answer": ans,
+                "game_frames": bool(game_ranges)})
     if ok:
         cam = {k: int(round(ans["facecam"][k])) for k in ("x", "y", "w", "h")}
         chat = ans.get("chat_overlay")

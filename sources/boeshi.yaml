@@ -3,7 +3,7 @@
 # Added 2026-11-29. Layout is found automatically on the first VOD (state/layouts/boeshi.json).
 
 id: boeshi
-enabled: true
+enabled: false   # paused 7 Dec 2026: ClipMob GG is a Lacy-only channel for now (Arjun)
 name: Boeshi
 
 source:

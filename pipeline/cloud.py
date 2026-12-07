@@ -149,7 +149,9 @@ def cmd_process(a, seed=False):
         if not irl and not cfg.get("layout"):
             from pipeline import layout_auto
             print("== find layout (new streamer)", flush=True)
-            res = layout_auto.ensure(a.source, a.vod_id, d)
+            game = [[c["start"], c["end"]] for c in chapters
+                    if twitch.kind(c["category"], title, chan) == "game"]
+            res = layout_auto.ensure(a.source, a.vod_id, d, game)
             if not res.get("ok") and "irl" in kinds:
                 print(f"   no facecam layout ({res.get('reason')}): clipping only the IRL parts", flush=True)
             elif not res.get("ok"):
@@ -335,6 +337,9 @@ def pick(queue, platform, recent, ap):
     Paid campaign clips go first while they are under max_campaign_share of the last campaign_window
     posts. Then prefer a different streamer and a different angle than the last post; best score wins."""
     options = [q for q in queue if postable(q, platform, ap.get("max_age_days", 10))]
+    if ap.get("only_enabled_sources"):  # single-streamer channel: queued clips of paused streamers wait
+        enabled = set(config.sources())
+        options = [q for q in options if item_source(q) in enabled]
     if not options:
         return None
     window = recent[-ap.get("campaign_window", 6):]

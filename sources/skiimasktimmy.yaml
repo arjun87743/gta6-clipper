@@ -3,7 +3,7 @@
 # Layout is found automatically on the first VOD (state/layouts/skiimasktimmy.json).
 
 id: skiimasktimmy
-enabled: true
+enabled: false   # paused 7 Dec 2026: ClipMob GG is a Lacy-only channel for now (Arjun)
 layout_games: "grand theft auto|\\bgta\\b"  # layout was learned on GTA (7 Dec: Witchfire clips came out broken)
 name: SkiiMaskTimmy
 
