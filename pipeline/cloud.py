@@ -77,7 +77,8 @@ def notify(title, body, labels=("clipper",)):
 
 def cmd_watch(a):
     """New VODs across all enabled streamers: [{"source", "vod"}]. Streamers take turns: the one
-    processed longest ago goes first, and within a streamer the oldest new VOD goes first."""
+    processed longest ago goes first, and within a streamer the NEWEST new VOD goes first (trend study
+    7 Dec 2026: Shorts that won were posted within a day of the moment; a backlog VOD is stale news)."""
     from pipeline import twitch
     done = state.load("processed.json", {})
     finished = {k for k, v in done.items() if v.get("status") in ("done", "failed", "skipped")}
@@ -99,8 +100,8 @@ def cmd_watch(a):
             state.log("watch_failed", source=sid, error=str(e)[-300:])
             continue
         if vods:
-            oldest = sorted(vods, key=lambda v: v["date"] or "")[0]
-            found.append((last_run.get(sid, ""), oldest["date"] or "", sid, oldest["id"]))
+            newest = sorted(vods, key=lambda v: v["date"] or "")[-1]
+            found.append((last_run.get(sid, ""), newest["date"] or "", sid, newest["id"]))
     found.sort()
     print(json.dumps([{"source": sid, "vod": vid} for _, _, sid, vid in found[: a.limit]]))
 
@@ -343,8 +344,9 @@ def pick(queue, platform, recent, ap):
         options = [q for q in options if item_source(q) != last.get("source")] or options
     if last and ap.get("avoid_same_angle_back_to_back", True) and last.get("angle"):
         options = [q for q in options if q["angle"] != last["angle"]] or options
-    # Best score first; older clips first on ties so a stream's clips go out in order.
-    return sorted(options, key=lambda q: (-q["score"], q["added_at"]))[0]
+    # Best score first; on ties the freshest clip wins (trend study 7 Dec 2026: views come from
+    # people searching today's moment, so a clip loses value every day it waits).
+    return sorted(options, key=lambda q: (-q["score"], -state.parse(q["added_at"]).timestamp()))[0]
 
 
 def fetch_video(item):

@@ -18,7 +18,24 @@ gameplay and are often the best clips. Never reject or lower a score for in-game
 Only the streamer's own real-world statements count against a clip (see Reject below).
 
 ## What makes a good clip (score 1 to 10)
-See docs/playbook.md for what is going viral right now (updated weekly). Current winners (Nov 2026):
+See docs/playbook.md for what is going viral right now (updated weekly).
+
+### This week's news (update every trend study; last 7 Dec 2026)
+Moments tied to what everyone is talking about this week win by far: on 3 to 6 Dec the biggest
+clips of our streamers were all about that week's events, posted within a day ("Clix's FIRST WIN of
+Fortnite 2" 80K; "Sit down Ron" at the $25,000 cup 198K; "Lacy & Clix react to Ron... at their
+$25,000 Fortnite cup" 25K; "Speed and Kai Cenat got the SAME GTA 6 ending" 24K). Our own three best
+Shorts were event clips too ($25,000 tournament, Fortnite gold skins, FNCS). Current events:
+- Fortnite Infinite (also called "Fortnite 2", Season 1) launched 5 to 6 Dec: first wins, first
+  reactions, new mechanics, the live event, ratings of the new season.
+- Streamer tournaments with prize money (the $25,000 Fortnite cup with Lacy, Clix, AsianJeff, Ron).
+Rules:
+- A moment tied to a current event, a first (first win, first time trying a new mode or update)
+  or a milestone scores 1 point higher than the same moment without it.
+- Put the event's searchable name in the title, as people type it: "Fortnite Infinite",
+  "Fortnite 2", "$25,000 cup". GTA 6 ending clips stay rejected (spoilers), however popular. Name every well-known streamer in the moment.
+
+### Current winners (Nov to Dec 2026)
 - One clear situation with a twist, told in one line: "was so cool... for 10 seconds", "jinxes his
   $1,700 rental supercar", "only had to make ONE turn". Overconfidence then instant failure is the
   most reliable shape.
@@ -98,9 +115,10 @@ over a calm scene. If the funny line refers to something not visible in the fram
 pick boundaries that include the visible moment.
 
 ## Boundaries
-- 15 to 60 s; aim for 15 to 20 s. The best recent single-moment clips of our streamers are 13 to 20 s
-  (Nov 2026: 13, 14, 14, 16, 20 s); our clips since the 29 Nov change still average 27 s. Go past
-  25 s only when the story truly needs it (a setup that takes time, a duo back-and-forth). Start at most 1 s before the setup
+- 10 to 60 s; aim for 10 to 18 s for one beat. This week's single-moment winners from clip channels
+  ran 10 to 15 s (Dec 2026: Kai Cenat troll 10 s 13K, Jason 11 s 20K, Jynxzi 15 s 36K, CaseOh 15 s
+  44K); our clips queued 30 Nov to 6 Dec still average 24 s. Go past 25 s only when the story truly
+  needs it (a setup that takes time, a duo back-and-forth: Lacy and Jason 28 s 70K). Start at most 1 s before the setup
   line (never on greetings or silence), cut the slowest line, end right on the payoff or reaction.
 - Loop: end on the payoff with no wind-down, so the clip flows back into its opening and Shorts
   counts a replay. Prefer an end line that makes the first line land again.
@@ -123,6 +141,9 @@ pick boundaries that include the visible moment.
   chug splash 💀", "AsianJeff jinxes his $1,700 rental supercar 💀". Use 😭 or 💀 for funny and fail,
   😳 for shock or reveals. Same honesty rules as hooks: only what the clip shows, nothing negative
   about the streamer, no spoilers. Searchers type the streamer's name, so it always goes in.
+  Two title shapes won this week: the setup line then the twist ("Jynxzi Said 'This Is Gonna Land
+  On A Random' In GTA 6... Then It Did 😭", 36K) and two streamers compared ("Speed and Kai Cenat
+  got the SAME GTA 6 ending 😭", 24K). Use them when the clip fits.
   Use a strong, specific verb and the concrete detail: "exposes", "trolled", "sneaks into", "got
   cooked", "keeps making the same mistake", "jinxes". Avoid flat verbs that fit any clip ("escapes
   the cops", "reacts to", "pulls off a wild stunt"): they read like every other clip in the feed.
