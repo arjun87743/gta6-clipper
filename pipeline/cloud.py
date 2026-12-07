@@ -20,6 +20,7 @@ or a failure. Those arrive as GitHub issues (GitHub app push notification and em
 """
 import argparse
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -219,10 +220,16 @@ def clip_cfg(cfg, source, chapters, title, t):
     clips (a campaign is for its game). None for a part that is never clipped."""
     from pipeline import twitch
     chan = config.channel()
-    k = twitch.kind(twitch.category_at(chapters, t) if chapters else None, title, chan)
+    cat = twitch.category_at(chapters, t) if chapters else None
+    k = twitch.kind(cat, title, chan)
     if k == "skip":
         return None
     if k == "game":
+        # layout_games: the facecam layout was learned on these games only; other games put the
+        # facecam elsewhere and the crops land on menus or black (SkiiMaskTimmy on Witchfire, 7 Dec)
+        lg = cfg.get("layout_games")
+        if lg and not re.search(lg, cat or title or "", re.I):
+            return None
         return cfg if cfg.get("layout") else None  # no facecam layout: gameplay parts can't be framed
     out = config.load(source, with_campaign=False)
     out["vod_title"], out["irl"] = cfg.get("vod_title"), True

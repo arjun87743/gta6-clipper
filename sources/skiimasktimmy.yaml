@@ -4,6 +4,7 @@
 
 id: skiimasktimmy
 enabled: true
+layout_games: "grand theft auto|\\bgta\\b"  # layout was learned on GTA (7 Dec: Witchfire clips came out broken)
 name: SkiiMaskTimmy
 
 source:
