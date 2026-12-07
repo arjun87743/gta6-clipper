@@ -3,7 +3,7 @@
 # Budgets change daily: when the campaign runs out, set active: false (its queued clips are parked).
 
 id: boeshi
-active: true
+active: false   # off since 7 Dec 2026 (Arjun): clips averaged ~3 views vs the 3K payout line; ask Arjun before turning it back on
 name: Boeshi GTA 6 Clipping
 network: ClipLaunch
 campaign_url: https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69
