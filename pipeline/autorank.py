@@ -55,7 +55,10 @@ def call_claude(prompt, cwd):
     for k in ("CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY"):
         if env.get(k):
             env[k] = "".join(env[k].split())  # a pasted secret can carry line breaks or spaces
-    p = subprocess.run([exe, "-p", prompt, "--allowedTools", "Read,Write", "--max-turns", "45",
+    # Sonnet, not the default top model: these runs share Arjun's Claude plan limit (7 Dec 2026).
+    # Override with the CLAUDE_MODEL env var if picks get worse.
+    model = os.environ.get("CLAUDE_MODEL") or "sonnet"
+    p = subprocess.run([exe, "-p", prompt, "--model", model, "--allowedTools", "Read,Write", "--max-turns", "30",
                         "--output-format", "text"], cwd=cwd, env=env, capture_output=True, text=True,
                        timeout=1500)
     if p.returncode != 0:

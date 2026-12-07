@@ -31,7 +31,7 @@ DEFAULTS = {
     "chat_weight": 0.4,
     "audio_weight": 0.6,
     "min_gap_s": 90,          # two candidates must be at least this far apart
-    "top_n": 25,
+    "top_n": 12,              # was 25; each candidate costs the ranker a frame sheet (7 Dec 2026)
     "skip_start_s": 0,        # ignore the "stream starting" intro if needed
     "skip_end_s": 0,          # ignore the goodbye / outro at the end
     "cutscene_reject_frac": 0.5,
