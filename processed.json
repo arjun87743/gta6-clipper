@@ -594,5 +594,14 @@
   "tries": 1,
   "at": "2026-12-07T05:13:30+00:00",
   "error": "Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/yt-dlp', '-q', '--no-progress', '-f', '160p30/160p/360p30/360p/worst', '-o', '/home/runner/work/gta6-clipper/gta6-clipper/data/sypherpk/2928800331/vod.%(ext)s', '--remux-video', 'mp4', 'https://www.twitch.tv/videos/2928800331']' returned non-zero exit status 1."
+ },
+ "2936518555": {
+  "status": "done",
+  "source": "lacy",
+  "title": "🌴️ GTA 6 MARATHON 🍹 GIVING AWAY GTA 6 TO VIEWERS 🦩️ 80% FINISHED 🍹️ IN VICE CITY 🌴️ LIVE 24/7 🦩️ !CLIPPING !COM",
+  "at": "2026-12-07T06:08:45+00:00",
+  "run_id": "47755145201",
+  "clips": [],
+  "note": "no candidates"
  }
 }
