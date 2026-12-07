@@ -171,6 +171,17 @@ def cmd_process(a, seed=False):
             seed_inputs(d, a.source, a.vod_id)
         else:
             print("== detect", flush=True)
+            # Tell detect which parts can be clipped, so its top candidates all come from those parts.
+            # (7 Dec: on a 24/7 Lacy VOD every top candidate fell in GTA parts that have no facecam
+            # layout, so the run ended with 0 candidates although the IRL parts had moments.)
+            ranges = [[c["start"], c["end"]] for c in chapters
+                      if clip_cfg(cfg, a.source, chapters, title or cfg.get("vod_title", ""), c["start"])]
+            rp = d / "clip_ranges.json"
+            if chapters and len(ranges) < len(chapters):
+                rp.write_text(json.dumps(ranges))
+                print(f"   clipping {len(ranges)} of {len(chapters)} parts", flush=True)
+            elif rp.exists():
+                rp.unlink()
             py("pipeline/detect.py", "--campaign", a.source, "--vod-id", a.vod_id)
             cands = json.loads((d / "candidates.json").read_text()) if (d / "candidates.json").exists() else {}
             if cands.get("candidates") and chapters:  # drop moments in parts we never clip, before ranking
