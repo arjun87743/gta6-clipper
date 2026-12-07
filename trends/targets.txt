@@ -1,14 +1,16 @@
 # Shorts measured by trend.yml. One id per line, label after a space. Refresh each weekly study.
-# Top recent clips of our streamers (30 Nov 2026)
-fvTHYAaSBr8 lacy-trolled-jason-66K
-8NJyzK10ezU jason-same-mistake-29K
-XBBtnekf3xQ clix-2000pc-27K
-WHC5oRohODE asianjeff-say-it-25K
-Vxtxbx2Ozuw jason-ghillie-37K
-kpO_-GAb-1w gta6-bugs-compilation-29K
-AvA2-cNCv1E boeshi-self-defense-1.2K
+# Top recent clips of our streamers and big clip channels (7 Dec 2026)
+F28gYQ3eOBQ asianjeff-sit-down-ron-198K
+bH2h_5XmoQ4 clix-first-win-fortnite2-80K
+rBZTAsT9x08 lacy-jason-hair-70K
+45DBdGVLKJA caseoh-car-44K
+RFlM7kFQN1M jynxzi-egg-36K
+g-ze_d3sHmE lacy-clix-react-cup-25K
+n7DpApmNNpo jason-employee-20K
+BbQUAyWBRzs kai-trolls-rakai-13K
+Ymv_xNZEob4 boeshi-real-voice-1.3K
 # Our own
-_-IPRZ9J7Ao ours-boeshi-flip
-4FR_mHtriBg ours-clix-win
-i9G42eQGPhE ours-clix-yes-no
-p-uFEU-Wg3U ours-clix-trophy
+lrjLI3dlw-A ours-asianjeff-25k-intro
+myx4eolfzvA ours-sypherpk-gold
+C4mTONc8998 ours-clix-first-win
+AtxoCfeZitM ours-speed-roof

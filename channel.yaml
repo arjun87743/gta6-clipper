@@ -20,8 +20,9 @@ exclude_titles: "\\b(hot ?tub|sleep ?stream|watch ?party)\\b"
 allow_irl: true
 irl_titles: "\\b(IRL|just ?chatting|podcast|vlog|cooking|travel)\\b"   # only used when Twitch has no category
 irl_hashtags: ["#irl", "#justchatting"]
-# Only VODs from the last week are processed, so a new streamer's backlog is not dug up.
-max_vod_age_days: 7
+# Only recent VODs are processed (newest first): a moment is worth most the day it happens
+# (trend study 7 Dec 2026). Was 7 days.
+max_vod_age_days: 4
 
 # Game hashtags, picked from the stream title (first match wins). Add games here as streamers play them.
 games:
@@ -54,7 +55,7 @@ autopost:
   # so the channel reads as a clip channel, not an ad feed.
   max_campaign_share: 0.5   # raised 2026-11-29 once the first paying campaign (Boeshi) was joined
   campaign_window: 6
-  max_age_days: 10        # older queued clips are not posted (artifacts are kept 30 days)
+  max_age_days: 5         # older queued clips are not posted (was 10; stale moments got ~0 views)
 
 # General (non-campaign) clips: no ad disclosure, credit the streamer.
 caption:
@@ -68,7 +69,7 @@ caption:
 
 rules:
   facecam_required: true
-  min_clip_s: 15
+  min_clip_s: 10          # was 15; this week's single-beat winners ran 10 to 15 s
   max_clip_s: 60
   no_logos: true                 # keep: many campaigns ban logos and the channel may join them later
   no_negative_portrayal: true

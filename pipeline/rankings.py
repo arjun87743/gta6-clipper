@@ -90,10 +90,10 @@ def validate(r, cands, trans):
         if t and not (t["t_start"] <= s < e <= t["t_end"]):
             errors.append(f"{tag}: {fmt(s)}-{fmt(e)} is outside its transcribed range "
                           f"{fmt(t['t_start'])}-{fmt(t['t_end'])}")
-        if not 15 <= e - s <= 60:
-            errors.append(f"{tag}: length {e - s:.1f}s, must be 15 to 60")
-        elif e - s > 30:
-            warns.append(f"{tag}: length {e - s:.1f}s, rules aim for 15 to 20 s (over 25 only when the story needs it)")
+        if not 10 <= e - s <= 60:
+            errors.append(f"{tag}: length {e - s:.1f}s, must be 10 to 60")
+        elif e - s > 25:
+            warns.append(f"{tag}: length {e - s:.1f}s, rules aim for 10 to 18 s (over 25 only when the story needs it)")
         if c.get("score", 0) < 5:
             errors.append(f"{tag}: kept with score {c.get('score')} (rules say reject at 4 or below)")
         hooks = c.get("hooks") or []
