@@ -1,26 +1,49 @@
 {
- "ok": false,
+ "ok": true,
  "tries": 1,
- "reason": "no facecam found (layouts need one)",
- "at": "2026-11-29T07:41:50+00:00",
- "vod_id": "2943681257",
+ "reason": "ok (edge ratio 4.69)",
+ "at": "2026-12-07T23:43:43+00:00",
+ "vod_id": "2937465519",
  "answer": {
-  "facecam": null,
-  "chat_overlay": {
-   "x": 930,
+  "facecam": {
+   "x": 0,
    "y": 0,
-   "w": 350,
-   "h": 128
+   "w": 329,
+   "h": 214
   },
+  "chat_overlay": null,
   "facecam_in_frames": [
-   false,
-   false,
-   false,
-   false,
-   false,
-   false
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
   ],
-  "notes": "Full-screen IRL camera with no separate facecam; small chat overlay in the top-right corner."
+  "notes": "Facecam sits in the top-left corner in all frames; chat is mostly a left-side overlay below it, not along the top."
  },
- "give_up": true
+ "game_frames": true,
+ "layout": {
+  "source_resolution": [
+   1280,
+   720
+  ],
+  "facecam": {
+   "normal": {
+    "x": 0,
+    "y": 0,
+    "w": 329,
+    "h": 214
+   }
+  },
+  "exclude": {
+   "chat_overlay": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "auto": true
+ }
 }
