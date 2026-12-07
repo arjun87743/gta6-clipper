@@ -1,2 +1,4 @@
 # Clips pulled by hand: never posted. One clip id per line.
 boeshi_2935956182_c06   # 29 Nov, Arjun: hook says Lucia fell in water but the footage never shows it
+skiimasktimmy_2951185353_c12  # 7 Dec: dark Witchfire footage, layout crops a game menu, hook means nothing
+skiimasktimmy_2951185353_c13  # 7 Dec: layout broken (facecam on top, black/chat below)
