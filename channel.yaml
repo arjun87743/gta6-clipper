@@ -3,6 +3,10 @@
 # clips from many streamers (sources/*.yaml). When a paid campaign is active for a streamer
 # (campaigns/*.yaml, active: true) its clips follow the campaign's caption and edit rules on top of these.
 #
+# 7 Dec 2026 (Arjun): ClipMob GG becomes a ONE-STREAMER channel (Lacy) to test whether a focused
+# fan channel gets into the Shorts feed (generic multi-streamer clips: median 3 views). Other sources
+# are enabled: false; turn them back on to go generic again.
+#
 # Merge order for a clip: channel.yaml <- sources/<streamer>.yaml <- campaigns/<campaign>.yaml (if active).
 
 id: clipmobgg
@@ -51,6 +55,7 @@ autopost:
   post_hours_ist: [20, 0, 4, 8]
   avoid_same_angle_back_to_back: true
   avoid_same_source_back_to_back: true
+  only_enabled_sources: true   # queued clips of paused streamers are not posted
   # Paid campaign clips are at most this share of the last `campaign_window` posts on a platform,
   # so the channel reads as a clip channel, not an ad feed.
   max_campaign_share: 0.5   # raised 2026-11-29 once the first paying campaign (Boeshi) was joined
@@ -65,7 +70,7 @@ caption:
   required_hashtags: []
   mention: ""
   credit: "🎥 {streamer}"
-  extra_hashtags: ["#gaming", "#streamer"]
+  extra_hashtags: ["#lacyclips", "#streamer"]
 
 rules:
   facecam_required: true

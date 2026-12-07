@@ -14,7 +14,7 @@ source:
   channel: lacy
 
 caption:
-  hashtags: ["#Lacy"]   # campaign tag; game tags come from the stream title
+  hashtags: ["#Lacy"]   # campaign tag (Reach rules); game tags come from the stream title
 
 detect:
   skip_start_s: 300
