@@ -1,0 +1,30 @@
+{
+ "ok": false,
+ "tries": 1,
+ "reason": "facecam missing in too many frames",
+ "at": "2026-12-07T03:53:51+00:00",
+ "vod_id": "2948305212",
+ "answer": {
+  "facecam": {
+   "x": 0,
+   "y": 0,
+   "w": 242,
+   "h": 186
+  },
+  "chat_overlay": {
+   "x": 935,
+   "y": 0,
+   "w": 345,
+   "h": 135
+  },
+  "facecam_in_frames": [
+   false,
+   false,
+   false,
+   true,
+   true,
+   true
+  ],
+  "notes": "Top-left facecam (size varies by scene, absent in frames 0-2) and a top-right chat overlay."
+ }
+}
