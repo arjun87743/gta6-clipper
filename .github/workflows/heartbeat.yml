@@ -1,11 +1,21 @@
 name: Heartbeat
 
-# Stand-in for the cron schedules, which GitHub has not been firing for this repo since 29 Nov 2026.
-# One run lasts about 5.5 hours: it starts "Post clips" every hour (the code only posts in the
-# channel's posting hours) and "Process new streams" every 2 hours, then starts the next Heartbeat.
-# It stops itself as soon as GitHub's own scheduled runs appear. Start it once from the Actions tab.
+# The pipeline's own clock. GitHub's cron drops most scheduled runs for this repo (7 Dec 2026: 0 of
+# ~30 scheduled "Post clips" runs and 2 of ~10 "Process new streams" runs fired), and Claude check-ins
+# are not a dependable stand-in, so this workflow keeps the pipeline moving on its own:
+#   - every 5 minutes it checks the runs list;
+#   - in each posting slot (post_hours_ist in channel.yaml, from HH:30 UTC-equivalent) it starts
+#     "Post clips" if no Post run has started since the slot began (the code itself guards against
+#     double posts: gap and daily cap);
+#   - it starts "Process new streams" when none has started in the last 115 minutes;
+#   - after about 5.7 hours it queues the next Heartbeat run (same concurrency group, so it starts
+#     when this one ends) and exits. It never stops on its own.
+# The cron line below only revives the chain if it ever breaks. Start it once from the Actions tab.
+# Public repo: Actions minutes are free, so the idle waiting costs nothing.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "50 1,7,13,19 * * *"
 
 permissions:
   actions: write
@@ -18,24 +28,59 @@ concurrency:
 jobs:
   beat:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 355
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: channel.yaml
+          sparse-checkout-cone-mode: false
+
       - name: Beat
         run: |
-          schedules_ok() {
-            n=$(gh api "repos/$REPO/actions/runs?event=schedule&per_page=5" \
-                --jq "[.workflow_runs[] | select(.created_at > \"$(date -u -d '-3 hours' +%Y-%m-%dT%H:%M:%SZ)\")] | length")
-            [ "$n" -gt 0 ]
+          # Posting slots: IST hours from channel.yaml -> minutes after 00:00 UTC (IST = UTC+5:30).
+          hours=$(grep -E '^\s*post_hours_ist:' channel.yaml | grep -oE '[0-9]+' | tr '\n' ' ')
+          echo "posting hours (IST): $hours"
+          iso() { date -u -d "@$1" +%Y-%m-%dT%H:%M:%SZ; }
+          # Runs of a workflow created after a time, ignoring cancelled ones (a pending run can be
+          # replaced by a newer one in the clipper-state concurrency group).
+          runs_since() {
+            gh api "repos/$REPO/actions/workflows/$1/runs?per_page=20" \
+              --jq "[.workflow_runs[] | select(.created_at >= \"$2\" and .conclusion != \"cancelled\")] | length" \
+              2>/dev/null || echo 1   # API hiccup: assume a run exists rather than double-dispatch
           }
-          dispatch() { gh api -X POST "repos/$REPO/actions/workflows/$1/dispatches" -f ref=main && echo "started $1 at $(date -u +%H:%M)Z"; }
-          for i in $(seq 0 4); do
-            if schedules_ok; then echo "GitHub schedules are running again; heartbeat stops."; exit 0; fi
-            dispatch post.yml
-            [ $((i % 2)) -eq 0 ] && dispatch process.yml
-            sleep 3900
+          # Runs of a workflow still queued or running, however old (a long Process run).
+          busy() {
+            gh api "repos/$REPO/actions/workflows/$1/runs?per_page=10" \
+              --jq '[.workflow_runs[] | select(.status != "completed")] | length' 2>/dev/null || echo 1
+          }
+          dispatch() {
+            for t in 1 2 3; do
+              gh api -X POST "repos/$REPO/actions/workflows/$1/dispatches" -f ref=main \
+                && { echo "started $1 at $(date -u +%H:%M)Z"; return 0; }
+              sleep 20
+            done
+            echo "::warning::could not start $1"
+          }
+          started=$(date +%s)
+          while [ $(( $(date +%s) - started )) -lt $(( 340 * 60 )) ]; do
+            now=$(date +%s)
+            day0=$(( now - now % 86400 ))
+            for h in $hours; do
+              off=$(( (h * 60 - 330 + 1440) % 1440 ))      # slot start, minutes after 00:00 UTC
+              for base in $(( day0 + off * 60 )) $(( day0 - 86400 + off * 60 )); do
+                # inside the slot's first 50 minutes (the code posts any time in that IST hour)
+                if [ "$now" -ge $(( base + 120 )) ] && [ "$now" -lt $(( base + 3000 )) ]; then
+                  [ "$(runs_since post.yml "$(iso "$base")")" -eq 0 ] && dispatch post.yml
+                fi
+              done
+            done
+            if [ "$(runs_since process.yml "$(iso $(( now - 115 * 60 )))")" -eq 0 ] \
+               && [ "$(busy process.yml)" -eq 0 ]; then
+              dispatch process.yml
+            fi
+            sleep 300
           done
-          if schedules_ok; then echo "GitHub schedules are running again; heartbeat stops."; exit 0; fi
           dispatch heartbeat.yml

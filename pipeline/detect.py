@@ -209,6 +209,15 @@ def main():
     score = P["chat_weight"] * np.clip(chat_z, 0, 8) + P["audio_weight"] * np.clip(audio_z, 0, 8)
     score = smooth(score, 5)
     score[: P["skip_start_s"]] = 0
+    # Parts of the VOD that can be clipped (written by cloud.py from the chapters); the rest scores 0
+    # so the top candidates are not used up on parts that would be dropped before ranking.
+    rp = d / "clip_ranges.json"
+    if rp.exists():
+        allowed = np.zeros(len(score), dtype=bool)
+        for s0, e0 in json.loads(rp.read_text()):
+            # a candidate window starts pre_roll_s before its peak; the window start must be inside
+            allowed[int(s0) + (P["pre_roll_s"] if s0 > 0 else 0): int(e0) + P["pre_roll_s"]] = True
+        score[~allowed] = 0
     if P["skip_end_s"]:
         score[-P["skip_end_s"]:] = 0
 
