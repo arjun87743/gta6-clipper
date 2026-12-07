@@ -1238,10 +1238,7 @@
   "hook": "The game said I lost the dog 💀",
   "duration_s": 25.6,
   "added_at": "2026-12-06T15:02:01+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "IShowSpeed argues GTA 6 wrongly said he lost Rocco 💀",
@@ -1252,7 +1249,10 @@
     "text": "IShowSpeed argues GTA 6 wrongly said he lost Rocco 💀\n🎥 IShowSpeed\n\n#gta6 #gta6clips #IShowSpeed #speed #gaming #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/PaE3KQ7Y6E4",
+   "instagram": "https://www.instagram.com/reel/DgoX7g1t4dT/"
+  }
  },
  {
   "clip_id": "clix_2949876699_c11",
