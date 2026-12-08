@@ -1558,5 +1558,67 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "lacy_2947333708_c02",
+  "vod_id": "2947333708",
+  "source": "lacy",
+  "run_id": "48024830338",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": true,
+  "file": "lacy_2947333708_c02.mp4",
+  "score": 6,
+  "angle": "fake drake",
+  "summary": "Lacy and Ron think a masked guest delivering a gift might be Drake, ask for a hug, then find out it is someone else",
+  "hook": "Is that actually Drake?",
+  "duration_s": 39.4,
+  "added_at": "2026-12-08T09:13:41+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Lacy and Ron think a masked guest is Drake 😳",
+    "text": "Lacy and Ron think a masked guest is Drake 😳\n🎥 Lacy\n#irl #justchatting #Lacy #lacyclips #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Lacy and Ron think a masked guest is Drake 😳\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "lacy_2947333708_c12",
+  "vod_id": "2947333708",
+  "source": "lacy",
+  "run_id": "48024830338",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": true,
+  "file": "lacy_2947333708_c12.mp4",
+  "score": 6,
+  "angle": "spotify wrapped reveal",
+  "summary": "Lacy reveals his Spotify Wrapped top artist: he is the number 2 Drake fan in the world",
+  "hook": "Number 2 Drake fan in the world?",
+  "duration_s": 26.6,
+  "added_at": "2026-12-08T09:15:12+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Lacy reveals he's the #2 Drake fan in the world 😳",
+    "text": "Lacy reveals he's the #2 Drake fan in the world 😳\n🎥 Lacy\n#irl #justchatting #Lacy #lacyclips #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Lacy reveals he's the #2 Drake fan in the world 😳\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
