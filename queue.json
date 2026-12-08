@@ -1465,5 +1465,36 @@
    "youtube_shorts": "https://www.youtube.com/shorts/Db21IZiY4t4",
    "instagram": "https://www.instagram.com/reel/Dgq8QTzzpOj/"
   }
+ },
+ {
+  "clip_id": "lacy_2941601737_c01",
+  "vod_id": "2941601737",
+  "source": "lacy",
+  "run_id": "47991797485",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": true,
+  "file": "lacy_2941601737_c01.mp4",
+  "score": 6,
+  "angle": "cooking fail",
+  "summary": "Lacy shows off a runny Thanksgiving pie, insists it should be edible and will be fine in the oven, then reacts with 'Oh my gosh'.",
+  "hook": "\"Should be edible\"",
+  "duration_s": 26.6,
+  "added_at": "2026-12-08T05:33:58+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Lacy swears his runny Thanksgiving pie is \"edible\" 😭",
+    "text": "Lacy swears his runny Thanksgiving pie is \"edible\" 😭\n🎥 Lacy\n#irl #justchatting #Lacy #lacyclips #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Lacy swears his runny Thanksgiving pie is \"edible\" 😭\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
