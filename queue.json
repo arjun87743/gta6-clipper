@@ -1667,10 +1667,7 @@
   "hook": "Marlon's management just texted back",
   "duration_s": 24.4,
   "added_at": "2026-12-08T13:08:27+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy and Jason get a reply from Marlon's management 😭",
@@ -1681,7 +1678,10 @@
     "text": "Lacy and Jason get a reply from Marlon's management 😭\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/I0vVg4K54no",
+   "instagram": "https://www.instagram.com/reel/DgtF15Ex1Vy/"
+  }
  },
  {
   "clip_id": "lacy_2950170688_c02",

@@ -994,5 +994,33 @@
   "id": "18115297409247318",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-08T22:32:59+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "lacy_2950170688_c07",
+  "angle": "funeral skit text",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/I0vVg4K54no",
+  "id": "I0vVg4K54no",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-08T22:36:43+00:00",
+  "platform": "instagram",
+  "clip_id": "lacy_2950170688_c07",
+  "angle": "funeral skit text",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/DgtF15Ex1Vy/",
+  "id": "18130433626925793",
+  "privacy": "public",
+  "note": null
  }
 ]
