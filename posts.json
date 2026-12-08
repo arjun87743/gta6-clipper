@@ -910,5 +910,33 @@
   "id": "18199202890396931",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-08T02:33:52+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "lacy_2937465519_c07",
+  "angle": "heist getaway fail",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/Db21IZiY4t4",
+  "id": "Db21IZiY4t4",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-08T02:34:28+00:00",
+  "platform": "instagram",
+  "clip_id": "lacy_2937465519_c07",
+  "angle": "heist getaway fail",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/Dgq8QTzzpOj/",
+  "id": "18002920574821984",
+  "privacy": "public",
+  "note": null
  }
 ]
