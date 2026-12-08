@@ -162,3 +162,4 @@
 {"at": "2026-12-07T16:07:22+00:00", "event": "processed", "source": "asianjeff", "vod_id": "2938845822", "clips": 1, "run_id": "47856455683"}
 {"at": "2026-12-07T23:43:43+00:00", "event": "layout", "source": "lacy", "vod_id": "2937465519", "ok": true, "reason": "ok (edge ratio 4.69)"}
 {"at": "2026-12-07T23:50:15+00:00", "event": "processed", "source": "lacy", "vod_id": "2937465519", "clips": 1, "run_id": "47945376986"}
+{"at": "2026-12-08T01:48:47+00:00", "event": "processed", "source": "lacy", "vod_id": "2939638120", "clips": 0, "run_id": "47962797658"}
