@@ -1698,10 +1698,7 @@
   "hook": "The Marlon funeral goes wrong",
   "duration_s": 31.6,
   "added_at": "2026-12-08T13:11:00+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy and Jason's fake Marlon funeral goes wrong 😭",
@@ -1712,7 +1709,10 @@
     "text": "Lacy and Jason's fake Marlon funeral goes wrong 😭\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/fgTza9wpCR4",
+   "instagram": "https://www.instagram.com/reel/DgsqeCXsZqR/"
+  }
  },
  {
   "clip_id": "lacy_2951415949_c12",
