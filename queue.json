@@ -1496,5 +1496,67 @@
    }
   },
   "posts": {}
+ },
+ {
+  "clip_id": "lacy_2946439768_c05",
+  "vod_id": "2946439768",
+  "source": "lacy",
+  "run_id": "48007451788",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "lacy_2946439768_c05.mp4",
+  "score": 6,
+  "angle": "tournament win",
+  "summary": "Lacy finishes a tournament game with a Victory Royale and the points screen.",
+  "hook": "Lacy takes the Victory Royale",
+  "duration_s": 22.6,
+  "added_at": "2026-12-08T07:17:24+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Lacy gets a Victory Royale in a Fortnite tournament match 😳",
+    "text": "Lacy gets a Victory Royale in a Fortnite tournament match 😳\n🎥 Lacy\n#fortnite #Lacy #lacyclips #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Lacy gets a Victory Royale in a Fortnite tournament match 😳\n🎥 Lacy\n\n#fortnite #Lacy #lacyclips #streamer"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "lacy_2946439768_c06",
+  "vod_id": "2946439768",
+  "source": "lacy",
+  "run_id": "48007451788",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": false,
+  "file": "lacy_2946439768_c06.mp4",
+  "score": 5,
+  "angle": "arena round win",
+  "summary": "Lacy wins a round in the box fight arena, says he runs this and laughs while chat goes wild.",
+  "hook": "\"I run this shit\"",
+  "duration_s": 19.6,
+  "added_at": "2026-12-08T07:19:09+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Lacy wins the round against Ron in Fortnite 💀",
+    "text": "Lacy wins the round against Ron in Fortnite 💀\n🎥 Lacy\n#fortnite #Lacy #lacyclips #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Lacy wins the round against Ron in Fortnite 💀\n🎥 Lacy\n\n#fortnite #Lacy #lacyclips #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
