@@ -347,11 +347,13 @@
   "seed": false
  },
  "2947662625": {
-  "status": "retry",
+  "status": "done",
   "source": "lacy",
-  "tries": 1,
-  "at": "2026-12-03T18:39:02+00:00",
-  "error": "Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', 'pipeline/autorank.py', '--campaign', 'lacy', '--vod-id', '2947662625', '--streamer', 'Lacy', '--irl']' returned non-zero exit status 1."
+  "title": "TOMORROW 12PM PST",
+  "at": "2026-12-08T10:55:59+00:00",
+  "run_id": "48044511638",
+  "clips": [],
+  "note": "no candidates"
  },
  "2947645296": {
   "status": "done",
