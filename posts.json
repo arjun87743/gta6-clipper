@@ -1078,5 +1078,33 @@
   "id": "18136594336751048",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-09T18:37:15+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "lacy_2947333708_c02",
+  "angle": "fake drake",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/5NTJE-Dyb0c",
+  "id": "5NTJE-Dyb0c",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-09T18:38:05+00:00",
+  "platform": "instagram",
+  "clip_id": "lacy_2947333708_c02",
+  "angle": "fake drake",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/DgvPUKEiZ1Y/",
+  "id": "17895331485459073",
+  "privacy": "public",
+  "note": null
  }
 ]

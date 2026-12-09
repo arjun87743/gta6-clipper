@@ -183,3 +183,5 @@
 {"at": "2026-12-09T04:48:13+00:00", "event": "processed", "source": "lacy", "vod_id": "2953135566", "clips": 1, "run_id": "48228149854"}
 {"at": "2026-12-09T14:36:04+00:00", "event": "post", "platform": "youtube_shorts", "clip_id": "lacy_2953135566_c03", "ok": true}
 {"at": "2026-12-09T14:36:40+00:00", "event": "post", "platform": "instagram", "clip_id": "lacy_2953135566_c03", "ok": true}
+{"at": "2026-12-09T18:37:15+00:00", "event": "post", "platform": "youtube_shorts", "clip_id": "lacy_2947333708_c02", "ok": true}
+{"at": "2026-12-09T18:38:05+00:00", "event": "post", "platform": "instagram", "clip_id": "lacy_2947333708_c02", "ok": true}

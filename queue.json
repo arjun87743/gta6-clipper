@@ -1574,10 +1574,7 @@
   "hook": "Is that actually Drake?",
   "duration_s": 39.4,
   "added_at": "2026-12-08T09:13:41+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy and Ron think a masked guest is Drake 😳",
@@ -1588,7 +1585,10 @@
     "text": "Lacy and Ron think a masked guest is Drake 😳\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/5NTJE-Dyb0c",
+   "instagram": "https://www.instagram.com/reel/DgvPUKEiZ1Y/"
+  }
  },
  {
   "clip_id": "lacy_2947333708_c12",
