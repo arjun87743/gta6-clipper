@@ -1605,10 +1605,7 @@
   "hook": "Number 2 Drake fan in the world?",
   "duration_s": 26.6,
   "added_at": "2026-12-08T09:15:12+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy reveals he's the #2 Drake fan in the world 😳",
@@ -1619,7 +1616,10 @@
     "text": "Lacy reveals he's the #2 Drake fan in the world 😳\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/8AeO-8KKWO0",
+   "instagram": "https://www.instagram.com/reel/DgthCVayojK/"
+  }
  },
  {
   "clip_id": "lacy_2950170688_c12",
