@@ -1106,5 +1106,33 @@
   "id": "17895331485459073",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-09T22:32:55+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "lacy_2946439768_c05",
+  "angle": "tournament win",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/124IaumoTcs",
+  "id": "124IaumoTcs",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-09T22:33:32+00:00",
+  "platform": "instagram",
+  "clip_id": "lacy_2946439768_c05",
+  "angle": "tournament win",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/DgvqRhgTOgC/",
+  "id": "17970724272233986",
+  "privacy": "public",
+  "note": null
  }
 ]

@@ -1512,10 +1512,7 @@
   "hook": "Lacy takes the Victory Royale",
   "duration_s": 22.6,
   "added_at": "2026-12-08T07:17:24+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy gets a Victory Royale in a Fortnite tournament match 😳",
@@ -1526,7 +1523,10 @@
     "text": "Lacy gets a Victory Royale in a Fortnite tournament match 😳\n🎥 Lacy\n\n#fortnite #Lacy #lacyclips #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/124IaumoTcs",
+   "instagram": "https://www.instagram.com/reel/DgvqRhgTOgC/"
+  }
  },
  {
   "clip_id": "lacy_2946439768_c06",
