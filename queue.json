@@ -1760,10 +1760,7 @@
   "hook": "MARLON?! You're alive!",
   "duration_s": 31.6,
   "added_at": "2026-12-09T04:48:13+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy freaks out as Marlon shows up outside Gentle Monster 😳",
@@ -1774,6 +1771,9 @@
     "text": "Lacy freaks out as Marlon shows up outside Gentle Monster 😳\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/E7mEwG0OH5w",
+   "instagram": "https://www.instagram.com/reel/Dguzs3ftVv3/"
+  }
  }
 ]

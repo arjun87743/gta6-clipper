@@ -1050,5 +1050,33 @@
   "id": "18133156996861356",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-09T14:36:04+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "lacy_2953135566_c03",
+  "angle": "surprise reunion",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/E7mEwG0OH5w",
+  "id": "E7mEwG0OH5w",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-09T14:36:40+00:00",
+  "platform": "instagram",
+  "clip_id": "lacy_2953135566_c03",
+  "angle": "surprise reunion",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/Dguzs3ftVv3/",
+  "id": "18136594336751048",
+  "privacy": "public",
+  "note": null
  }
 ]
