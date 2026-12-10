@@ -1791,10 +1791,7 @@
   "hook": "Russell's Christmas gift for Lacy",
   "duration_s": 31.6,
   "added_at": "2026-12-10T08:59:59+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy can't believe the Christmas gift Russell got him 😳",
@@ -1805,7 +1802,10 @@
     "text": "Lacy can't believe the Christmas gift Russell got him 😳\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/St7ieqSs2ZM",
+   "instagram": "https://www.instagram.com/reel/Dgx0F5fNm-F/"
+  }
  },
  {
   "clip_id": "lacy_2954406906_c04",

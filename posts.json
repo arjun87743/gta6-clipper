@@ -1190,5 +1190,33 @@
   "id": "17998012248063425",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-10T18:37:13+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "lacy_2954406906_c03",
+  "angle": "surprise gift",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/St7ieqSs2ZM",
+  "id": "St7ieqSs2ZM",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-10T18:37:47+00:00",
+  "platform": "instagram",
+  "clip_id": "lacy_2954406906_c03",
+  "angle": "surprise gift",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/Dgx0F5fNm-F/",
+  "id": "18149091568614802",
+  "privacy": "public",
+  "note": null
  }
 ]
