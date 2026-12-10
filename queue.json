@@ -1822,10 +1822,7 @@
   "hook": "A Tom Brady jersey for Christmas",
   "duration_s": 31.4,
   "added_at": "2026-12-10T09:02:21+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy gets a framed Tom Brady jersey for Christmas 😳",
@@ -1836,6 +1833,9 @@
     "text": "Lacy gets a framed Tom Brady jersey for Christmas 😳\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/pw6Fw7XuRZs",
+   "instagram": "https://www.instagram.com/reel/DgxYg2WtyBV/"
+  }
  }
 ]
