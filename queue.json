@@ -1775,5 +1775,67 @@
    "youtube_shorts": "https://www.youtube.com/shorts/E7mEwG0OH5w",
    "instagram": "https://www.instagram.com/reel/Dguzs3ftVv3/"
   }
+ },
+ {
+  "clip_id": "lacy_2954406906_c03",
+  "vod_id": "2954406906",
+  "source": "lacy",
+  "run_id": "48508330778",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": true,
+  "file": "lacy_2954406906_c03.mp4",
+  "score": 7,
+  "angle": "surprise gift",
+  "summary": "Russell gives Lacy a Lenovo Legion Go S for Christmas and Lacy realizes he can play Madden on a plane",
+  "hook": "Russell's Christmas gift for Lacy",
+  "duration_s": 31.6,
+  "added_at": "2026-12-10T08:59:59+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Lacy can't believe the Christmas gift Russell got him 😳",
+    "text": "Lacy can't believe the Christmas gift Russell got him 😳\n🎥 Lacy\n#irl #justchatting #Lacy #lacyclips #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Lacy can't believe the Christmas gift Russell got him 😳\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
+   }
+  },
+  "posts": {}
+ },
+ {
+  "clip_id": "lacy_2954406906_c04",
+  "vod_id": "2954406906",
+  "source": "lacy",
+  "run_id": "48508330778",
+  "campaign": null,
+  "campaign_url": null,
+  "irl": true,
+  "file": "lacy_2954406906_c04.mp4",
+  "score": 7,
+  "angle": "jersey gift",
+  "summary": "Lacy's friend unwraps a framed Tom Brady jersey for him and Lacy reacts",
+  "hook": "A Tom Brady jersey for Christmas",
+  "duration_s": 31.4,
+  "added_at": "2026-12-10T09:02:21+00:00",
+  "pending": [
+   "youtube_shorts",
+   "instagram"
+  ],
+  "texts": {
+   "youtube_shorts": {
+    "title": "Lacy gets a framed Tom Brady jersey for Christmas 😳",
+    "text": "Lacy gets a framed Tom Brady jersey for Christmas 😳\n🎥 Lacy\n#irl #justchatting #Lacy #lacyclips #streamer #shorts"
+   },
+   "instagram": {
+    "title": "",
+    "text": "Lacy gets a framed Tom Brady jersey for Christmas 😳\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
+   }
+  },
+  "posts": {}
  }
 ]
