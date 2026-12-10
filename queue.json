@@ -1729,10 +1729,7 @@
   "hook": "Did I make it?",
   "duration_s": 17.6,
   "added_at": "2026-12-08T14:58:36+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy runs out of time in Fortnite Infinite and places 6th 😭",
@@ -1743,7 +1740,10 @@
     "text": "Lacy runs out of time in Fortnite Infinite and places 6th 😭\n🎥 Lacy\n\n#fortnite #Lacy #lacyclips #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/qTmPXCsfpHI",
+   "instagram": "https://www.instagram.com/reel/DgyPJ9JilGy/"
+  }
  },
  {
   "clip_id": "lacy_2953135566_c03",
