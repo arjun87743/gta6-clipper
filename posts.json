@@ -1134,5 +1134,33 @@
   "id": "17970724272233986",
   "privacy": "public",
   "note": null
+ },
+ {
+  "at": "2026-12-10T02:33:54+00:00",
+  "platform": "youtube_shorts",
+  "clip_id": "lacy_2941601737_c01",
+  "angle": "cooking fail",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.youtube.com/shorts/1KPO-Gtq_Kk",
+  "id": "1KPO-Gtq_Kk",
+  "privacy": "public",
+  "note": null
+ },
+ {
+  "at": "2026-12-10T02:34:31+00:00",
+  "platform": "instagram",
+  "clip_id": "lacy_2941601737_c01",
+  "angle": "cooking fail",
+  "source": "lacy",
+  "campaign": null,
+  "campaign_url": null,
+  "ok": true,
+  "url": "https://www.instagram.com/reel/DgwF2gWKvJI/",
+  "id": "18140176045737698",
+  "privacy": "public",
+  "note": null
  }
 ]

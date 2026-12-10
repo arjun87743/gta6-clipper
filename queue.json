@@ -1481,10 +1481,7 @@
   "hook": "\"Should be edible\"",
   "duration_s": 26.6,
   "added_at": "2026-12-08T05:33:58+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy swears his runny Thanksgiving pie is \"edible\" 😭",
@@ -1495,7 +1492,10 @@
     "text": "Lacy swears his runny Thanksgiving pie is \"edible\" 😭\n🎥 Lacy\n\n#irl #justchatting #Lacy #lacyclips #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/1KPO-Gtq_Kk",
+   "instagram": "https://www.instagram.com/reel/DgwF2gWKvJI/"
+  }
  },
  {
   "clip_id": "lacy_2946439768_c05",
