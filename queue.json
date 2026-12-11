@@ -1543,10 +1543,7 @@
   "hook": "\"I run this shit\"",
   "duration_s": 19.6,
   "added_at": "2026-12-08T07:19:09+00:00",
-  "pending": [
-   "youtube_shorts",
-   "instagram"
-  ],
+  "pending": [],
   "texts": {
    "youtube_shorts": {
     "title": "Lacy wins the round against Ron in Fortnite 💀",
@@ -1557,7 +1554,10 @@
     "text": "Lacy wins the round against Ron in Fortnite 💀\n🎥 Lacy\n\n#fortnite #Lacy #lacyclips #streamer"
    }
   },
-  "posts": {}
+  "posts": {
+   "youtube_shorts": "https://www.youtube.com/shorts/BzwX7VNqppw",
+   "instagram": "https://www.instagram.com/reel/DgyqsokqnBC/"
+  }
  },
  {
   "clip_id": "lacy_2947333708_c02",
