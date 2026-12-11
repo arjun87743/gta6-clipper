@@ -219,6 +219,8 @@ def cmd_process(a, seed=False):
         print(f"\n{len(queued)} clips queued from VOD {a.vod_id}")
     except Exception as e:
         tries = done.get(a.vod_id, {}).get("tries", 0) + 1
+        if isinstance(e, subprocess.CalledProcessError) and e.returncode == 75:
+            tries -= 1  # Claude plan limit (autorank USAGE_LIMIT_EXIT): retry later, it is not this VOD's fault
         done[a.vod_id] = {"status": "failed" if tries >= 3 else "retry", "source": a.source, "tries": tries,
                           "at": state.iso(), "error": str(e)[-500:]}
         state.save("processed.json", done)
