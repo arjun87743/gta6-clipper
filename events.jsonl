@@ -199,3 +199,4 @@
 {"at": "2026-12-10T22:34:21+00:00", "event": "post", "platform": "instagram", "clip_id": "lacy_2951415949_c12", "ok": true}
 {"at": "2026-12-11T02:34:19+00:00", "event": "post", "platform": "youtube_shorts", "clip_id": "lacy_2946439768_c06", "ok": true}
 {"at": "2026-12-11T02:34:59+00:00", "event": "post", "platform": "instagram", "clip_id": "lacy_2946439768_c06", "ok": true}
+{"at": "2026-12-11T08:00:29+00:00", "event": "process_failed", "vod_id": "2955384860", "error": "Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', 'pipeline/autorank.py', '--campaign', 'lacy', '--vod-id', '2955384860', '--streamer', 'Lacy', '--irl']' returned non-zero exit status 1."}
