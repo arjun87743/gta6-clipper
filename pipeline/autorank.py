@@ -45,6 +45,9 @@ posted publicly, so when in doubt, reject.
 Write only that one file. Do not run commands."""
 
 
+USAGE_LIMIT_EXIT = 75  # cloud.py retries the VOD later without counting a try
+
+
 def call_claude(prompt, cwd):
     exe = shutil.which("claude")
     if not exe:
@@ -126,7 +129,13 @@ def main():
     extra = ""
     for attempt in (1, 2):
         out.unlink(missing_ok=True)
-        call_claude(PROMPT.format(**base, extra=extra), ROOT)
+        try:
+            call_claude(PROMPT.format(**base, extra=extra), ROOT)
+        except RuntimeError as e:
+            if "hit your" in str(e) and "limit" in str(e):
+                print(f"Claude plan limit, not a clip problem: {str(e)[-200:]}", file=sys.stderr)
+                sys.exit(USAGE_LIMIT_EXIT)
+            raise
         try:
             r = json.load(open(out))
             errors, _ = rankings.validate(r, cands, trans)
